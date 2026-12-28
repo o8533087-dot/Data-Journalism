@@ -1,0 +1,115 @@
+/* 农垦馆的记忆由正文纸面渐入，画面在读完最后一张卡片后淡出。 */
+.memory-inline {
+ position: relative;
+ left: 50%;
+ width: 100vw;
+ margin: 24px 0 34px -50vw;
+}
+.memory-inline .memory-story {color: #35463d; text-align: left;}
+.memory-inline .memory-run {position: relative; isolation: isolate;}
+.memory-inline .memory-stage {
+ position: sticky;
+ top: 0;
+ height: 100vh;
+ height: 100svh;
+ overflow: hidden;
+ background: #e5d7be;
+ mask-image: linear-gradient(to bottom, rgb(0 0 0 / var(--entry-edge, 1)), #000 16%, #000 82%, rgb(0 0 0 / var(--exit-edge, 1)));
+}
+.memory-inline .memory-stage::after {
+ content: '';
+ position: absolute;
+ inset: 0;
+ background: var(--paper) var(--paper-grain) 0 0 / 240px 240px;
+ opacity: var(--paper-veil, 0);
+ pointer-events: none;
+}
+.memory-inline .memory-scene {
+ position: absolute;
+ inset: 0;
+ opacity: var(--scene-opacity, 0);
+ overflow: hidden;
+ pointer-events: none;
+}
+.memory-inline .memory-scene:first-child {opacity: 1;}
+.memory-inline .memory-canvas {
+ position: absolute;
+ inset: 0;
+ transform: scale(var(--zoom, 1));
+ will-change: transform;
+}
+.memory-inline .memory-bg {
+ position: absolute;
+ inset: 0;
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
+}
+.memory-inline .memory-figure {
+ position: absolute;
+ width: auto;
+ max-width: none;
+ height: var(--figure-height);
+ left: var(--figure-x);
+ bottom: var(--figure-bottom);
+ opacity: var(--figure-opacity, 0);
+ transform: translateY(var(--figure-move, 0px));
+ filter: drop-shadow(0 7px 6px #4c48352b);
+}
+.memory-inline .memory-steps {
+ position: relative;
+ z-index: 1;
+ margin-top: -100vh;
+ margin-top: -100svh;
+ pointer-events: none;
+}
+.memory-inline .memory-lead {height: 69svh;}
+.memory-inline .memory-tail {height: 16svh;}
+.memory-inline .memory-step {
+ position: relative;
+ display: flex;
+ align-items: flex-start;
+ min-height: 86svh;
+ padding: clamp(72px, 14vh, 148px) clamp(24px, 4vw, 65px) 50px;
+}
+.memory-inline .memory-step.place-left .memory-card {margin-left: 0; margin-right: auto;}
+.memory-inline .memory-card {
+ position: relative;
+ width: min(500px, 38%);
+ margin-left: auto;
+ padding: clamp(24px, 2.7vw, 38px);
+ background: rgba(244, 235, 216, .76);
+ -webkit-backdrop-filter: blur(8px);
+ backdrop-filter: blur(8px);
+ color: #263e30;
+ box-shadow: 0 10px 34px #34352a18;
+ opacity: var(--card-opacity, 1);
+ transform: translateY(var(--card-move, 0px));
+ pointer-events: auto;
+}
+.memory-inline .memory-card p {
+ margin: 0;
+ font-size: clamp(16px, 1.32vw, 19px);
+ line-height: 1.9;
+ letter-spacing: .01em;
+ text-wrap: pretty;
+}
+.memory-inline .memory-card p + p {margin-top: .8em;}
+.memory-inline .memory-end {padding: 13px 22px 0; text-align: center;}
+.memory-inline .memory-end p {max-width: 620px; margin: auto; color: #526858; font-size: 13px; line-height: 1.8;}
+@media (max-width: 760px) {
+ .memory-inline {margin-top: 18px; margin-bottom: 27px;}
+ .memory-inline .memory-lead {height: 40svh;}
+ .memory-inline .memory-tail {height: 16svh;}
+ .memory-inline .memory-step {align-items: flex-end; padding: 45px 18px 53px;}
+ .memory-inline .memory-step.place-left .memory-card {margin: 0 auto;}
+ .memory-inline .memory-card {width: 100%; max-width: 520px; margin: 0 auto; padding: 20px 22px;}
+ .memory-inline .memory-card p {font-size: 16px; line-height: 1.82;}
+ .memory-inline .memory-end p {font-size: 12px;}
+}
+@media (prefers-reduced-motion: reduce) {
+ .memory-inline .memory-stage {mask-image: none;}
+ .memory-inline .memory-stage::after {display: none;}
+ .memory-inline .memory-card {opacity: 1; transform: none;}
+ .memory-inline .memory-canvas, .memory-inline .memory-figure {transform: none;}
+}

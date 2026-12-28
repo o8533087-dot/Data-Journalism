@@ -1,0 +1,80 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>上海非国有博物馆申请政府支持的四类门槛</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#fffcf4,transparent),#f5efe2;color:#183b3c;font:14px/1.65 system-ui,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1120px;margin:auto;padding:22px}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Songti SC,STSong,serif}header{background:linear-gradient(115deg,#102f34,#235359);color:white;border-radius:15px;padding:16px 23px;border:1px solid #b89860;display:flex;align-items:center;gap:17px}header b{font:28px STSong,serif;color:#e6c483;border:1px solid;border-radius:50%;padding:9px;line-height:1}h1{font-size:clamp(19px,2.4vw,26px)}small{font-size:12px;letter-spacing:.06em}header small{color:#f5d9a3}input{font:inherit;border:1px solid #d6cfbe;border-radius:7px;background:#fffdf9;padding:8px;color:inherit;max-width:100%}header input{margin-left:auto;width:230px}.hint{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:14px 0;color:#536863;font-size:13px}nav{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}button{font:inherit;color:var(--c);border-radius:13px;border:1px solid color-mix(in srgb,var(--c) 55%,white);text-align:left;padding:16px;background:linear-gradient(155deg,#fffefa,color-mix(in srgb,var(--c) 10%,white));cursor:pointer;transition:.18s}button[aria-expanded=true]{box-shadow:0 4px var(--c);border-color:var(--c);transform:translateY(-3px)}button:focus-visible{outline:3px solid #bc8b42}button.dim{opacity:.42}h2{font-size:clamp(16px,1.8vw,21px);color:#193639;margin:4px 0 9px}button small{font:italic 13px Georgia}strong{font: bold 34px Georgia;display:block;white-space:nowrap}strong em{font:normal 15px system-ui}strong span{font:normal 21px Georgia}button p{font-size:13px;color:#3e514f;margin-top:6px;border-top:1px solid #183b3c22;padding-top:8px}article{margin-top:20px;background:#fffdf7;border-top:3px solid var(--c);border-radius:10px;padding:18px 22px;display:grid;grid-template-columns:1fr 1fr;gap:25px}h3{color:var(--c);font-size:19px;margin-bottom:7px}article p{margin-bottom:7px}article b,a{color:var(--c,#27685c)}aside{border-left:1px solid #ddd5c6;padding-left:22px}summary{cursor:pointer;font-weight:600;padding:5px 0}.list{max-height:215px;overflow:auto}.list div{display:flex;justify-content:space-between;gap:7px;padding:5px;border-bottom:1px solid #e5dfd3;font-size:13px}.list b{white-space:nowrap}footer{font-size:12px;color:#556861;margin-top:12px}a{margin-right:12px}#money{width:85px}#message{color:#974126}
+@media(max-width:810px){nav{grid-template-columns:1fr 1fr;gap:10px}header{flex-wrap:wrap;gap:8px;padding:12px}header b{display:none}header input{width:100%}article{grid-template-columns:1fr;gap:10px;padding:14px}aside{border:0;padding:0}main{padding:12px}button{padding:10px}strong{font-size:26px}strong span{font-size:17px}button p{font-size:12px}.hint{margin:10px 0}button small{font-size:11px}}
+
+[hidden]{display:none!important}
+body{min-height:100vh}
+nav{align-items:stretch}nav button{display:flex;flex-direction:column;width:100%;gap:3px}
+nav button p{margin-top:auto;width:100%;font-weight:600;color:var(--c)}
+.explain{font-size:13px;line-height:1.7;color:#415855;padding:4px 0 12px}
+article{display:block;position:fixed;z-index:5;width:min(310px,94vw);padding:14px 16px;margin:0;max-height:min(290px,70vh);overflow:auto;box-shadow:0 8px 26px #183b3c26;border:1px solid #ded7c9;border-top:3px solid var(--c);font-size:13px;line-height:1.6}
+article h3{font-size:16px;padding-right:18px}article button{float:right;padding:0 5px;font:19px/1.2 system-ui;background:none;border:0}article .list{max-height:125px}footer{margin-top:21px}
+@media(max-width:520px){.explain{font-size:12px}nav button{padding:9px}strong{font-size:23px}strong em,strong span{font-size:13px}h2{font-size:15px}.hint{font-size:12px}}
+@media(max-width:345px){nav{grid-template-columns:1fr}}
+article{background:rgba(255,253,247,.89);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.hint{justify-content:flex-end;margin:10px 0 14px}
+nav button h2{margin-top:0}
+</style>
+<main><header><b>博</b><div><small>上海 44 家非国有博物馆</small><h1>申请政府支持，要跨过哪些门槛？</h1></div></header>
+<div class="hint"><span>悬停或轻触卡片查看细则</span></div>
+<nav aria-label="四类门槛"></nav><article hidden id="info" aria-live="polite"></article>
+</main>
+<script>
+const rows=[["上海尊木汇木文化博物馆", 311, 257, "宝山区", true], ["上海智慧湾增材制造文化博物馆", 313, 123, "宝山区", false], ["上海玻璃博物馆", 315, 493, "宝山区", true], ["上海来伊份零食博物馆", 365, 196, "松江区", false], ["上海东方地质博物馆", 360, 404, "浦东新区", true], ["上海纺织博物馆", 309, 307, "普陀区", true], ["上海翰林匾额博物馆", 300, 52, "闵行区", false], ["上海百诺巧克力博物馆", 322, 725, "宝山区", true], ["上海中华印刷博物馆", 298, 83, "青浦区", true], ["上海大来时间博物馆", 262, 35, "嘉定区", true], ["上海市银行博物馆", 250, 18, "黄浦区", true], ["上海翥云艺术博物馆", 300, 1, "嘉定区", false], ["上海艺术品博物馆", 256, 126, "长宁区", false], ["上海震旦博物馆", 297, 65, "浦东新区", false], ["四海壶具博物馆", 300, 12, "嘉定区", false], ["上海海纳吴觉农茶文化博物馆", 308, 42, "嘉定区", false], ["上海知青博物馆", 310, 30, "奉贤区", false], ["上海工艺美术博物馆", 306, 171, "徐汇区", false], ["上海观复博物馆", 361, 39, "浦东新区", false], ["上海老相机摄影博物馆", 304, 20, "浦东新区", true], ["上海琉璃艺术博物馆", 299, 7, "黄浦区", false], ["上海动漫博物馆", 300, 6, "浦东新区", false], ["上海市沧海盐田盐文化博物馆", 296, 213, "金山区", false], ["上海寰宇铃铛博物馆", 300, 6, "静安区", false], ["上海眼镜博物馆", 260, 93, "静安区", true], ["上海真静传统木作博物馆", 311, 30, "奉贤区", false], ["上海周虎臣曹素功笔墨博物馆", 275, 4, "黄浦区", false], ["上海火炬众创孵化博物馆", 248, 1, "浦东新区", false], ["上海中国留学生博物馆", 295, 29, "松江区", false], ["上海观止矿晶博物馆", 362, 17, "闵行区", false], ["上海福寿园人文纪念馆", 352, 79, "青浦区", false], ["上海崇明向化灶文化博物馆", 361, 2, "崇明区", false], ["上海有恒博物馆", 0, 1, "浦东新区", false], ["上海泰迪之家泰迪熊博物馆", 239, 2, "普陀区", false], ["上海美特斯邦威服饰博物馆", 299, 35, "浦东新区", false], ["上海乳业博物馆", 77, 4, "闵行区", false], ["上海崇明竖新抗日战争博物馆", 300, 2, "崇明区", false], ["上海杨明洁工业设计博物馆", 287, 32, "宝山区", false], ["上海海派红木艺术博物馆", 320, 2, "浦东新区", false], ["上海电线电缆博物馆", 300, 3, "奉贤区", true], ["上海国际酒文化博物馆", 294, 3, "松江区", false], ["上海金刚博物馆", 311, 0, "浦东新区", false], ["上海宝库匠心博物馆", 0, 0, "浦东新区", false], ["上海农垦博物馆", 0, 0, "奉贤区", false]],urls=["https://whlyj.sh.gov.cn/cmsres/85/850e61902e89483eaba73ad250714e22/69a0d225ca44a0dffcbcbccb1dce134b.pdf", "https://stcsm.sh.gov.cn/zwgk/kyjhxm/xmsb/20260319/b470b5fe93f54c129cbc30e9214d1594.html", "https://xxgk.fengxian.gov.cn/html/static/f/editor/attach/2025/01/07/20250107164406682_04922252.pdf", "https://www.songjiang.gov.cn/govxxgk/SHSJ6/2023-07-19/2c0b0d19-99f3-41d9-bc67-7d43537bb10e.html"],area={'上海真静传统木作博物馆':660,'上海电线电缆博物馆':1200,'上海知青博物馆':1482},fx=rows.filter(r=>r[3]=='奉贤区'),base=rows.filter(r=>r[4]),days=rows.filter(r=>r[1]>=240).length;
+const cards=[
+['场馆条件','VENUE','#276b60','全年开放天数','天',rows.map(r=>[r[0],r[1]]),days+' / 44 家开放满 240 天','市级扶持｜场馆准入',
+'2026 年市级申报指南要求博物馆面积至少 <b>400 平方米</b>，全年开放至少 <b>240 天</b>。还须核查法人登记、财务制度和运营合规情况。',
+'44 家中有 <b>39 家</b>达到开放天数要求，5 家未达到。年开放天数中位数比门槛多 60 天。全市逐馆面积不完整，无法确认多少家同时满足全部条件。',0],
+['地域与场地限制','LOCATION','#915921','奉贤馆展陈面积','㎡',Object.entries(area),'3 / 4 家奉贤馆开放满 240 天','奉贤｜馆舍租赁补贴',
+'申报单位或上级主管单位须在奉贤注册。租用有历史文化遗存价值的老厂房、仓库等场所才可能获补，免费取得使用权的场地不纳入。展陈面积达到 <b>100、300、500、800 ㎡</b>，对应年补贴档次为 <b>1、3、5、10 万元</b>。',
+'44 家中有 4 家馆址在奉贤。3 家有可比面积数据，均达到 100 ㎡ 且开放满 240 天，其中 2 家达到 800 ㎡。农垦博物馆年报开放 0 天，未取其展区建筑面积。注册地及租约仍待核实。',2],
+['项目执行能力','CAPACITY','#436388','全年社教活动场次','场',base.map(r=>[r[0],r[2]]),'11 / 44 家匹配到基地记录','市级项目｜校外科创教育',
+'申报需核对科普基地资质和教育品牌。项目要求至少 <b>20 名专家、6 家合作单位、500 人次培训</b>，线下科普活动至少 10 场，每场不少于 90 分钟，累计受众至少 2000 人次。项目资助标准为 50 万元。',
+'匹配的 11 家中有 <b>'+base.filter(r=>r[2]>=10).length+' 家</b>全年社教活动不少于 10 场。社教活动包含其他类型，不能据此确认线下科普场次达标。专家、合作和培训数据也不完整。',1],
+['资金配套要求','MATCHING','#a24b35','项目实际自筹比例','%',[],'自筹达标馆数未能核实','松江｜项目资金配套',
+'松江一般立项自筹至少 <b>50%</b>，资助上限 10 万元。重点项目经批准可降至 <b>30%</b>，资助上限 20 万元。另据原图，徐汇科普基地运维补贴最多覆盖年度运营费用的 50%。',
+'样本中 3 家馆址在松江，政策看项目实施地。未查到可同时核对项目总经费和自筹额的逐馆记录，无法计算实际比例中位数。<b>0 指有效样本数，不代表没有馆达标。</b>',3]
+];
+const nav=document.querySelector('nav'),panel=document.querySelector('article'),buttons=[];
+const explain=[
+'2025 年，上海泰迪之家泰迪熊博物馆开放了 239 天，距离市级扶持要求的 240 天只差 1 天。',
+'奉贤 4 家馆中，3 家公布了可比的展示面积。按 660、1200、1482 平方米排序，中位数是 1200 平方米。',
+'同为市级科普基地，2025 年上海百诺巧克力博物馆开展了 725 场社教活动，上海电线电缆博物馆仅有 3 场。',
+'松江区一般项目至少自筹 50%。重点项目经批准可降低比例，但不得低于 30%。'];
+const facts=['39 / 44 家开放满 240 天','3 / 3 家展示面积达到 100 ㎡','11 / 44 家匹配到基地记录','以 10 万元预算为例，最低自筹额相差 2 万元'];
+const notes=['还需同时满足面积等条件，不能仅凭开放天数判断资格。','4 家奉贤馆中有 3 家开放满 240 天。农垦博物馆仅有展区建筑面积，未纳入面积统计。馆址不能证明注册地或租赁关系。','其中 10 家的社教活动至少有 10 场。社教活动不全是线下科普活动，不能据此判断项目达标。','这里展示的是政策下限，未统计各馆实际自筹比例。'];
+let active=-1,t;
+function hide(){clearTimeout(t);panel.hidden=true;active=-1;buttons.forEach(b=>b.setAttribute('aria-expanded','false'))}
+function later(){clearTimeout(t);t=setTimeout(hide,210)}
+function place(){if(active<0)return;let b=buttons[active].getBoundingClientRect(),w=panel.offsetWidth,h=panel.offsetHeight;
+let x=b.left+(b.width-w)/2,y=b.bottom+6;
+if(y+h>innerHeight-6){if(b.top>h+8)y=b.top-h-6;else if(b.right+w+14<innerWidth||b.left>w+14){x=b.right+w+14<innerWidth?b.right+6:b.left-w-6;y=b.top}else y=innerHeight-h-8}
+panel.style.left=Math.max(5,Math.min(innerWidth-w-5,x))+'px';panel.style.top=Math.max(5,Math.min(innerHeight-h-5,y))+'px'}
+function show(i){clearTimeout(t);if(active===i)return;hide();active=i;buttons[i].setAttribute('aria-expanded','true');
+let [title,en,c,label,unit,data,stat,head,rule,note,link]=cards[i];panel.style.setProperty('--c',c);
+panel.innerHTML='<button aria-label="关闭详情">×</button><h3>'+head+'</h3><p>'+rule+'</p><p>'+notes[i]+'</p>'+(data.length?'<details><summary>逐馆数据（'+data.length+' 家）</summary><div class="list">'+data.map(a=>'<div>'+a[0]+'<b>'+a[1]+' '+unit+'</b></div>').join('')+'</div></details>':'')+'<a target="_blank" rel="noopener" href="'+urls[link]+'">政策原文 ↗</a>';
+panel.querySelector('button').onclick=hide;panel.hidden=false;place()}
+cards.forEach(([title,en,c,label,u,d],i)=>{
+d.sort((a,b)=>a[1]-b[1]);let n=d.length,med=n?(d[Math.floor((n-1)/2)][1]+d[Math.floor(n/2)][1])/2:null;
+let b=document.createElement('button');b.style.setProperty('--c',c);b.setAttribute('aria-controls','info');b.setAttribute('aria-expanded','false');
+b.innerHTML='<h2>'+title+'</h2><span>'+(n?label+'中位数':'项目自筹比例下限')+'</span><strong>'+(n?med+'<em> '+u+'</em><span> / '+n+' 家</span>':'30–50%')+'</strong><div class="explain">'+explain[i]+'</div><p>'+facts[i]+'</p>';
+buttons.push(b);nav.append(b);b.onpointerenter=e=>{if(e.pointerType==='mouse')show(i)};b.onpointerleave=e=>{if(e.pointerType==='mouse')later()};b.onfocus=b.onclick=()=>show(i)
+});
+panel.onpointerenter=()=>clearTimeout(t);panel.onpointerleave=e=>{if(e.pointerType==='mouse')later()};document.addEventListener('pointerdown',e=>{if(!nav.contains(e.target)&&!panel.contains(e.target))hide()});document.onkeydown=e=>{if(e.key==='Escape')hide()};window.onresize=place;window.onscroll=place;new ResizeObserver(place).observe(panel);
+</script><style id="story-embed-adapter">
+html,body{height:auto!important;min-height:0!important;margin:0!important;overflow-x:hidden}
+</style><script>
+(()=>{
+ let queued=false,last=0;
+ const report=()=>{queued=false;const body=document.body;if(!body)return;
+  const height=Math.ceil(Math.max(body.getBoundingClientRect().height,body.offsetHeight))+2;
+  if(height>0&&height!==last){last=height;parent.postMessage({type:'museum-chart-height',height},'*')}
+ };
+ const schedule=()=>{if(!queued){queued=true;requestAnimationFrame(report)}};
+ if('ResizeObserver' in window)new ResizeObserver(schedule).observe(document.body);
+ new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});
+ addEventListener('load',schedule);addEventListener('resize',schedule);
+ document.fonts?.ready.then(schedule);schedule();
+})();
+</script><style id="page-surface-adjustments">html,body{background:transparent!important}header>div{flex:1}</style><link rel="stylesheet" href="chart-page.css"></html>

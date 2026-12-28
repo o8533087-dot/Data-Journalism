@@ -1,0 +1,32 @@
+.figure-notes {
+  color: #546157;
+  font: 400 var(--figure-note-size, 13px)/1.8 NewsSong, 'Songti SC', 'Noto Serif CJK SC', serif;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.figure-notes > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  list-style: none;
+}
+.figure-notes > summary::-webkit-details-marker { display: none; }
+.figure-notes > summary::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform .2s;
+}
+.figure-notes[open] > summary::before { transform: rotate(45deg); }
+.figure-notes > summary:focus-visible { outline: 2px solid #435d4d; outline-offset: 5px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .figure-notes > summary::before { transition: none; }
+}

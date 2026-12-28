@@ -1,0 +1,11 @@
+/* 图表的纸色由主页面统一提供，图内的数据和插画保留原样。 */
+html,body{background-color:transparent!important;background-image:none!important}
+
+:root{--feature-chart-heading-size:32px}
+@media(max-width:600px){:root{--feature-chart-heading-size:24px}}
+
+@media (max-width: 760px) and (pointer: coarse) {
+  input:is([type="search"], [type="number"]), select { font-size: 16px; }
+  .ctrls :is(select, button), .filters button, [data-map-action], input[type="search"], select { min-height: 44px; }
+  [data-map-action] { min-width: 44px; }
+}

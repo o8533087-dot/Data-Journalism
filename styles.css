@@ -1,0 +1,292 @@
+:root{color-scheme:light;--paper:#f2eadb;--paper-grain:url('assets/paper-grain.svg');--ink:#35463d;--muted:#546157;--accent:#435d4d;--emphasis:#914b38;--body-width:690px;--figure-width:1080px;--wide-width:1160px;font-synthesis:none;line-break:strict;scroll-behavior:smooth}
+*{box-sizing:border-box}
+html,body{margin:0;min-width:0;background:var(--paper)}
+body{font-family:NewsSong,'Songti SC','Noto Serif CJK SC',serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+::selection{background:#ccd5bd;color:#253e32}
+.stone-type{font-family:MaShanZheng,'STKaiti','KaiTi',serif;font-weight:400;color:#344a3d}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+ .stone-type{background-image:url('assets/title-stone.webp');background-repeat:repeat;background-size:512px 512px;background-clip:text;-webkit-background-clip:text;color:transparent}
+}
+.hero{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:720px;padding:110px 28px 25px;background:var(--paper)}
+.headline{width:min(1180px,100%);margin:0;text-align:center;line-height:1.3;letter-spacing:0;text-wrap:balance}
+.headline span{display:block;line-height:1.34}
+.headline-lead{font-size:clamp(82px,9.2vw,138px)}
+.headline-rest{font-size:clamp(30px,3.45vw,53px);margin-top:19px}
+.collection{display:flex;justify-content:center;align-items:flex-end;width:min(900px,100%);height:250px;gap:clamp(20px,5vw,74px);margin:65px auto 0;pointer-events:none}
+.object{display:flex;align-items:flex-end;justify-content:center;width:120px;height:170px;flex:0 1 120px}
+.object img{display:block;max-width:100%;max-height:100%;object-fit:contain;filter:saturate(.68) contrast(.94) drop-shadow(0 8px 7px #4c514b1f)}
+.object-0{height:215px;flex-basis:178px}.object-0 img{max-height:210px}.object-1{height:160px}.object-2{height:94px}.object-4{height:145px}.object-7{height:100px}
+.introduction{width:min(850px,calc(100% - 48px));margin:0 auto;padding:84px 0 120px;text-align:center}
+.introduction .prose{width:100%;max-width:none;font-size:19px;line-height:2.12;margin:0 0 29px;text-align:center;letter-spacing:.01em}
+.introduction .prose:last-child{margin-bottom:0}
+.story{width:min(var(--wide-width),calc(100% - 64px));margin:0 auto;padding-bottom:90px}
+.prose,.source-note{max-width:var(--body-width);margin:0 auto 27px;font-size:19px;line-height:2.08;letter-spacing:.01em;text-wrap:pretty}
+.turning-point{max-width:var(--body-width);margin:132px auto 50px;font-size:clamp(31px,3vw,42px);line-height:1.5;letter-spacing:.012em;text-wrap:balance}
+.story>.turning-point:first-child{margin-top:0}
+.visual{max-width:var(--figure-width);margin:75px auto 100px;min-width:0}
+.visual iframe{display:block;border:0;width:100%;background:var(--paper);color-scheme:light}
+.visual-narrative{display:grid;grid-template-columns:minmax(0,2fr) minmax(255px,.78fr);gap:56px;align-items:center;margin:68px auto 80px}
+.visual-narrative .visual{width:100%;margin:0}
+.visual-narrative .side-copy{max-width:330px}
+.visual-narrative .side-copy .prose{margin:0;font-size:19px;line-height:2.08}
+.figure-reserve,.story-reserve{max-width:1080px;height:235px;margin:55px auto 75px}
+.story-reserve{height:370px;margin-top:75px;margin-bottom:85px}
+.source-note{font-size:16px;line-height:2;max-width:var(--body-width);color:var(--muted);margin-bottom:20px}
+.source-note[data-paragraph="213"]{font-size:19px;color:var(--ink);margin-top:135px;margin-bottom:28px}
+.js-ready .reveal{opacity:0;transform:translateY(15px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.js-ready .reveal.visible{opacity:1;transform:none}
+@media(max-width:1100px){.visual-narrative{display:block;max-width:1080px;margin:75px auto 100px}.visual-narrative .visual{margin:0 0 55px}.visual-narrative .side-copy{max-width:var(--body-width);margin:auto}.visual-narrative .side-copy .prose{margin:0}.visual-narrative+.visual-narrative{margin-top:60px}}
+@media(max-width:760px){
+ .hero{min-height:620px;padding:94px 22px 22px}
+ .headline-lead{font-size:clamp(48px,12vw,72px);white-space:nowrap}
+ .headline-rest{max-width:600px;font-size:clamp(28px,7.1vw,41px);line-height:1.48;margin:25px auto 0}
+ .collection{height:190px;margin-top:55px;gap:clamp(14px,5vw,28px)}
+ .object{height:135px;flex-basis:80px}.object-0{height:175px;flex-basis:145px}.object-0 img{max-height:175px}.object-2{height:75px}.object-4{height:112px}.object-1,.object-7{display:none}
+ .introduction{width:calc(100% - 48px);padding:65px 0 95px}
+ .introduction .prose{font-size:17px;line-height:2.03;margin-bottom:25px}
+ .story{width:calc(100% - 44px);padding-bottom:64px}
+ .prose,.visual-narrative .side-copy .prose{font-size:17px;line-height:2.04;letter-spacing:.005em;margin-bottom:24px}
+ .turning-point{font-size:clamp(29px,6.7vw,34px);line-height:1.55;margin:100px auto 36px;letter-spacing:0}
+ .visual,.visual-narrative{margin:55px auto 75px}
+ .visual-narrative .visual{margin-bottom:38px}
+ .visual-narrative+.visual-narrative{margin-top:45px}
+ .figure-reserve{height:175px;margin:35px auto 55px}.story-reserve{height:270px;margin:50px auto 65px}
+ .source-note{font-size:15px;line-height:1.95;margin-bottom:20px}.source-note[data-paragraph="213"]{font-size:17px;margin-top:95px}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.js-ready .reveal{opacity:1;transform:none;transition:none}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+@media(prefers-reduced-motion:no-preference){.headline-lead{animation:cover-gather 1.5s ease-out both}.headline-rest{animation:cover-gather 1.6s .15s ease-out both}.collection{animation:cover-gather 1.4s .25s ease-out both}}
+@keyframes cover-gather{from{opacity:.16;filter:blur(3px);transform:translateY(8px)}to{opacity:1;filter:blur(0);transform:translateY(0)}}
+
+/* 紫色标注对应暖赭色，与图表的陶土色呼应。 */
+.emphasis{color:var(--emphasis)}
+
+/* 简单图表适当收窄，文字密集图表保留阅读宽度。 */
+.visual[data-figure="9"],.visual[data-figure="10"]{max-width:900px}
+.visual[data-figure="17"]{max-width:960px}
+
+/* 图文组合保持适合阅读的宽度；地图和信息密集图仍使用宽版。 */
+@media (min-width:901px){
+ .visual-narrative{
+  display:grid;
+  grid-template-columns:minmax(0, 1.8fr) minmax(230px, .95fr);
+  gap:clamp(32px, 4vw, 56px);
+  align-items:center;
+  max-width:1000px;
+  margin:64px auto 76px;
+ }
+ .visual-narrative .visual{width:100%;margin:0}
+ .visual-narrative .side-copy{max-width:330px;margin:0}
+ .visual-narrative .side-copy .prose{margin:0}
+ .visual-narrative:has([data-figure="10"]){max-width:1080px;grid-template-columns:minmax(0,2fr) minmax(230px,.85fr)}
+ .visual-narrative+.visual-narrative{margin-top:48px}
+}
+@media (max-width:900px){
+ .visual-narrative{display:block;max-width:690px;margin:58px auto 76px}
+ .visual-narrative .visual{margin:0 0 30px}
+ .visual-narrative .side-copy{max-width:var(--body-width);margin:auto}
+ .visual-narrative+.visual-narrative{margin-top:46px}
+}
+
+/* 引言后两段回到正文的阅读宽度。 */
+.introduction .prose[data-paragraph="6"],
+.introduction .prose[data-paragraph="7"]{max-width:var(--body-width);margin-inline:auto}
+
+/* 图注使用原生折叠控件，资料完整保留在图表附近。 */
+.visual[data-figure="16"]{margin-bottom:18px}
+.figure-notes{max-width:var(--body-width);margin:0 auto 38px}
+.figure-notes>div{padding:12px 0 0}
+.figure-notes p{margin:0 0 8px}
+
+/* 博物馆详情以居中的阅读层展示，长文字可以独立滚动。 */
+.museum-dialog{width:min(640px,calc(100vw - 36px));max-width:none;max-height:min(80vh,760px);padding:0;border:1px solid #bbae99;background:#f8f2e7;color:var(--ink);box-shadow:0 18px 70px #283a3038;overflow:hidden}
+.museum-dialog::backdrop{background:#26352db3}
+.museum-dialog-inner{display:flex;flex-direction:column;max-height:min(80vh,760px)}
+.museum-dialog header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:25px 30px 19px;border-bottom:1px solid #d8cbbb}
+.museum-dialog h2{margin:0;font-size:clamp(21px,3vw,26px);line-height:1.5;font-weight:600}
+.museum-dialog-close{flex:none;border:0;background:none;padding:4px;color:var(--accent);font:inherit;font-size:14px;cursor:pointer}
+.museum-dialog-close span{font-size:24px;vertical-align:-2px;margin-left:3px}
+.museum-dialog-close:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.museum-dialog-body{overflow:auto;overscroll-behavior:contain;padding:24px 30px 28px}
+.museum-dialog-body p{font-size:17px;line-height:2;margin:0 0 18px}
+.museum-dialog-body p:last-child{margin-bottom:0}
+.closing-quotes{display:grid;gap:24px;max-width:var(--body-width);margin-inline:auto}
+.quote-pair{display:grid;gap:12px}
+.quote-pair .prose,.quote-pair .closing-quote{margin:0}
+.closing-quote{font-size:clamp(19px,1.95vw,24px);line-height:1.65;letter-spacing:.012em;text-align:center;text-wrap:balance}
+@media(max-width:760px){.figure-notes{margin-bottom:32px}.museum-dialog header{padding:20px 20px 15px}.museum-dialog-body{padding:20px}.museum-dialog-body p{font-size:16px;line-height:1.95}}
+
+.science-figure{max-width:960px}
+
+/* 用原始矿物肌理作为全宽尾页，深绿底色保证资料可读。 */
+.source-footer{position:relative;isolation:isolate;padding:clamp(128px,13vw,210px) 32px 84px;background:var(--paper)}
+.source-footer::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url('assets/footer-mineral.webp') center top / 100% 100% no-repeat;opacity:.24}
+.source-footer-inner{max-width:1000px;margin:auto}
+.source-footer .source-note{max-width:none;width:100%;color:#35463d;font-size:15px;line-height:1.95;margin:0 0 20px}
+.source-footer .source-note[data-paragraph="213"]{font-size:19px;font-weight:600;margin:0 0 28px;color:#30443a;text-align:left}
+@media(max-width:760px){.source-footer{padding:126px 22px 60px}.source-footer .source-note{font-size:14px;line-height:1.9}.source-footer .source-note[data-paragraph="213"]{font-size:17px}}
+
+/* 正文章节标题：前一段内容结束后保留一致的呼吸，标题与所引出的内容靠近。 */
+.story > :is(.prose,.visual,.visual-narrative,.shanghai-map-layout):has(+ .turning-point){margin-bottom:0}
+.story > .turning-point:not(:first-child){margin-top:96px;margin-bottom:34px}
+.story > .turning-point + :is(.visual,.visual-narrative,.shanghai-map-layout){margin-top:0}
+@media(max-width:760px){
+ .story > .turning-point:not(:first-child){margin-top:72px;margin-bottom:28px}
+}
+/* 正文与相邻图表作为一个叙事单元，避免说明文字与图表之间出现大段空白。 */
+.story > .prose + .visual{margin-top:48px}
+.story > :is(.visual,.visual-narrative):has(+ :is(.prose,.threshold-copy)){margin-bottom:55px}
+@media(max-width:760px){
+ .story > .prose + .visual{margin-top:38px}
+ .story > :is(.visual,.visual-narrative):has(+ :is(.prose,.threshold-copy)){margin-bottom:40px}
+}
+.story>.visual[data-figure="12"]{max-width:var(--body-width);margin:26px auto 32px}
+
+/* 需要并排阅读的图文组共用边界，窄屏按文、图顺序排列。 */
+.text-visual-layout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,3.8vw,54px);align-items:center;max-width:1080px;margin:64px auto 80px}
+.text-visual-layout .side-copy{min-width:0}
+.text-visual-layout .side-copy .prose{max-width:none;margin:0 0 22px}
+.text-visual-layout .side-copy .prose:last-child{margin-bottom:0}
+.text-visual-layout .visual{width:100%;margin:0}
+/* 并排时，地图画幅沿用上方展柜为刻度留出的两侧边距。 */
+@media(min-width:901px){.shanghai-map-layout>.visual{padding-inline:clamp(30px,7.5%,44px)}}
+.visual-narrative .side-copy .prose+.prose{margin-top:20px}
+.chart-inline-note{margin:20px 0 0;color:var(--muted);font-size:14px;line-height:1.8}
+.figure-notes strong{display:block;margin-bottom:8px;font-weight:600;color:var(--ink)}
+
+/* 账本沿用大图栏宽，滚动期间让完整双页留在视窗里。 */
+.ledger-scroll{container-type:inline-size;max-width:var(--figure-width);height:860svh;margin:48px auto 0}
+.ledger-scroll.ledger-compact{height:1280svh}
+.ledger-figure{
+ --spread-height:min(calc(100cqw * 860 / 1200), calc(100svh - 24px));
+ position:sticky;
+ top:calc((100svh - var(--spread-height)) / 2);
+ height:var(--spread-height);
+ margin:0;
+}
+.ledger-figure iframe{position:absolute;inset:0;height:100%;pointer-events:none}
+.ledger-summary{max-width:1080px;margin:25px auto 90px}
+@media(max-width:760px){.ledger-scroll{margin-top:38px}}
+
+@media(max-width:900px){
+ .text-visual-layout{display:block;max-width:690px;margin:58px auto 76px}
+ .text-visual-layout .side-copy{margin-bottom:30px}
+}
+
+/* 正文沿用原有纸色，以细颗粒和纤维纹理增加层次。 */
+body{background-color:var(--paper);background-image:var(--paper-grain);background-size:240px 240px}
+.source-footer{background-color:transparent}
+.museum-opening .stage{background-image:var(--paper-grain);background-size:240px 240px}
+
+/* 让局部图表透出网页纸面，保留数据卡片和对话框。 */
+.visual iframe{background:transparent}
+.support-scroll-hint{display:flex;flex-direction:column;align-items:center;gap:8px;margin:10px auto 0;color:var(--muted);font-size:13px;letter-spacing:.16em;text-align:center}
+.support-scroll-hint::after{content:"";width:9px;height:9px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg)}
+.story>.support-scroll-hint+.visual{margin-top:26px}
+.ledger-summary-copy{text-align:left}
+/* 图表后的正文保持居中宽度，段内文字左对齐。 */
+.story>.ledger-summary:has(+ .ledger-summary-copy){margin-bottom:36px}
+
+/* 插画铺在正文的纸面上，淡化后延伸到栏外。 */
+.prose--illustrated{position:relative;isolation:isolate}
+.margin-art{
+ display:block;
+ position:absolute;
+ z-index:-1;
+ top:50%;
+ width:clamp(340px,37vw,560px);
+ height:auto;
+ opacity:.28;
+ transform:translateY(-50%);
+ filter:saturate(.72);
+ -webkit-mask-image:linear-gradient(to right,transparent,#000 15%,#000 85%,transparent),linear-gradient(to bottom,transparent,#000 17%,#000 83%,transparent);
+ -webkit-mask-composite:source-in;
+ mask-image:linear-gradient(to right,transparent,#000 15%,#000 85%,transparent),linear-gradient(to bottom,transparent,#000 17%,#000 83%,transparent);
+ mask-composite:intersect;
+ pointer-events:none;
+ user-select:none;
+}
+.margin-art--left{left:max(-175px,calc((100% - 100vw)/2 + 10px))}
+.margin-art--right{right:max(-175px,calc((100% - 100vw)/2 + 10px))}
+.margin-art--portrait{width:clamp(230px,24vw,350px);opacity:.24}
+.threshold-copy{position:relative;isolation:isolate;max-width:var(--body-width);margin-inline:auto}
+.threshold-copy>.prose:last-child{margin-bottom:0}
+.threshold-copy>.margin-art.margin-art--application{width:clamp(294px,35vw,480px);max-width:calc(100vw - 70px);opacity:.31}
+/* 场景画四周渐隐得更长，让笔触自然散入纸面。 */
+.margin-art:not(.margin-art--portrait):not(.margin-art--definition){
+ width:clamp(380px,43vw,640px);
+ opacity:.48;
+ -webkit-mask-image:linear-gradient(to right,transparent,rgba(0,0,0,.10) 12%,rgba(0,0,0,.65) 28%,#000 38%,#000 62%,rgba(0,0,0,.65) 72%,rgba(0,0,0,.10) 88%,transparent),linear-gradient(to bottom,transparent,rgba(0,0,0,.14) 13%,rgba(0,0,0,.70) 30%,#000 39%,#000 61%,rgba(0,0,0,.70) 70%,rgba(0,0,0,.14) 87%,transparent);
+ mask-image:linear-gradient(to right,transparent,rgba(0,0,0,.10) 12%,rgba(0,0,0,.65) 28%,#000 38%,#000 62%,rgba(0,0,0,.65) 72%,rgba(0,0,0,.10) 88%,transparent),linear-gradient(to bottom,transparent,rgba(0,0,0,.14) 13%,rgba(0,0,0,.70) 30%,#000 39%,#000 61%,rgba(0,0,0,.70) 70%,rgba(0,0,0,.14) 87%,transparent);
+}
+.story>.prose--illustrated:has(+ figure)>.margin-art,
+.story>.prose--illustrated:has(+ .ledger-scroll)>.margin-art{
+ top:auto;
+ bottom:-10px;
+ transform:none;
+}
+.intro-chart-layout .side-copy{position:relative;isolation:isolate;overflow:hidden}
+.intro-chart-layout .margin-art--definition{
+ top:55%;
+ left:auto;
+ right:-4%;
+ width:min(96%,430px);
+ opacity:.25;
+ transform:translateY(-50%);
+}
+.closing-quotes{position:relative;isolation:isolate}
+.closing-quotes>.margin-art.margin-art--closing{position:relative;z-index:0;order:1;justify-self:center;top:auto;left:auto;right:auto;width:min(100%,690px);margin-top:-36px;opacity:.46;transform:none}
+.story>.prose--illustrated[data-paragraph="47"]>.margin-art{top:calc(50% + 24px)}
+.story>.prose--illustrated[data-paragraph="134"]>.margin-art{bottom:50%}
+.story>.prose--illustrated[data-paragraph="183"]>.margin-art{width:clamp(250px,27vw,390px)}
+@media(min-width:901px){
+ .story>.prose--illustrated[data-paragraph="192"]>.margin-art{bottom:-32px;width:min(520px,40vw)}
+}
+@media(max-width:900px){
+ .margin-art{width:clamp(300px,60vw,470px);opacity:.25}
+ .margin-art:not(.margin-art--portrait):not(.margin-art--definition){width:clamp(340px,70vw,530px);opacity:.45}
+ .closing-quotes>.margin-art.margin-art--closing{width:min(100%,690px);opacity:.46}
+ .margin-art--portrait{width:clamp(215px,40vw,320px);opacity:.22}
+ .intro-chart-layout .margin-art--definition{width:min(76%,390px)}
+}
+@media(max-width:600px){
+ .margin-art{width:min(88vw,370px);opacity:.21}
+ .margin-art:not(.margin-art--portrait):not(.margin-art--definition){width:min(calc(100vw - 20px),420px);opacity:.40}
+ .margin-art--portrait{width:min(68vw,265px);opacity:.20}
+ .intro-chart-layout .margin-art--definition{right:-3%;width:min(86%,330px);opacity:.22}
+ .closing-quotes>.margin-art.margin-art--closing{width:min(100%,440px);opacity:.40}
+ .story>.prose--illustrated[data-paragraph="183"]>.margin-art{width:min(74vw,290px)}
+}
+
+/* 专题图文沿用其他左右并排图表的边界。 */
+.theme-layout{margin-top:48px;margin-bottom:62px}
+.theme-layout .emphasis{white-space:nowrap}
+.theme-layout + .theme-layout{margin-top:0}
+.story > .theme-layout + .visual[data-figure="11"]{margin-top:38px}
+@media(max-width:900px){
+ .theme-layout{margin:48px auto 58px}
+ .theme-layout + .theme-layout{margin-top:0}
+ .story > .theme-layout + .visual[data-figure="11"]{margin-top:32px}
+}
+
+@media(max-width:760px){.theme-layout .side-copy .prose{text-wrap:balance}}
+
+/* 专题图表与说明交错排列，观展场景轻轻融入文字背后。 */
+.theme-copy--illustrated{position:relative;isolation:isolate}
+.theme-layout--bars .side-copy .prose{text-wrap:balance}
+.theme-copy--illustrated>.margin-art.margin-art--theme-viewers{
+ top:calc(100% - clamp(110px,10vw,150px));right:max(-75px, min(-16px, calc(556px - 50vw)));left:auto;width:clamp(400px,38vw,540px);opacity:.40;
+ transform:none;
+}
+@media(min-width:901px){
+ .theme-layout--bars{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);margin-bottom:90px}
+ .theme-layout--bars>.visual{grid-column:1;grid-row:1}
+ .theme-layout--bars>.side-copy{grid-column:2;grid-row:1}
+}
+@media(max-width:900px){
+ .theme-copy--illustrated>.margin-art.margin-art--theme-viewers{
+  top:auto;bottom:-18px;right:max(-16px,calc((100% - 100vw)/2 + 10px));left:auto;width:min(78vw,420px);opacity:.34;
+ }
+}
+
+

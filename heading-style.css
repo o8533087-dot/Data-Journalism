@@ -1,0 +1,17 @@
+/* 正文提问标题：沿用原字体，以矿物颗粒和少量暗金增强笔触。 */
+.story .turning-point{max-width:880px;text-align:center;font-size:clamp(30px,3.15vw,44px);line-height:1.48;color:#30483a}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+ .story .turning-point{background-image:url('assets/heading-mineral.webp');background-repeat:repeat;background-size:330px 330px;background-clip:text;-webkit-background-clip:text;color:transparent}
+}
+.story .turning-point .heading-phrase{white-space:nowrap}
+.story .turning-point--long{max-width:1020px;font-size:clamp(26px,3.05vw,42px)}
+.turning-point--long .heading-clause{display:block}
+
+@media(max-width:760px){
+ .story .turning-point{font-size:clamp(24px,7.1vw,34px);line-height:1.48}
+ .story .turning-point--long{font-size:clamp(23px,4vw,30px)}
+}
+@media(max-width:640px){
+ .story .turning-point--long{width:calc(100% + 24px);max-width:none;margin-inline:-12px;font-size:min(32px,5.5vw);letter-spacing:-.012em}
+ .turning-point--long .heading-clause>span{display:block}
+}

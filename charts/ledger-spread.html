@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>上海五家非国有博物馆的运营账本</title>
+<style>
+html, body {height: 100%; margin: 0; overflow: hidden; background: transparent;}
+body {display: grid; place-items: center;}
+#spread {position: relative;}
+#book-frame {
+ position: absolute;
+ left: 0;
+ top: 0;
+ width: 1200px;
+ height: 860px;
+ border: 0;
+ transform-origin: top left;
+ background: transparent;
+}
+</style>
+</head>
+<body>
+<div id="spread">
+ <iframe id="book-frame" src="ledger-updated.html?view=book" title="运营账本双页翻阅" scrolling="no"></iframe>
+</div>
+<script>
+(() => {
+ const width = 1200;
+ const normalHeight = 860;
+ const minimumHeight = 700;
+ const spread = document.getElementById('spread');
+ const book = document.getElementById('book-frame');
+ let lastProgress;
+
+ function fitSpread() {
+  const viewport = document.documentElement.getBoundingClientRect();
+  const scale = Math.min(viewport.width / width, viewport.height / minimumHeight);
+  if (scale <= 0) return;
+  const height = Math.min(normalHeight, Math.floor(viewport.height / scale));
+  spread.style.width = `${width * scale}px`;
+  spread.style.height = `${height * scale}px`;
+  book.style.height = `${height}px`;
+  book.style.transform = `scale(${scale})`;
+ }
+
+ addEventListener('message', event => {
+  if (event.source === book.contentWindow &&
+      ['museum-ledger-opened', 'museum-ledger-settled', 'museum-ledger-finished'].includes(event.data?.type)) {
+   parent.postMessage(event.data, '*');
+   return;
+  }
+  if (event.source !== parent || event.data?.type !== 'museum-ledger-progress') return;
+  lastProgress = event.data;
+  book.contentWindow?.postMessage(lastProgress, '*');
+ });
+ book.addEventListener('load', () => {
+  if (lastProgress) book.contentWindow.postMessage(lastProgress, '*');
+ });
+ if ('ResizeObserver' in window) new ResizeObserver(fitSpread).observe(document.documentElement);
+ addEventListener('resize', fitSpread);
+ fitSpread();
+})();
+</script>
+</body>
+</html>

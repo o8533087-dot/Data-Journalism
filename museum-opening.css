@@ -1,0 +1,84 @@
+
+.museum-opening .opening{height:320vh;position:relative}.museum-opening .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--paper);isolation:isolate}.museum-opening .facade{position:absolute;z-index:2;left:50%;top:calc(50% + var(--door-offset, 9svh));width:min(96vw, 1500px, 155svh);height:auto;max-width:none;transform-origin:50% 70%;transform:translate(-50%,-70%) scale(var(--zoom,1));opacity:var(--building-opacity,.22);will-change:transform,opacity;pointer-events:none}.museum-opening .title{position:absolute;z-index:4;left:0;top:45%;transform:translateY(-50%);width:100%;padding:0 20px;text-align:center;opacity:var(--title-opacity,1);will-change:opacity;pointer-events:none}.museum-opening .title h1{margin:0;font-family:MaShanZheng,'STKaiti',serif;font-weight:400;color:#344a3d;line-height:1.3;text-wrap:balance}.museum-opening .title .lead{display:block;font-size:clamp(65px,9vw,132px)}.museum-opening .title .sub{display:block;margin-top:20px;font-size:clamp(27px,3.4vw,50px)}@supports (-webkit-background-clip:text){.museum-opening .title h1{background:url('assets/title-stone.webp') repeat;background-size:512px;-webkit-background-clip:text;background-clip:text;color:transparent}}.museum-opening .hint{position:absolute;z-index:5;bottom:5vh;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;white-space:nowrap;font-size:12px;letter-spacing:.2em;color:#586c5c;opacity:var(--title-opacity,1)}.museum-opening .hint:after{content:"";display:block;width:1px;height:35px;background:#829487;animation:drift 2s ease-in-out infinite}@keyframes drift{50%{transform:translateY(7px);opacity:.4}}.museum-opening .trail{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:var(--title-opacity,1)}.museum-opening .relic{position:absolute;left:0;top:0;width:clamp(86px,9vw,132px);height:clamp(86px,9vw,132px);object-fit:contain;will-change:transform,opacity,filter;pointer-events:none}.museum-opening .cursor-glow{position:absolute;left:0;top:0;width:190px;height:190px;margin:-95px 0 0 -95px;border-radius:50%;background:radial-gradient(circle,rgba(210,191,137,.29) 0%,rgba(204,194,153,.17) 26%,rgba(200,202,170,.08) 46%,transparent 72%);opacity:0;transition:opacity .65s ease;will-change:transform;pointer-events:none;mix-blend-mode:multiply}.museum-opening .cursor-glow.is-visible{opacity:1}.museum-opening .hall{position:absolute;inset:0;overflow:hidden;background:#e8e4d4}.museum-opening .hall svg{width:100%;height:100%;display:block}.museum-opening .entry-hall{opacity:var(--hall-opacity,0);z-index:1}.museum-opening .hall-inner{position:fixed;inset:0;width:100vw;height:100vh;height:100svh;transform:scale(var(--hall-scale,1));transform-origin:50% 48%;will-change:transform}.museum-opening .hall .depth-frame{transform-origin:720px 460px;transform:scale(var(--frame-scale,1));opacity:var(--frame-opacity,.18);will-change:transform,opacity}.museum-opening .hall .depth-frame:nth-child(2){transform:scale(var(--frame-scale-1,1.7));opacity:var(--frame-opacity-1,.16)}.museum-opening .hall .depth-frame:nth-child(3){transform:scale(var(--frame-scale-2,2.7));opacity:var(--frame-opacity-2,.12)}.museum-opening .hall:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(38,58,45,.17),transparent 30%,transparent 70%,rgba(38,58,45,.17));pointer-events:none}.museum-opening .journey{position:relative;background:#e8e4d4}.museum-opening .journey-bg{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;clip-path:inset(0)}.museum-opening .journey-bg::after{content:"";position:absolute;inset:0;background:var(--paper) var(--paper-grain) 0 0 / 240px 240px;opacity:var(--exit-opacity,0);pointer-events:none}.museum-opening .exit-space{height:200vh;height:200svh}.museum-opening .journey-copy{position:relative;z-index:2;margin-top:-100vh;margin-top:-100svh;padding:25vh 20px 40vh}.museum-opening .passage{min-height:100vh;display:flex;align-items:center;justify-content:center}.museum-opening .passage p{margin:0;width:fit-content;max-width:min(820px, 100%);padding:28px 32px;text-align:center;font-size:clamp(19px,1.8vw,26px);line-height:2.1;letter-spacing:.025em;text-wrap:balance;color:#30453a;text-shadow:0 1px 20px #f7f1e4,0 1px 35px #f7f1e4;background:radial-gradient(ellipse,rgba(242,234,219,.95) 10%,rgba(242,234,219,.8) 53%,transparent 75%);transition:opacity .8s ease,transform .8s ease}.js-ready .museum-opening .passage p{opacity:.18;transform:translateY(22px)}.js-ready .museum-opening .passage.active p{opacity:1;transform:none}.museum-opening .passage strong{font-weight:600;color:var(--accent);white-space:nowrap}.museum-opening .keep{white-space:nowrap}.museum-opening .end{position:relative;min-height:100vh;min-height:100svh;text-align:center;padding:90px 24px 110px;background:var(--paper)}.museum-opening .end p{margin:0 0 18px;font-family:MaShanZheng,serif;font-size:clamp(29px,4vw,42px)}.museum-opening .end span{font-size:14px;color:#52685a;letter-spacing:.1em}
+@media(max-width:700px){.museum-opening .title{top:43%}.museum-opening .title .lead{font-size:clamp(42px,14vw,78px);white-space:nowrap}.museum-opening .title .sub{max-width:520px;margin:18px auto 0;font-size:clamp(24px,6.5vw,36px);line-height:1.5}.museum-opening .hint{bottom:6vh}.museum-opening .passage p{padding:25px 12px;font-size:18px;line-height:2}.museum-opening .opening{height:300vh}.museum-opening .passage{min-height:95vh}.museum-opening .relic{width:105px;height:105px}}
+@media(prefers-reduced-motion:reduce){.museum-opening .opening{height:100vh}.museum-opening .facade{opacity:.22!important;transform:translate(-50%,-70%)!important}.museum-opening .title{opacity:1!important}.museum-opening .entry-hall,.museum-opening .trail,.museum-opening .hint:after{display:none}.js-ready .museum-opening .passage p,.museum-opening .passage p{opacity:1;transform:none;transition:none}.museum-opening .hall-inner{transform:none!important}.museum-opening .journey-copy{padding-top:10vh}}.museum-opening .passage{position:relative;isolation:isolate}.museum-opening .passage.has-art{overflow:clip}.museum-opening .has-art p{position:absolute;z-index:2;top:18%;left:50%;transform:translateX(-50%);width:min(820px,94%)}.js-ready .museum-opening .has-art p{transform:translate(-50%,22px)}.js-ready .museum-opening .has-art.active p{transform:translateX(-50%)}.museum-opening .scene-art{position:absolute;display:block;height:auto;pointer-events:none;opacity:var(--art-opacity,1);transform:translateY(var(--art-y,0px));will-change:opacity,transform;filter:drop-shadow(0 12px 18px rgba(45,62,49,.12))}.museum-opening .art-map{width:min(45vw,650px);left:3%;bottom:7%}.museum-opening .art-family{width:min(32vw,455px);right:4%;bottom:0}.museum-opening .art-crowd{width:min(76vw,1100px);left:50%;bottom:0;translate:-50% 0}.museum-opening .art-students{width:min(48vw,690px);left:3%;bottom:2%}.museum-opening .art-objects{width:min(49vw,710px);right:3%;bottom:4%}
+@media(max-width:700px){.museum-opening .has-art p{top:13%;width:calc(100% - 24px)}.museum-opening .art-map{width:60%;left:-7%;bottom:10%}.museum-opening .art-family{width:58%;right:-4%;bottom:3%}.museum-opening .art-crowd{width:115%;max-width:none}.museum-opening .art-students{width:100%;left:-12%;bottom:4%}.museum-opening .art-objects{width:100%;right:-8%;bottom:7%}}
+@media(prefers-reduced-motion:reduce){.museum-opening .scene-art{opacity:1!important;transform:none!important}.js-ready .museum-opening .has-art p{transform:translateX(-50%)}}
+
+
+.museum-opening{--paper:#f2eadb;--ink:#35463d;--accent:#914b38;overflow:clip}.museum-opening .journey-copy{padding-bottom:20vh}
+/* Let the first article heading enter as the exit reaches the paper background. */
+.museum-opening + .story{position:relative;z-index:2;margin-top:-35vh}
+/* Contain the fixed-position corridor artwork within the opening's bounds. */
+.museum-opening{clip-path:inset(0)}
+/* Bring the first article heading into view during the final fade. */
+.museum-opening .exit-space{height:140vh;height:140svh}
+.museum-opening + .story{margin-top:-65vh}
+/* 将开场末尾裁切边缘与正文纸色自然接合。 */
+.museum-opening + .story::before{content:"";position:absolute;z-index:-1;top:calc(65vh - 2px);left:50%;width:100vw;height:5px;transform:translateX(-50%);background:var(--paper) var(--paper-grain) 0 0 / 240px 240px;pointer-events:none}
+
+/* 两段走廊沿用同一张画面，随原有滚动推进；轻柔的暖色遮罩让文字更易阅读。 */
+.museum-opening .hall-art{
+ background-image:linear-gradient(rgba(242,234,219,.1),rgba(242,234,219,.16)),url('淡石绿矿物风博物馆走廊.webp');
+ background-position:center center;
+ background-size:cover;
+ background-repeat:no-repeat;
+}
+
+/* 每一屏是一组完整的文字和插画，文字始终居中。 */
+.museum-opening .journey-copy{padding:25vh 0 20vh}
+.museum-opening .passage{min-height:100vh;min-height:100svh}
+.museum-opening .passage.has-art .passage-copy{
+ position:absolute;
+ z-index:2;
+ top:50%;
+ left:50%;
+ width:min(900px,calc(100% - 48px));
+ padding:26px 32px;
+ transform:translate(-50%,-50%);
+ color:#30453a;
+ text-align:center;
+ font-size:clamp(19px,1.8vw,26px);
+ line-height:1.95;
+ letter-spacing:.025em;
+ background:radial-gradient(ellipse,rgba(242,234,219,.94) 8%,rgba(242,234,219,.78) 53%,transparent 76%);
+ transition:opacity .8s ease,transform .8s ease;
+}
+.museum-opening .passage.has-art .passage-copy p{
+ position:static;
+ width:auto;
+ max-width:none;
+ margin:0;
+ padding:0;
+ color:inherit;
+ font:inherit;
+ letter-spacing:inherit;
+ text-align:inherit;
+ text-wrap:balance;
+ text-shadow:0 1px 20px #f7f1e4,0 1px 35px #f7f1e4;
+ background:none;
+ opacity:1;
+ transform:none;
+ transition:none;
+}
+.museum-opening .passage.has-art .passage-copy p+p{margin-top:0}
+.js-ready .museum-opening .passage.has-art .passage-copy p{opacity:1;transform:none}
+.js-ready .museum-opening .passage.has-art .passage-copy{opacity:.18;transform:translate(-50%,calc(-50% + 22px))}
+.js-ready .museum-opening .passage.has-art.active .passage-copy{opacity:1;transform:translate(-50%,-50%)}
+.museum-opening .art-map{width:min(21vw,300px,36svh);top:auto;right:0;bottom:calc(100% - 5px);left:auto}
+.museum-opening .art-crowd{width:min(60vw,820px,78svh);left:50%;bottom:0;translate:-50% 0}
+.museum-opening .art-objects{width:min(29vw,420px,46svh);right:auto;left:9%;bottom:4%}
+.museum-opening .art-family{width:min(30vw,430px,44svh);right:9%;left:auto;bottom:0}
+.museum-opening .art-students{width:min(42vw,580px,65svh);right:auto;left:9%;bottom:0}
+
+@media(max-width:700px){
+ .museum-opening .passage.has-art .passage-copy{width:calc(100% - 28px);padding:20px 8px;font-size:17px;line-height:1.85;letter-spacing:.01em}
+ .museum-opening .art-map{width:min(39vw,150px,22svh);top:auto;right:0;bottom:calc(100% - 5px);left:auto}
+ .museum-opening .art-crowd{width:min(112%,69svh);max-width:none;bottom:0}
+ .museum-opening .art-objects{width:min(44vw,34svh);right:auto;left:6%;bottom:3%}
+ .museum-opening .art-family{width:min(47vw,40svh);right:7%;left:auto;bottom:0}
+ .museum-opening .art-students{width:min(83%,52svh);right:auto;left:8%;bottom:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .js-ready .museum-opening .passage.has-art .passage-copy{opacity:1;transform:translate(-50%,-50%);transition:none}
+}

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>国有与非国有博物馆客流增长率对比（2021—2025）</title><style>
+:root{--main:#78958D;--aux:#6B8F83;--accent:#A65D4E;--dot:#D3A673;
+ --bg:#F2EADB;--ink:#2C3B33;--muted:#626C60;--grid:#E7E1D4;--card:#F2EADB}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:900px;margin:0 auto;padding:34px 22px 48px}
+h1{font-family:"Source Han Serif SC","Noto Serif CJK SC","Songti SC","SimSun",serif;font-size:32px;font-weight:700;letter-spacing:1px;margin:0 0 4px}
+.rule{height:3px;width:64px;background:var(--accent);margin:14px 0 22px;border-radius:2px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.ctrls{display:flex;flex-wrap:wrap;gap:9px;align-items:center;font-size:13px}
+.ctrls label{color:var(--muted)}
+select,button{font-family:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--grid);border-radius:6px;padding:7px 11px;cursor:pointer;outline:none}
+select:hover,button:hover{border-color:var(--aux)}
+.ctrls :is(select,button):focus-visible{outline:2px solid var(--main);outline-offset:2px}
+.tabs{display:flex;gap:4px;background:#F1ECE0;padding:4px;border-radius:8px}
+.tabs button{border:none;background:transparent;padding:7px 16px;border-radius:6px;color:var(--muted)}
+.tabs button.on{background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 1px 5px rgba(44,59,51,.09)}
+.panel{background:var(--card);border:1px solid var(--grid);border-radius:10px;padding:20px 18px 14px;box-shadow:0 2px 14px rgba(44,59,51,.045);min-width:0}
+.panel svg{width:100%;height:auto;display:block;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.lg{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;padding:5px 10px;border:1px solid var(--grid);border-radius:20px;cursor:pointer;user-select:none;background:var(--card);transition:opacity .18s,background .18s}
+.lg:hover{background:#F5F1E7}
+.lg.off{opacity:.38}
+.sw{width:14px;height:14px;border-radius:3px;flex:none}
+.sw.line{height:0;border-radius:0;border-top:3px solid;position:relative}
+.sw.line::after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:var(--card);border:2px solid currentColor;left:3px;top:-5.5px}
+.hit{cursor:pointer}
+.tip{position:fixed;pointer-events:none;z-index:99;background:#25342C;color:#F7F4EC;font-size:12.5px;line-height:1.7;padding:11px 13px;border-radius:7px;box-shadow:0 6px 22px rgba(0,0,0,.2);opacity:0;transform:translateY(-4px);transition:opacity .12s;max-width:250px}
+.tip.on{opacity:1;transform:translateY(0)}
+.tip b{font-size:13.5px}
+.tip .r{display:flex;justify-content:space-between;gap:18px}
+.tip .k{color:#B9C9BE}
+.tip hr{border:none;border-top:1px solid #46584B;margin:7px 0}
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card)}
+th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--grid);white-space:nowrap}
+th{background:#F5F1E7;font-weight:700;color:var(--ink);position:sticky;top:0}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+tbody tr{cursor:pointer;transition:background .15s}
+tbody tr:hover{background:#F5F1E7}
+tbody tr.focus{background:#EAF1EF;box-shadow:inset 3px 0 0 var(--main)}
+.pos{color:var(--accent);font-weight:600}
+.neg{color:var(--main);font-weight:600}
+.hidden{display:none}
+@media(max-width:900px){.wrap{padding:24px 14px 36px}h1{font-size:25px}}
+</style><style id="story-embed-style">
+html{height:auto!important;min-height:0!important;background:#F2EADB!important;overflow-x:hidden}
+body{margin:0!important;min-height:0!important;height:auto!important;background:#F2EADB!important}
+</style><style>
+:root{--bg:#F2EADB;--card:#F2EADB;--grid:#d9d1c1;--ink:#35443e;--muted:#626c60;--main:#78958d;--accent:#a65d4e}
+.wrap{max-width:1080px;padding:8px 0 16px!important}
+.wrap>.rule{display:none}.wrap>h1{display:block;font-family:"Songti SC","Noto Serif CJK SC",serif;font-size:clamp(19px,3.8vw,24px);line-height:1.45;letter-spacing:0;font-weight:600;margin:0 0 18px;color:#35463d;text-wrap:pretty}
+.panel{border:none;border-radius:0;box-shadow:none;padding:16px 0 4px;background:transparent}
+#chart{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#a4947b transparent}#chart svg{min-width:0}
+.tabs{border-radius:0;background:#e7decd}.tabs button{border-radius:0}.tabs button.on{background:#f8f3e9;box-shadow:none}
+select,button{border-radius:2px}.lg{border-radius:2px;background:transparent}
+@media(max-width:600px){.bar{gap:14px}.ctrls{font-size:12px;gap:5px}.ctrls select,.ctrls button{padding:7px}.tabs button{padding:8px 12px}}
+</style><script>
+(() => {
+  window.__museumMotionEnabled = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.__museumFinishAnimations = [];
+  const apply = enabled => {
+    window.__museumMotionEnabled = enabled;
+    if (!enabled) window.__museumFinishAnimations.forEach(finish => finish());
+    const visit = root => {
+      let style = root.querySelector('#museum-motion-override');
+      if (!style) {
+        style = document.createElement('style'); style.id = 'museum-motion-override';
+        (root === document ? document.head : root).append(style);
+      }
+      style.textContent = enabled ? '' : '*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}';
+      root.querySelectorAll('*').forEach(node => { if (node.shadowRoot) visit(node.shadowRoot); });
+    };
+    visit(document);
+  };
+  addEventListener('message', event => {
+    if (event.source !== parent || event.data?.type !== 'museum-motion' || typeof event.data.enabled !== 'boolean') return;
+    apply(event.data.enabled);
+  });
+  addEventListener('load', () => apply(window.__museumMotionEnabled));
+})();
+</script></head><body>
+<div class="wrap">
+<h1>国有与非国有博物馆客流增长率对比<span style="white-space:nowrap">（2021—2025）</span></h1><div class="rule"></div>
+<div class="bar">
+  <div class="ctrls"><label>年份范围</label><select id="from"></select><span style="color:var(--muted)">—</span><select id="to"></select>
+    <button id="reset">重置</button></div>
+</div>
+<div id="charts"><div class="panel"><div class="legend" id="lg"></div><div id="chart"></div></div></div>
+</div><div class="tip" id="tip"></div>
+<script>"use strict";
+const SHOW_INIT={gs:true,gx:true};
+
+const RAW=[
+ {y:2020,s:{n:3930,f:470267132},x:{n:1858,f:69277808}},
+ {y:2021,s:{n:4194,f:701061616},x:{n:1989,f:78172452}},
+ {y:2022,s:{n:4390,f:511351399},x:{n:2175,f:66614384}},
+ {y:2023,s:{n:4586,f:1180119526},x:{n:2247,f:111732540}},
+ {y:2024,s:{n:4665,f:1372929979},x:{n:2345,f:117837803}},
+ {y:2025,s:{n:4715,f:1472752326},x:{n:2472,f:130292551}}
+];
+const C={main:'#78958D',aux:'#6B8F83',accent:'#A65D4E',dot:'#D3A673',ink:'#2C3B33',muted:'#626C60',grid:'#E7E1D4',bg:'#F2EADB',card:'#F2EADB'};
+const byYear=Object.fromEntries(RAW.map(r=>[r.y,r]));
+function metrics(y){
+  const r=byYear[y],p=byYear[y-1];
+  const q=r.x.n/(r.s.n+r.x.n)*100,f=r.x.f/(r.s.f+r.x.f)*100;
+  return {y,q,f,gap:q-f,gs:p?(r.s.f/p.s.f-1)*100:null,gx:p?(r.x.f/p.x.f-1)*100:null,
+    avgS:r.s.f/r.s.n,avgX:r.x.f/r.x.n,ratio:(r.s.f/r.s.n)/(r.x.f/r.x.n)};
+}
+const M=Object.fromEntries(RAW.filter(r=>r.y>=2021).map(r=>[r.y,metrics(r.y)]));
+const YEARS=[2021,2022,2023,2024,2025];
+const S={from:2021,to:2025,view:'charts',focus:null,show:SHOW_INIT};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>n>=1e8?(n/1e8).toFixed(2)+'亿':(n/1e4).toFixed(0)+'万';
+const pct=(v,d=1)=>(v>0?'+':'')+v.toFixed(d)+'%';
+const years=()=>YEARS.filter(y=>y>=S.from&&y<=S.to);
+const tip=document.getElementById('tip');
+
+const selF=document.getElementById('from'),selT=document.getElementById('to');
+YEARS.forEach(y=>{selF.add(new Option(y,y));selT.add(new Option(y,y));});
+selF.value=S.from;selT.value=S.to;
+function syncSel(){
+  S.from=+selF.value;S.to=+selT.value;
+  if(S.from>S.to){if(document.activeElement===selF){selT.value=S.from;S.to=S.from;}else{selF.value=S.to;S.from=S.to;}}
+  render();
+}
+selF.onchange=syncSel;selT.onchange=syncSel;
+document.getElementById('reset').onclick=()=>{
+  S.from=2021;S.to=2025;S.focus=null;S.show=Object.assign({},SHOW_INIT);
+  selF.value=2021;selT.value=2025;render();
+};
+function legend(el,items){
+  el.innerHTML=items.map(it=>`<span class="lg ${S.show[it.k]?'':'off'}" data-k="${it.k}">
+    <span class="sw ${it.line?'line':''}" style="${it.line?'color:'+it.c+';border-color:'+it.c:'background:'+it.c}"></span>${it.label}</span>`).join('');
+  el.querySelectorAll('.lg').forEach(x=>x.onclick=()=>{S.show[x.dataset.k]=!S.show[x.dataset.k];render();});
+}
+function showTip(e,y,series,value){
+  const r=byYear[y],m=M[y]||{};
+  let extra='';
+  if(series==='数量占比'||series==='客流占比')extra=`<div class="r"><span class="k">占比缺口</span><span>${m.gap.toFixed(1)}pp</span></div>`;
+  if(series==='国有增长率'||series==='非国有增长率')extra=`<div class="r"><span class="k">另一类同比</span><span>${pct(series==='国有增长率'?m.gx:m.gs)}</span></div>`;
+  tip.innerHTML=`<b>${y} 年 · ${esc(series)}</b><div style="font-size:17px;font-weight:700;margin:3px 0 5px">${esc(value)}</div>
+    <hr><div class="r"><span class="k">国有：馆数 / 客流</span><span>${r.s.n} / ${fmt(r.s.f)}</span></div>
+    <div class="r"><span class="k">非国有：馆数 / 客流</span><span>${r.x.n} / ${fmt(r.x.f)}</span></div>
+    <div class="r"><span class="k">单馆平均客流</span><span>${(m.avgS/1e4).toFixed(1)}万 / ${(m.avgX/1e4).toFixed(1)}万</span></div>${extra}`;
+  tip.classList.add('on');
+  const pad=14,w=tip.offsetWidth,h=tip.offsetHeight;
+  tip.style.left=Math.min(e.clientX+pad,window.innerWidth-w-10)+'px';
+  tip.style.top=Math.max(8,Math.min(e.clientY-h-10,window.innerHeight-h-10))+'px';
+}
+function hideTip(){tip.classList.remove('on');}
+function wire(root){
+  root.onpointermove=e=>{const t=e.target.closest('[data-y]');if(!t){hideTip();return;}showTip(e,+t.dataset.y,t.dataset.s,t.dataset.v);};
+  root.onpointerleave=hideTip;
+  root.onclick=e=>{const t=e.target.closest('[data-y]');if(!t)return;S.focus=+t.dataset.y;render();};
+}
+function chart(){
+  const ys=years(),compact=window.innerWidth<600,W=compact?400:800,H=compact?400:470,
+    x0=compact?44:66,x1=compact?388:770,y0=compact?34:40,y1=compact?330:390;
+  const MIN=-40,MAX=140,SPAN=MAX-MIN,ZERO=y1-(0-MIN)/SPAN*(y1-y0);
+  const Y=v=>ZERO-v/SPAN*(y1-y0);
+  const cw=compact?17:(ys.length>=5?36:46),off=compact?14:(ys.length>=5?30:34);
+  const CX=i=>x0+(i+.5)*(x1-x0)/ys.length;
+  let s=`<svg viewBox="0 0 ${W} ${H}" aria-label="客流增长率对比">`;
+  for(let v=-40;v<=140;v+=20){
+    const zero=v===0;
+    s+=`<line x1="${x0}" y1="${Y(v)}" x2="${x1}" y2="${Y(v)}" stroke="${zero?C.ink:C.aux}" stroke-width="${zero?1.8:1}" opacity="${zero?.5:.22}"/>
+      <text x="${x0-10}" y="${Y(v)+4}" text-anchor="end" font-size="12.5" fill="${zero?C.ink:C.muted}" font-weight="${zero?700:400}">${v}%</text>`;
+  }
+  const placedLabels=[];
+  ys.forEach((y,i)=>{
+    const m=M[y],cx=CX(i),colW=(x1-x0)/ys.length;
+    s+=`<rect x="${cx-colW/2}" y="${y0}" width="${colW}" height="${y1-y0}" fill="transparent"
+      class="hit" data-y="${y}" data-s="年度概览" data-v="国有 ${pct(m.gs)} / 非国有 ${pct(m.gx)}"/>`;
+    [[m.gs,'gs',C.main,'国有增长率',-off],[m.gx,'gx',C.accent,'非国有增长率',off]].forEach(([v,k,col,name,o])=>{
+      if(!S.show[k])return;
+      const yy=Y(v),top=Math.min(yy,ZERO),h=Math.max(2,Math.abs(yy-ZERO)),lab=pct(v);
+      s+=`<rect x="${cx+o-cw/2}" y="${top}" width="${cw}" height="${h}" rx="2" fill="${col}"
+        class="hit" data-y="${y}" data-s="${name}" data-v="${lab}"/>`;
+      const dy=!compact&&name==='非国有增长率'?19:0;
+      let ly=v>0?yy-12-dy:yy+22+dy;
+      if(compact){
+        const lx=cx+o;
+        for(let attempt=0;attempt<10;attempt++){
+          const collision=placedLabels.find(label=>Math.abs(label.x-lx)<48&&Math.abs(label.y-ly)<24);
+          if(!collision)break;
+          ly=collision.y+(v<0?24:-24);
+        }
+        placedLabels.push({x:lx,y:ly});
+      }
+      s+=`<text x="${cx+o}" y="${ly}" text-anchor="middle" font-size="14" font-weight="700" fill="${col}"
+        stroke="${C.card}" stroke-width="3.5" paint-order="stroke" class="hit" data-y="${y}" data-s="${name}" data-v="${lab}">${lab}</text>`;
+    });
+    s+=`<text x="${cx}" y="${y1+(compact?53:30)}" text-anchor="middle" font-size="15" font-weight="${S.focus===y?'700':'600'}"
+      fill="${S.focus===y?C.accent:C.ink}">${y}</text>`;
+  });
+  return s+'</svg>';
+}
+function render(){
+  legend(document.getElementById('lg'),[
+    {k:'gs',c:C.main,label:'国有博物馆'},
+    {k:'gx',c:C.accent,label:'非国有博物馆'}]);
+  const c=document.getElementById('chart');c.innerHTML=chart();wire(c);
+}
+render();
+addEventListener('resize',render,{passive:true});
+
+</script><script>
+(() => {
+  let scheduled = false, last = 0;
+  const report = () => {
+    scheduled = false;
+    const height = Math.ceil(document.body.getBoundingClientRect().height) + 2;
+    if (height !== last) {
+      last = height;
+      parent.postMessage({type:'museum-chart-height', id:"visitor-growth", height}, '*');
+    }
+  };
+  const schedule = () => { if (!scheduled) { scheduled = true; requestAnimationFrame(report); } };
+  new ResizeObserver(schedule).observe(document.body);
+  addEventListener('load', schedule);
+  addEventListener('resize', schedule);
+  document.fonts.ready.then(schedule);
+  schedule();
+})();
+</script></body><link rel="stylesheet" href="chart-page.css"></html>

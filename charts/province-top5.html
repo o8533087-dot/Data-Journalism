@@ -1,0 +1,1101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>全国非国有博物馆 TOP5</title>
+</head>
+<body style="margin:0;background:#f2e9dc">
+<div data-museum-top5>
+  <template data-common>
+    <style>
+      :host {
+        --wall: #f2e9dc;
+        --paper: #4a3f35;
+        --ink: #4a3f35;
+        --quiet: #645548;
+        --bronze: #b08a5e;
+        --terracotta: #a65d4e;
+        --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+        display: block;
+        container: museum-wing / inline-size;
+        min-inline-size: 0;
+        background: transparent;
+        color: var(--ink);
+        font: 400 14px/1.45 var(--sans);
+        color-scheme: light;
+        direction: ltr;
+        text-align: start;
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      ::selection { color: #453128; background: #e7d1b4; }
+      [hidden] { display: none !important; }
+
+      figure {
+        /* 两侧等宽，左侧容纳刻度。宽屏单柜上限沿用原来的 98.4px。 */
+        --axis-gutter: clamp(30px, 7.5cqi, 44px);
+        --inset: var(--axis-gutter);
+        --column-gap: clamp(5px, 1.02cqi, 13px);
+        --w: clamp(48px, (100cqi - 2 * var(--axis-gutter) - 4 * var(--column-gap)) / 5, 98.4px);
+        --top-cover: 7px;
+        --bottom-cover: 7px;
+        --value-size: min(25px, calc(var(--w) * .336));
+        --province-size: 15px;
+        --plate-height: calc(11px + var(--province-size) * 1.18 + var(--value-size));
+        position: relative;
+        max-inline-size: calc(492px + 4 * var(--column-gap) + 2 * var(--axis-gutter));
+        margin: 0 auto;
+      }
+      .scroll {
+        position: relative;
+        overflow-x: auto;
+        padding: 2px var(--axis-gutter) 6px;
+        scrollbar-width: thin;
+        scrollbar-color: #aa9173 transparent;
+        overscroll-behavior-inline: contain;
+      }
+      .scroll:focus-visible { outline: 1px solid #8b6a4d; outline-offset: -2px; }
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: var(--column-gap);
+        min-inline-size: calc(240px + 4 * var(--column-gap));
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .gallery:empty { block-size: calc(var(--cabinet-height) + var(--plate-height)); }
+      .exhibit { position: relative; min-inline-size: 0; }
+      .nameplate {
+        display: grid;
+        justify-items: center;
+        gap: 3px;
+        padding-block-start: 8px;
+        block-size: var(--plate-height);
+        contain: size layout style;
+        text-align: center;
+        white-space: nowrap;
+      }
+      .province {
+        padding-inline-start: .045em;
+        color: var(--ink);
+        font: 600 var(--province-size)/1.18 "Songti SC", STSong, "Noto Serif CJK SC", SimSun, serif;
+        letter-spacing: .045em;
+      }
+      .count, .percentage {
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        gap: 2px;
+        inline-size: 100%;
+        color: #64483a;
+        font: 600 var(--value-size)/1 "Baskerville", "Times New Roman", Georgia, serif;
+        font-variant-numeric: tabular-nums lining-nums;
+      }
+      .unit, .percent-sign {
+        margin-inline-start: 1px;
+        color: #695849;
+        font: 500 .53em/1 var(--sans);
+      }
+      .cabinet-button {
+        position: absolute;
+        inset: 0;
+        z-index: 4;
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+        border: 0;
+        border-radius: 2px;
+        padding: 0;
+        background: transparent;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .cabinet-button:focus-visible { outline: 2px solid #834e3c; outline-offset: -1px; }
+      .exhibit:hover .cabinet, .exhibit.is-selected .cabinet { box-shadow: 0 0 0 1px #aa8561, 0 6px 9px -5px #715a43; }
+      .exhibit.is-selected .province { color: #7c493a; }
+      figcaption {
+        display: flex;
+        justify-content: flex-start;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 5px 13px;
+        margin: 0 var(--inset) 0 var(--axis-gutter);
+        padding: 4px 0 1px;
+        border: 0;
+        color: var(--quiet);
+        font-size: 11px;
+        line-height: 1.5;
+      }
+      .legend { gap: 5px 12px; }
+      .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+      .legend-swatch {
+        position: relative;
+        flex: none;
+        inline-size: 12px;
+        block-size: 10px;
+        outline: none;
+        border: 1px solid #90775e;
+      }
+      .legend-swatch.pedestal-key { background: var(--terracotta); }
+      .detail {
+        position: absolute;
+        z-index: 8;
+        inline-size: min(252px, calc(100% - 18px));
+        max-block-size: calc(100% - 16px);
+        overflow: auto;
+        padding: 10px 12px 12px;
+        border: 1px solid #c5ad8e;
+        border-radius: 4px;
+        background: #fbf5ea;
+        color: var(--ink);
+        box-shadow: 0 5px 16px #62473120;
+      }
+      .detail header { display: flex; align-items: center; justify-content: space-between; gap: 7px; }
+      .detail h2 { margin: 0; color: #64483a; font: 650 17px/1.25 var(--sans); }
+      .close {
+        display: grid;
+        place-items: center;
+        inline-size: 29px;
+        block-size: 29px;
+        flex: none;
+        padding: 0;
+        border: 0;
+        border-radius: 3px;
+        background: transparent;
+        color: #6b5847;
+        cursor: pointer;
+      }
+      .close:hover { background: #efe3d3; }
+      .close:focus-visible { outline: 2px solid #835a40; outline-offset: 1px; }
+      .close svg { inline-size: 15px; block-size: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+      .detail dl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 11px; margin: 3px 0 0; }
+      .detail dt { color: #645548; font-size: 11px; }
+      .detail dd { margin: 1px 0 0; color: #72483a; font: 650 22px/1.12 "Baskerville", "Times New Roman", serif; font-variant-numeric: lining-nums tabular-nums; }
+      .detail .rank dd { padding-block-start: 2px; color: var(--ink); font: 620 14px/1.35 var(--sans); }
+      @container museum-wing (max-width: 620px) {
+        figure {
+          --province-size: 14px;
+          --value-size: min(22px, calc(var(--w) * .336));
+        }
+        .detail {
+          position: relative;
+          inset: auto !important;
+          inline-size: min(296px, calc(100% - 16px));
+          max-block-size: none;
+          margin: 1px auto 7px;
+        }
+      }
+      @container museum-wing (max-width: 400px) {
+        .count, .percentage { gap: 1px; }
+        .unit, .percent-sign { margin-inline-start: 0; }
+      }
+    </style>
+  </template>
+  <div data-museum-share data-count-cabinets lang="zh-CN">
+    <template>
+      <style>
+        figure {
+          --travel: min(223px, calc(var(--w) * 2.39));
+          --headroom: min(93px, calc(var(--w) * 1.0165));
+          --specimen: min(74px, calc(var(--w) * .754));
+          --cabinet-height: calc(var(--travel) + var(--headroom) + var(--top-cover) + var(--bottom-cover));
+          padding-block: 10px 9px;
+        }
+
+        @container museum-wing (max-width: 460px) {
+          figure .scale { inset-inline-start: calc(var(--axis-gutter) - 27px); }
+          .scale .scale-tick, .scale .scale-unit { inset-inline-end: 6px; }
+          .scale .scale-tick::after { inset-inline-start: calc(100% + 3px); }
+        }
+        .cabinet {
+          --rail: 3px;
+          --cover: var(--top-cover);
+          --foot: var(--bottom-cover);
+          --deck: clamp(6px, calc(var(--w) * .11), 8px);
+          position: relative;
+          isolation: isolate;
+          padding-inline: var(--rail);
+          border-radius: 2px 2px 1.5px 1.5px;
+          background: linear-gradient(90deg, #977652 0, #b79a75 1px, #8f704e 3px,
+            transparent 3px calc(100% - 3px), #8b6e4e calc(100% - 3px), #b29468 calc(100% - 1px), #967753 100%);
+          box-shadow: 0 6px 9px -6px #58452e75;
+        }
+        .crown, .base {
+          position: relative;
+          z-index: 3;
+          margin-inline: calc(-1 * var(--rail));
+        }
+        .crown {
+          block-size: var(--cover);
+          clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 3px, 100% 100%, 0 100%, 0 3px);
+          background: linear-gradient(180deg, #d2ba95 0 1px, #b08a5e 1px 52%, #957550 53%, #87694a 100%);
+        }
+        .base {
+          block-size: var(--foot);
+          margin-inline: calc(-1 * var(--rail) - 1px);
+          clip-path: polygon(1px 0, calc(100% - 1px) 0, 100% 2px, 100% 100%, 0 100%, 0 2px);
+          border-radius: 0 0 2px 2px;
+          background: linear-gradient(180deg, #b59670 0 1px, #a58562 1px 52%, #85694e 53%, #796149 100%);
+        }
+        .chamber {
+          position: relative;
+          isolation: isolate;
+          overflow: hidden;
+          background: linear-gradient(0deg, #b8a18a72, transparent 4.7%),
+            radial-gradient(ellipse 90% 74% at 45% 1%, #fff5e1 0%, #fff2da70 32%, transparent 83%),
+            linear-gradient(90deg, #c8b5a0, #e6d8c5 12%, #e9ddcc 62%, #cbb8a4 100%);
+          box-shadow: inset 1px 0 3px #745b3d45, inset -1px 0 3px #70594145, inset 0 2px 4px #8d6e4540;
+          block-size: calc(var(--headroom) + var(--travel));
+        }
+        .chamber::before {
+          content: "";
+          position: absolute;
+          z-index: 1;
+          inset: 0;
+          pointer-events: none;
+          background: linear-gradient(90deg, #77593829, transparent 5.3% 94.5%, #87674624);
+        }
+        .lamp {
+          position: absolute;
+          z-index: 1;
+          inset-block-start: -1px;
+          inset-inline: 36%;
+          block-size: 3px;
+          border-radius: 0 0 46% 46%;
+          background: linear-gradient(#9b7d56 0 32%, #eed9b1 34% 80%, #c0a680 100%);
+          box-shadow: 0 4px 7px 1px #fff0ce56;
+        }
+        .lift {
+          position: absolute;
+          z-index: 2;
+          inset: auto 0 0;
+          transform: translateY(100%);
+          pointer-events: none;
+          block-size: var(--travel);
+        }
+        .pedestal {
+          position: absolute;
+          inset: 0 12%;
+          background: radial-gradient(ellipse at 35% 15%, #f3c7a720 0 .5px, transparent .8px) 0 0 / 7px 7px,
+            radial-gradient(ellipse at 65% 72%, #6e3f4125 0 .5px, transparent .8px) 0 0 / 9px 8px,
+            linear-gradient(90deg, #8e5146 0%, #ab6b5b 11%, #a65d4e 12% 86%, #92574b 88%, #865246 100%);
+          box-shadow: 3px 3px 5px #6a49343b, inset 0 1px #73463872;
+        }
+        .deck {
+          position: absolute;
+          inset-inline: 8%;
+          inset-block-end: 100%;
+          block-size: var(--deck);
+        }
+        .deck::before, .deck::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+        }
+        .deck::before {
+          clip-path: polygon(8% 0, 92% 0, 100% 62%, 100% 100%, 0 100%, 0 62%);
+          background: linear-gradient(105deg, #e5c9ad 2%, #d4b99c 56%, #be9d7e);
+        }
+        .deck::after {
+          inset-block-start: 64%;
+          background: linear-gradient(90deg, #b78b66, #a77b58 75%, #8e694d);
+          box-shadow: inset 0 1px #f2d6b863, inset 0 -1px #8a4f43;
+        }
+        .contact {
+          position: absolute;
+          z-index: 1;
+          inset-inline: 16% 12%;
+          inset-block-start: 40%;
+          block-size: 63%;
+          transform: translateY(-50%);
+          border-radius: 50%;
+          background: radial-gradient(ellipse, #5b433499 6%, #7356454d 42%, transparent 75%);
+        }
+        .artifact {
+          position: absolute;
+          z-index: 2;
+          inset-inline-start: 7%;
+          inset-block-end: 60%;
+          inline-size: 86%;
+          block-size: var(--specimen);
+          object-fit: contain;
+          object-position: center bottom;
+          filter: drop-shadow(1px 1px 1px #5b443b4a);
+        }
+        .deck[data-art="ding"] .artifact,
+              .deck[data-art="floralPlate"] .artifact {
+          inset-inline-start: 12%;
+          inline-size: 76%;
+        }
+        .glass {
+          position: absolute;
+          z-index: 3;
+          inset: 0;
+          pointer-events: none;
+          background: linear-gradient(113deg, transparent 29%, #fffaf011 30%, #fffaf008 32%, transparent 34%),
+            linear-gradient(90deg, #fff8e52e, transparent 5% 96%, #fff3dc2a);
+          box-shadow: inset 0 1px #fff7e65c, inset 0 -1px #9f7c5a33;
+        }
+        .scale {
+          position: absolute;
+          z-index: 1;
+          inset-inline-start: calc(var(--axis-gutter) - 29px);
+          inset-block-start: calc(2px + var(--top-cover) + var(--headroom));
+          inline-size: 24px;
+          block-size: var(--travel);
+          color: #695747;
+          font-size: 10px;
+          font-variant-numeric: lining-nums tabular-nums;
+          text-align: end;
+          pointer-events: none;
+        }
+        .scale::after {
+          content: "";
+          position: absolute;
+          inset: 0 0 0 auto;
+          border-inline-end: 1px solid #b69a7a;
+        }
+        .scale-tick, .scale-unit {
+          position: absolute;
+          inset-inline-end: 7px;
+        }
+        .scale-unit {
+          inset-block-start: -22px;
+          font-weight: 600;
+        }
+        .scale-tick {
+          inset-block-start: var(--tick);
+          transform: translateY(-50%);
+        }
+        .scale-tick::after {
+          position: absolute;
+          content: "";
+          inset-block-start: 50%;
+          inset-inline-start: calc(100% + 4px);
+          inline-size: 3px;
+          border-block-start: 1px solid #b69a7a;
+        }
+      </style>
+      <figure aria-label="2025 年全国非国有博物馆数量前五">
+        <div class="scroll" role="region" aria-label="五个省份的展柜">
+          <div class="scale" aria-hidden="true">
+            <span class="scale-unit">家</span>
+            <span class="scale-tick" style="--tick:0%">500</span>
+            <span class="scale-tick" style="--tick:20%">400</span>
+            <span class="scale-tick" style="--tick:40%">300</span>
+            <span class="scale-tick" style="--tick:60%">200</span>
+            <span class="scale-tick" style="--tick:80%">100</span>
+            <span class="scale-tick" style="--tick:100%">0</span>
+          </div>
+          <ol class="gallery" role="list"></ol>
+        </div>
+        <figcaption><span class="legend-item"><i class="legend-swatch pedestal-key" aria-hidden="true"></i>展台高度表示非国有博物馆数量</span></figcaption>
+      </figure>
+    </template>
+  </div>
+  <div data-museum-exhibit data-ratio-cabinets lang="zh-CN">
+    <template>
+      <style>
+        figure {
+          --frame: 3px;
+          --crown: var(--top-cover);
+          --base: var(--bottom-cover);
+          --shelf: 2.75px;
+          --bay-unlit: linear-gradient(0deg, #4f4439 0%, #685a4c 13%, transparent 18%),
+            linear-gradient(145deg, #60564d 0%, #7b6e62 59%, #8c8175 100%);
+          --bay-lit: linear-gradient(0deg, #766148 0%, #9a805c 13%, transparent 20%),
+            radial-gradient(ellipse 75% 84% at 47% -3%, #eddbb7 1%, #d4b784 42%, #C8A5689c 69%, transparent 100%),
+            linear-gradient(105deg, #a28560, #c7a574 55%, #947958);
+          --bay-edge: inset 1px 0 2px #34281d50, inset -1px 0 2px #3c291b4a, inset 0 1px 2px #44312250;
+          padding-block: 17px 12px;
+        }
+        .cabinet {
+          position: relative;
+          isolation: isolate;
+          padding-inline: var(--frame);
+          border-radius: 2px 2px 1.5px 1.5px;
+          background: linear-gradient(90deg, #94714d 0, #b08a5e 1px, #8c6e4a 3px,
+            transparent 3px calc(100% - 3px), #846649 calc(100% - 3px), #ac875f calc(100% - 1px), #947453 100%);
+          box-shadow: 0 6px 9px -6px #58452e81;
+        }
+        .crown, .plinth {
+          position: relative;
+          z-index: 3;
+          margin-inline: calc(-1 * var(--frame));
+        }
+        .crown {
+          block-size: var(--crown);
+          clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 3px, 100% 100%, 0 100%, 0 3px);
+          background: linear-gradient(180deg, #c5ab87 0 1px, #ac8960 1px 51%, #886847 52%, #785b3e);
+          box-shadow: inset 0 -1px #9e866042;
+        }
+        .plinth {
+          block-size: var(--base);
+          margin-inline: calc(-1 * var(--frame) - 1px);
+          clip-path: polygon(1px 0, calc(100% - 1px) 0, 100% 2px, 100% 100%, 0 100%, 0 2px);
+          border-radius: 0 0 2px 2px;
+          background: linear-gradient(180deg, #a88761 0 1px, #997852 1px 50%, #816145 51%, #70553e);
+        }
+        .shelves {
+          display: flex;
+          flex-direction: column-reverse;
+          border-inline: 1px solid #6a5541;
+          background: #645242;
+        }
+        .tier {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          column-gap: 1.4px;
+          background: #6d5742;
+        }
+        .tier::after {
+          content: "";
+          grid-column: 1 / -1;
+          block-size: var(--shelf);
+          background: linear-gradient(180deg, #aa8962 0 .6px, #836849 .6px 68%, #5d4735);
+        }
+        .bay {
+          position: relative;
+          isolation: isolate;
+          aspect-ratio: .89;
+          overflow: hidden;
+          background: var(--bay-unlit);
+          box-shadow: var(--bay-edge);
+        }
+        .bay::before, .light::before, .legend-swatch::before {
+          content: "";
+          position: absolute;
+          z-index: 1;
+          inset-block-start: 2%;
+          inset-inline: 34%;
+          block-size: clamp(1px, .13cqi, 2px);
+          border-radius: 50%;
+          background: #766454;
+          box-shadow: 0 1px 1px #30251d77;
+        }
+        .light::before, .legend-swatch::before {
+          background: #f2dfb8;
+          box-shadow: 0 1px 3px #e7c89e66;
+        }
+        .bay::after {
+          z-index: 2;
+          content: "";
+          position: absolute;
+          inset-inline: 18% 10%;
+          inset-block-end: 9%;
+          block-size: 16%;
+          background: radial-gradient(ellipse, #33271bb5 8%, #362a2263 40%, transparent 73%);
+        }
+        .object {
+          position: absolute;
+          z-index: 3;
+          inset-inline-start: 8%;
+          inset-block-end: 11%;
+          inline-size: 84%;
+          block-size: 74%;
+          object-fit: contain;
+          object-position: center bottom;
+          pointer-events: none;
+        }
+        .glass {
+          position: absolute;
+          z-index: 3;
+          inset: var(--crown) calc(var(--frame) + 1px) var(--base);
+          pointer-events: none;
+          background: linear-gradient(115deg, transparent 18%, #fff4db11 19%, #fff4db08 21%, transparent 24%),
+            linear-gradient(90deg, #fff0d719, transparent 7% 96%, #fff1dc18);
+          box-shadow: inset 0 1px #f1dbb729, inset 0 -1px #bb9b7130;
+        }
+        .legend {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 5px 15px;
+        }
+        .legend-swatch.partial::after {
+          content: "";
+          position: absolute;
+          z-index: 2;
+          inset: 0 0 0 50%;
+          background: var(--bay-unlit);
+        }
+        figure {
+          --cabinet-height: calc(5 * ((var(--w) - 9.4px) / 1.78 + var(--shelf)) + var(--crown) + var(--base));
+        }
+        .legend { gap: 5px 12px; }
+        .legend-swatch { isolation: isolate; overflow: hidden; background: var(--bay-lit); }
+        .light {
+          position: absolute;
+          z-index: 1;
+          inset: 0;
+          visibility: hidden;
+          background: var(--bay-lit);
+          box-shadow: var(--bay-edge);
+        }
+        .object { opacity: .31; }
+        .is-lit .light { visibility: visible; }
+        .is-lit .object { opacity: 1; }
+
+        /* 非整格共用一件文物。蒙版分界换算到居中、宽 84% 的插画坐标。 */
+        .partial-bay .light { clip-path: inset(0 var(--dark-width) 0 0); }
+        .partial-bay .object {
+          opacity: 1;
+          color: rgba(0,0,0,.31);
+          --cut: calc((92% - var(--dark-width)) / .84);
+          --shade: linear-gradient(to right, currentColor var(--cut), rgba(0,0,0,.31) var(--cut));
+          -webkit-mask-image: var(--shade);
+          mask-image: var(--shade);
+        }
+        .partial-bay.is-lit .object { color: #000; }
+        @keyframes lamp-on { from { opacity: 0; } }
+        @keyframes object-on { from { opacity: .31; } }
+        @keyframes partial-on { from { color: rgba(0,0,0,.31); } }
+        @media (prefers-reduced-motion: no-preference) {
+          .is-lighting .is-lit .light, .is-lighting .is-lit .object {
+            animation: lamp-on 152ms ease-out;
+            animation-play-state: var(--lights-state, running);
+          }
+          .is-lighting .is-lit .object { animation-name: object-on; }
+          .is-lighting .partial-bay.is-lit .object { animation-name: partial-on; }
+          /* 只在亮灯期间隔离局部蒙版的重绘，结束即撤销。 */
+          .is-lighting:not(.is-paused) .partial-bay.is-lit .object { will-change: opacity; }
+          .is-paused { --lights-state: paused; }
+        }
+      </style>
+      <figure aria-label="2025 年全国非国有博物馆省内占比前五">
+        <div class="scroll" role="region" aria-label="五个省份的展柜">
+          <ol class="gallery" role="list"></ol>
+        </div>
+        <figcaption>
+          <div class="legend">
+            <span class="legend-item"><i class="legend-swatch" aria-hidden="true"></i>完整亮格代表 10 个百分点</span>
+            <span class="legend-item"><i class="legend-swatch partial" aria-hidden="true"></i>不足按亮灯宽度表示</span>
+          </div>
+        </figcaption>
+      </figure>
+    </template>
+  </div>
+  <script>
+  (() => {
+    'use strict';
+    const container = document.currentScript.parentElement;
+    const cabinetButtons = new WeakMap();
+    let active = null;
+
+    function closeInspection(refocus = false) {
+      if (!active) return;
+      const { panel, button, exhibit } = active;
+      active = null;
+      document.removeEventListener('pointerdown', outside);
+      document.removeEventListener('keydown', escape);
+      window.removeEventListener('resize', placeInspection);
+      exhibit.classList.remove('is-selected');
+      button.setAttribute('aria-expanded', 'false');
+      panel.hidden = true;
+      if (refocus) button.focus({ preventScroll: true });
+    }
+
+    function placeInspection() {
+      if (!active) return;
+      const { panel, exhibit, figure } = active;
+      if (getComputedStyle(panel).position !== 'absolute') {
+        panel.style.removeProperty('left');
+        panel.style.removeProperty('top');
+        return;
+      }
+      const candidate = exhibit.querySelector('.cabinet').getBoundingClientRect();
+      const bounds = figure.getBoundingClientRect();
+      const panelWidth = panel.offsetWidth;
+      const panelHeight = panel.offsetHeight;
+      const available = {
+        right: candidate.right - bounds.left + 12,
+        left: candidate.left - bounds.left - panelWidth - 12
+      };
+      const side = available.right + panelWidth < bounds.width - 7 ? available.right : available.left;
+      const top = candidate.top - bounds.top + Math.min(candidate.height * .30, 75);
+      panel.style.left = Math.max(7, Math.min(bounds.width - panelWidth - 7, side)) + 'px';
+      panel.style.top = Math.max(7, Math.min(bounds.height - panelHeight - 7, top)) + 'px';
+    }
+
+    function nativeField(list, label, value, ranking) {
+      const group = document.createElement('div');
+      const field = document.createElement('dt');
+      const content = document.createElement('dd');
+      group.classList.toggle('rank', ranking);
+      field.textContent = label;
+      content.textContent = value;
+      group.append(field, content);
+      list.append(group);
+    }
+
+    function prepareInspection(root, viewport, suffix) {
+      const figure = root.querySelector('figure');
+      const panel = document.createElement('aside');
+      panel.id = suffix + '-inspection';
+      panel.className = 'detail';
+      panel.setAttribute('aria-labelledby', suffix + '-province');
+      panel.hidden = true;
+      panel.innerHTML = '<header><h2 id="' + suffix + '-province"></h2>' +
+        '<button class="close" type="button" aria-label="关闭简介">' +
+        '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10m0-10L5 15"/></svg></button></header><dl></dl>';
+      viewport.after(panel);
+
+      const heading = panel.querySelector('h2');
+      const list = panel.querySelector('dl');
+      const dismiss = panel.querySelector('.close');
+      dismiss.addEventListener('click', () => closeInspection(true));
+      viewport.addEventListener('scroll', () => {
+        if (active?.panel !== panel) return;
+        if (getComputedStyle(panel).position !== 'absolute') return;
+        const target = active.exhibit.getBoundingClientRect();
+        const bounds = viewport.getBoundingClientRect();
+        if (target.right < bounds.left || target.left > bounds.right) closeInspection();
+        else placeInspection();
+      }, { passive: true });
+
+      function register(exhibit, record) {
+        const button = document.createElement('button');
+        const rank = '第 ' + record.rank + ' 名';
+        const summary = record.total
+          ? record.province + '，省内占比 ' + record.share.toFixed(2) + '%，' + rank
+          : record.province + '，非国有博物馆 ' + String(record.count) + ' 家，' + rank;
+        button.type = 'button';
+        button.className = 'cabinet-button';
+        button.setAttribute('aria-label', summary + '，查看简介');
+        button.setAttribute('aria-expanded', 'false');
+        button.setAttribute('aria-controls', panel.id);
+        exhibit.append(button);
+        cabinetButtons.set(button, record);
+      }
+
+      viewport.addEventListener('click', event => {
+        const button = event.target;
+        const record = cabinetButtons.get(button);
+        if (!record) return;
+        const exhibit = button.parentElement;
+        const rank = '第 ' + record.rank + ' 名';
+        const keyboard = event.detail === 0;
+        if (active?.button === button) {
+          closeInspection(keyboard);
+          return;
+        }
+        closeInspection();
+        active = { panel, button, exhibit, figure };
+        document.addEventListener('pointerdown', outside, { passive: true });
+        document.addEventListener('keydown', escape);
+        window.addEventListener('resize', placeInspection, { passive: true });
+        heading.textContent = record.province;
+        list.replaceChildren();
+        nativeField(list, '非国有博物馆 / 家', String(record.count), false);
+        if (record.total) {
+          nativeField(list, '全部博物馆 / 家', String(record.total), false);
+          nativeField(list, '省内占比', record.share.toFixed(2) + '%', false);
+          nativeField(list, '省内占比全国排名', rank, true);
+        } else {
+          nativeField(list, '全国数量排名', rank, true);
+        }
+        panel.hidden = false;
+        exhibit.classList.add('is-selected');
+        button.setAttribute('aria-expanded', 'true');
+        placeInspection();
+        if (keyboard) dismiss.focus({ preventScroll: true });
+        if (getComputedStyle(panel).position !== 'absolute' && panel.getBoundingClientRect().bottom > window.innerHeight - 6) {
+          panel.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        }
+      });
+      return { register };
+    }
+
+    function outside(event) {
+      if (!active) return;
+      const path = event.composedPath();
+      if (!path.includes(active.panel) && !path.some(node => cabinetButtons.has(node))) closeInspection();
+    }
+    function escape(event) {
+      if (event.key === 'Escape') closeInspection(true);
+    }
+
+    // 两张图使用同一组透明底原图。仅在首次使用时请求解码。
+    let photos = {
+      'ding': '../assets/visuals/fbc86d51aac1231688c175f3.webp',
+      'blueVase': '../assets/visuals/4f232459b250aea021ebb36a.webp',
+      'wineVessel': '../assets/visuals/3da1175e9657d341591cde7e.webp',
+      'floralPlate': '../assets/visuals/215643956fdcea64675ec463.webp',
+      'figurine': '../assets/visuals/8c195ed5886d15eebd666c3e.webp',
+      'bluePlate': '../assets/visuals/65803e1d6e4860c6895cc950.webp',
+      'flowerBowl': '../assets/visuals/c9d3e1e7ce3c77496a21edc3.webp',
+      'glazedBowl': '../assets/visuals/4e9c575a9a5256afc9ad20b8.webp',
+      'enamelVase': '../assets/visuals/c7f00aa165efbaabcabe860e.webp',
+      'bronzeVessel': '../assets/visuals/619d2475c0c0e51aed8783d9.webp',
+      'jade-disc': 'data:image/svg+xml,%3Csvg%20xmlns=%22http%3A//www.w3.org/2000/svg%22%20viewBox=%220%200%2062%2064%22%20preserveAspectRatio=%22xMidYMax%20meet%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22jade%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%20gradientUnits=%22objectBoundingBox%22%3E%3Cstop%20stop-color=%22%23d2d5a8%22/%3E%3Cstop%20offset=%22.42%22%20stop-color=%22%23a3bf91%22/%3E%3Cstop%20offset=%22.77%22%20stop-color=%22%23719278%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23455e4f%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d=%22M22%2055h18l4%205H18Z%22%20fill=%22%23443b2b%22/%3E%3Cpath%20d=%22M31%206a25%2025%200%201%200%200%2050%2025%2025%200%200%200%200-50Zm0%2017a8%208%200%201%201%200%2016%208%208%200%200%201%200-16Z%22%20fill=%22url%28%23jade%29%22%20fill-rule=%22evenodd%22%20stroke=%22%23667b62%22%20stroke-width=%221%22/%3E%3Cpath%20d=%22M12%2041a21%2021%200%200%201%2022-31M24%2030a7%207%200%200%201%208-6%22%20fill=%22none%22%20stroke=%22%23e0debb%22%20stroke-opacity=%22.65%22%20stroke-linecap=%22round%22%20stroke-width=%221.35%22/%3E%3Ccircle%20cx=%2231%22%20cy=%2231%22%20r=%2216.5%22%20fill=%22none%22%20stroke=%22%23658066%22%20opacity=%22.55%22%20stroke-width=%222.1%22%20stroke-dasharray=%221%203%22/%3E%3C/svg%3E',
+      'red-enamel': 'data:image/svg+xml,%3Csvg%20xmlns=%22http%3A//www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2069%22%20preserveAspectRatio=%22xMidYMax%20meet%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22enamel%22%20x1=%220%22%20y1=%22.12%22%20x2=%221%22%20y2=%22.37%22%20gradientUnits=%22objectBoundingBox%22%3E%3Cstop%20stop-color=%22%23582f2a%22/%3E%3Cstop%20offset=%22.27%22%20stop-color=%22%23b56c54%22/%3E%3Cstop%20offset=%22.46%22%20stop-color=%22%23a45442%22/%3E%3Cstop%20offset=%22.79%22%20stop-color=%22%23773c31%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23492924%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d=%22M24%2010h16l-2%207v8c0%207%2014%2012%2015%2023%201%2010-6%2015-13%2016H24c-7-1-14-6-13-16%201-11%2015-16%2015-23v-8Z%22%20fill=%22url%28%23enamel%29%22%20stroke=%22%23704235%22%20stroke-width=%221%22/%3E%3Cellipse%20cx=%2232%22%20cy=%2210%22%20rx=%229%22%20ry=%222.3%22%20fill=%22%23392c25%22%20stroke=%22%23c6a47a%22%20stroke-width=%221.4%22/%3E%3Cpath%20d=%22M25%2016c4%201%2010%201%2014%200m-13%207c4%201%208%201%2012%200M20%2060c6%203%2018%203%2024%200%22%20fill=%22none%22%20stroke=%22%23d1a76f%22%20stroke-width=%221.5%22/%3E%3Cpath%20d=%22M16%2044c9-11%2022%2010%2032-2m-30%2011c11%201%2014-10%2023-9m-15-5c-2%204-3%207%200%2010%22%20fill=%22none%22%20stroke=%22%23d5ae73%22%20stroke-width=%221.55%22%20opacity=%22.85%22/%3E%3Cpath%20d=%22M23%2044c2-4%207-3%206%201-1%204-5%203-6-1Zm12%207c1-4%207-4%207%200-1%204-5%205-7%200Z%22%20fill=%22%23adbd98%22/%3E%3Cpath%20d=%22M24%2065c5%201%2011%201%2016%200%22%20fill=%22none%22%20stroke=%22%23ba905d%22%20stroke-width=%222.3%22/%3E%3C/svg%3E'
+    };
+    const decoding = new Map();
+    function artwork(name, className, jobs) {
+      const image = new Image();
+      image.className = className;
+      image.alt = '';
+      image.draggable = false;
+      image.decoding = 'async';
+      image.src = photos[name];
+      if (image.decode) {
+        if (!decoding.has(name)) decoding.set(name, image.decode());
+        jobs.add(decoding.get(name));
+      }
+      return image;
+    }
+
+    function exhibitFor(record, cabinets, inspection) {
+      const exhibit = document.createElement('li');
+      exhibit.className = 'exhibit';
+      exhibit.dataset.province = record.province;
+      exhibit.dataset.rank = record.rank;
+      exhibit.innerHTML = '<div class="cabinet" aria-hidden="true">' + cabinets + '</div>' +
+        '<div class="nameplate" aria-hidden="true"><span class="province">' + record.province + '</span>' +
+        (record.total
+          ? '<span class="percentage"><span class="quantity">0.00</span><span class="percent-sign">%</span></span>'
+          : '<span class="count"><span class="value">0</span><span class="unit">家</span></span>') + '</div>';
+      inspection.register(exhibit, record);
+      return exhibit;
+    }
+
+    function mountLift({ root, viewport, gallery }, jobs, done) {
+      const data = [
+        ['山东', 490, 'ding'], ['浙江', 261, 'blueVase'], ['河北', 189, 'wineVessel'],
+        ['河南', 152, 'floralPlate'], ['广东', 144, 'figurine']
+      ];
+      const DURATION = 1950;
+      const COUNT_LIMIT = 500;
+      const maximum = data[0][1];
+      const inspection = prepareInspection(root, viewport, 'quantity');
+      const exhibits = document.createDocumentFragment();
+      const items = data.map(([province, count, art], index) => {
+        const exhibit = exhibitFor({province, count, rank: index + 1},
+          '<div class="crown"></div><div class="chamber"><div class="lamp"></div>' +
+          '<div class="lift"><div class="pedestal"></div><div class="deck"><div class="contact"></div></div></div>' +
+          '<div class="glass"></div></div><div class="base"></div>', inspection);
+        const deck = exhibit.querySelector('.deck');
+        deck.dataset.art = art;
+        deck.append(artwork(art, 'artifact', jobs));
+        exhibits.append(exhibit);
+        return {
+          count, shown: 0, lift: exhibit.querySelector('.lift'),
+          number: exhibit.querySelector('.value').firstChild,
+          target: 'translateY(' + ((COUNT_LIMIT - count) / COUNT_LIMIT * 100) + '%)'
+        };
+      });
+      gallery.append(exhibits);
+
+      // 原曲线 s(t)=3t²−2t³。每座展台取到达本省数值时的那一段，
+      // 用等价的三次贝塞尔曲线交给浏览器合成，数字跟随最高展台的时间。
+      const nativeMotion = typeof items[0].lift.animate === 'function';
+      const sample = matchMedia('(pointer: coarse)').matches ? 32 : 15;
+      let frame = 0;
+      let animations;
+      let last = -Infinity;
+      let elapsed = 0;
+      let start = 0;
+      function rise(item) {
+        const stop = .5 - Math.sin(Math.asin(1 - 2 * item.count / maximum) / 3);
+        item.lift.style.transform = item.target;
+        return item.lift.animate([{transform: 'translateY(100%)'}, {transform: item.target}], {
+          duration: DURATION * stop,
+          easing: 'cubic-bezier(.33333333,0,.66666667,' + (1 / (3 - 2 * stop)) + ')'
+        });
+      }
+      function show(time) {
+        const t = Math.min(1, Math.max(0, time / DURATION));
+        const value = maximum * t * t * (3 - 2 * t);
+        const integer = Math.round(value);
+        for (const item of items) {
+          if (!nativeMotion && item.shown < item.count) {
+            item.lift.style.transform = 'translateY(' + ((COUNT_LIMIT - Math.min(value, item.count)) / COUNT_LIMIT * 100) + '%)';
+          }
+          const shown = Math.min(integer, item.count);
+          if (shown !== item.shown) {
+            item.number.data = String(shown);
+            item.shown = shown;
+          }
+        }
+      }
+      function tick(now) {
+        elapsed = nativeMotion ? animations[0].currentTime : now - start;
+        if (elapsed >= DURATION || (nativeMotion && animations[0].playState === 'finished')) {
+          finish();
+          return;
+        }
+        if (!nativeMotion || elapsed - last >= sample) {
+          show(elapsed);
+          last = elapsed;
+        }
+        frame = requestAnimationFrame(tick);
+      }
+      function finish() {
+        cancelAnimationFrame(frame);
+        if (animations) for (const animation of animations) animation.cancel();
+        for (const item of items) {
+          if (item.lift.style.transform !== item.target) item.lift.style.transform = item.target;
+          if (item.shown !== item.count) item.number.data = String(item.count);
+        }
+        done();
+      }
+      function play() {
+        if (nativeMotion) {
+          if (!animations) animations = items.map(rise);
+          else for (const animation of animations) {
+            if (animation.playState === 'paused') animation.play();
+          }
+        } else start = performance.now() - elapsed;
+        frame = requestAnimationFrame(tick);
+      }
+      function pause() {
+        cancelAnimationFrame(frame);
+        if (animations) for (const animation of animations) {
+          if (animation.playState === 'running') animation.pause();
+        }
+      }
+      return {play, pause, finish};
+    }
+
+    function mountShelves({ root, viewport, gallery }, jobs, done) {
+      const data = [
+        ['海南', 35, 56], ['浙江', 261, 452], ['山东', 490, 855],
+        ['河北', 189, 399], ['山西', 87, 219]
+      ];
+      const arrangements = [
+        ['ding', 'blueVase', 'jade-disc', 'flowerBowl', 'red-enamel'],
+        ['glazedBowl', 'figurine', 'bluePlate', 'wineVessel', 'enamelVase'],
+        ['floralPlate', 'bronzeVessel', 'flowerBowl', 'blueVase', 'jade-disc'],
+        ['red-enamel', 'bluePlate', 'ding', 'enamelVase', 'glazedBowl'],
+        ['wineVessel', 'floralPlate', 'blueVase', 'figurine', 'jade-disc']
+      ];
+      const COLUMNS = 2;
+      const CELL_VALUE = 10;
+      const ROW_VALUE = COLUMNS * CELL_VALUE;
+      const ROW_INTERVAL = 535;
+      const START_DELAY = 100;
+      const inspection = prepareInspection(root, viewport, 'ratio');
+      const exhibits = document.createDocumentFragment();
+      const steps = [];
+      data.forEach(([province, count, total], index) => {
+        const share = count / total * 100;
+        const exhibit = exhibitFor({province, count, total, share, rank: index + 1},
+          '<div class="crown"></div><div class="shelves"></div><div class="plinth"></div><div class="glass"></div>',
+          inspection);
+        const number = exhibit.querySelector('.quantity').firstChild;
+        const shelves = exhibit.querySelector('.shelves');
+
+        // 保留自下而上的五行十格。原始分数决定末格宽度，仅对显示的文字取舍。
+        arrangements.forEach((objects, row) => {
+          const tier = document.createElement('div');
+          tier.className = 'tier';
+          const lit = [];
+          for (let column = 0; column < COLUMNS; column++) {
+            const cell = document.createElement('div');
+            cell.className = 'bay';
+            const name = objects[(index * COLUMNS + column) % objects.length];
+            const amount = share - (row * COLUMNS + column) * CELL_VALUE;
+            if (amount > 0) {
+              const light = document.createElement('div');
+              light.className = 'light';
+              if (amount < CELL_VALUE) {
+                cell.classList.add('partial-bay');
+                cell.style.setProperty('--dark-width', (1 - amount / CELL_VALUE) * 100 + '%');
+              }
+              cell.append(light);
+              lit.push(cell);
+            }
+            cell.append(artwork(name, 'object', jobs));
+            tier.append(cell);
+          }
+          shelves.append(tier);
+          if (lit.length) {
+            if (!steps[row]) steps[row] = [];
+            steps[row].push({lit, number, value: Math.min((row + 1) * ROW_VALUE, share).toFixed(2)});
+          }
+        });
+        exhibits.append(exhibit);
+      });
+      gallery.append(exhibits);
+
+      let row = 0;
+      let timer = 0;
+      let elapsed = 0;
+      let start = 0;
+      function lightRow() {
+        const step = steps[row++];
+        for (const item of step) {
+          for (const cell of item.lit) cell.classList.add('is-lit');
+          item.number.data = item.value;
+        }
+      }
+      function schedule() {
+        const next = start + START_DELAY + row * ROW_INTERVAL;
+        timer = setTimeout(advance, Math.max(0, next - performance.now()));
+      }
+      function settle() {
+        gallery.classList.remove('is-lighting', 'is-paused');
+        done();
+      }
+      function advance() {
+        timer = 0;
+        lightRow();
+        if (row < steps.length) schedule();
+        else {
+          // 最后一拍的渐亮完成即解除观察，不留下轮询或填充动画。
+          const light = steps[row - 1][0].lit[0].firstElementChild;
+          const fade = light.getAnimations?.()[0];
+          if (fade) fade.finished.then(settle, settle);
+          else settle();
+        }
+      }
+      function play() {
+        gallery.classList.add('is-lighting');
+        gallery.classList.remove('is-paused');
+        start = performance.now() - elapsed;
+        if (row < steps.length) schedule();
+      }
+      function pause() {
+        clearTimeout(timer);
+        elapsed = performance.now() - start;
+        gallery.classList.add('is-paused');
+      }
+      function finish() {
+        clearTimeout(timer);
+        while (row < steps.length) lightRow();
+        settle();
+      }
+      return {play, pause, finish};
+    }
+
+    // 两图共用观察器。空画廊预留实际高度，临近时各自准备，达到 15% 后首次播放。
+    const pending = new Map();
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const observe = 'IntersectionObserver' in window;
+    const nearby = observe && new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const chart = pending.get(entry.target);
+        if (!chart) continue;
+        chart.near = entry.isIntersecting;
+        sync(chart);
+      }
+    }, {rootMargin: '200px 0px'});
+    const visible = observe && new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const chart = pending.get(entry.target);
+        if (!chart) continue;
+        chart.visible = entry.isIntersecting && entry.intersectionRatio > 0 &&
+          (chart.started || entry.intersectionRatio >= .15);
+        sync(chart);
+      }
+    }, {threshold: [0, .15]});
+
+    function complete(chart) {
+      if (!pending.delete(chart.viewport)) return;
+      if (observe) {
+        nearby.unobserve(chart.viewport);
+        visible.unobserve(chart.viewport);
+      }
+      chart.player = null;
+      if (!pending.size) {
+        if (observe) {
+          nearby.disconnect();
+          visible.disconnect();
+        }
+        decoding.clear();
+        photos = null;
+        document.removeEventListener('visibilitychange', syncAll);
+        reduced.removeEventListener?.('change', syncAll);
+      }
+    }
+    function prepare(chart) {
+      chart.queued = 0;
+      if (document.hidden || !(chart.near || chart.visible) || chart.player) return;
+      if (observe) nearby.unobserve(chart.viewport);
+      const jobs = new Set();
+      chart.player = chart.mount(chart, jobs, () => complete(chart));
+      Promise.allSettled(jobs).then(() => {
+        chart.ready = true;
+        sync(chart);
+      });
+    }
+    function sync(chart) {
+      if (!chart.player) {
+        if (document.hidden || !(chart.near || chart.visible)) {
+          if (chart.queued) cancelAnimationFrame(chart.queued);
+          chart.queued = 0;
+        } else if (chart.mount === mountShelves) {
+          // 分开两图的首次布局，不把五十个格子和升降台挤在同一帧绘制。
+          if (!chart.queued) chart.queued = requestAnimationFrame(() => {
+            chart.queued = requestAnimationFrame(() => prepare(chart));
+          });
+        } else prepare(chart);
+        return;
+      }
+      if (!chart.ready) return;
+      const run = chart.visible && !document.hidden;
+      if (run && reduced.matches) {
+        chart.player.finish();
+        return;
+      }
+      if (chart.playing === run) return;
+      chart.playing = run;
+      if (run) {
+        chart.started = true;
+        chart.player.play();
+      } else chart.player.pause();
+    }
+    function syncAll() {
+      for (const chart of pending.values()) sync(chart);
+    }
+    function scrollFocus(viewport) {
+      if (viewport.scrollWidth > viewport.clientWidth) viewport.tabIndex = 0;
+      else viewport.removeAttribute('tabindex');
+    }
+    const sizes = 'ResizeObserver' in window && new ResizeObserver(entries => {
+      for (const entry of entries) scrollFocus(entry.target);
+    });
+    const common = container.querySelector('template[data-common]');
+    function setup(selector, mount) {
+      const host = container.querySelector(selector);
+      const template = host.querySelector('template');
+      const root = host.attachShadow({mode:'open'});
+      root.append(common.content.firstElementChild.cloneNode(true), template.content);
+      template.remove();
+      const viewport = root.querySelector('.scroll');
+      const gallery = root.querySelector('.gallery');
+      const chart = {root, viewport, gallery, mount, near:!observe, visible:!observe, playing:false};
+      pending.set(viewport, chart);
+      if (sizes) sizes.observe(viewport);
+      else scrollFocus(viewport);
+      if (observe) {
+        nearby.observe(viewport);
+        visible.observe(viewport);
+      }
+    }
+    setup('[data-count-cabinets]', mountLift);
+    setup('[data-ratio-cabinets]', mountShelves);
+    common.remove();
+    document.addEventListener('visibilitychange', syncAll);
+    reduced.addEventListener?.('change', syncAll);
+    if (!observe) syncAll();
+  })();
+  </script>
+</div>
+<style id="story-embed-adapter">
+html,body{height:auto!important;min-height:0!important;margin:0!important;overflow-x:hidden}
+</style><script>
+(()=>{
+ let queued=false,last=0;
+ const report=()=>{queued=false;const body=document.body;if(!body)return;
+  const height=Math.ceil(Math.max(body.getBoundingClientRect().height,body.offsetHeight))+2;
+  if(height>0&&height!==last){last=height;parent.postMessage({type:'museum-chart-height',height},'*')}
+ };
+ const schedule=()=>{if(!queued){queued=true;requestAnimationFrame(report)}};
+ if('ResizeObserver' in window)new ResizeObserver(schedule).observe(document.body);
+ new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});
+ addEventListener('load',schedule);addEventListener('resize',schedule);
+ document.fonts?.ready.then(schedule);schedule();
+})();
+</script></body>
+<link rel="stylesheet" href="chart-page.css"></html>

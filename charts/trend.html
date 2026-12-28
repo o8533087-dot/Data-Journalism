@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2018—2025 年全国非国有博物馆数量与占比</title>
+<style id="story-embed-style">
+html{height:auto!important;min-height:0!important;background:#F2EADB!important;overflow-x:hidden}
+body{margin:0!important;min-height:0!important;height:auto!important;background:#F2EADB!important}
+</style><script>
+(() => {
+  window.__museumMotionEnabled = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.__museumFinishAnimations = [];
+  const apply = enabled => {
+    window.__museumMotionEnabled = enabled;
+    if (!enabled) window.__museumFinishAnimations.forEach(finish => finish());
+    const visit = root => {
+      let style = root.querySelector('#museum-motion-override');
+      if (!style) {
+        style = document.createElement('style'); style.id = 'museum-motion-override';
+        (root === document ? document.head : root).append(style);
+      }
+      style.textContent = enabled ? '' : '*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}';
+      root.querySelectorAll('*').forEach(node => { if (node.shadowRoot) visit(node.shadowRoot); });
+    };
+    visit(document);
+  };
+  addEventListener('message', event => {
+    if (event.source !== parent || event.data?.type !== 'museum-motion' || typeof event.data.enabled !== 'boolean') return;
+    apply(event.data.enabled);
+  });
+  addEventListener('load', () => apply(window.__museumMotionEnabled));
+})();
+</script></head>
+<body>
+<div data-museum-trend>
+  <template>
+    <style>
+      :host {
+        display: block;
+        container-type: inline-size;
+        color-scheme: light;
+        color: #34493f;
+        font: 14px/1.5 "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+        --ink: #34493f;
+        --muted: #52665c;
+        --bronze: #918065;
+        --jade: #78958d;
+        --clay: #9d5d4a;
+        --paper: #fffefa;
+        --figures: "Baskerville", "Songti SC", Georgia, "Times New Roman", serif;
+      }
+      * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+      ::selection { color: #253e33; background: #dce8de; }
+      figure { width: 100%; max-width: 1080px; margin: 0 auto; }
+      .key {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 20px;
+        margin: 0;
+        padding: 5px 9px 2px 2px;
+        color: var(--muted);
+        font-size: 12px;
+        list-style: none;
+      }
+      .key li { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+      .swatch { display: inline-block; flex: none; width: 13px; height: 10px; border-radius: 1px; }
+      .swatch.private { background: #78958d; border: 1px solid #638378; }
+      .swatch.public { background: #e7ede6; border: 1px solid #a4b2a3; }
+      .swatch.unknown { background: repeating-linear-gradient(135deg, #eee9df 0 2px, #c7baaa 2px 3px); border: 1px solid #aa9d89; }
+      .swatch.line { position: relative; width: 17px; background: linear-gradient(var(--clay), var(--clay)) center / 100% 1.5px no-repeat; }
+      .swatch.line::after { content: ""; position: absolute; left: 6px; top: 2px; width: 6px; height: 6px; background: var(--clay); border-radius: 50%; }
+      .plot { position: relative; }
+      .chart { display: block; width: 100%; height: auto; overflow: hidden; }
+      .grid { stroke: #dce5dd; stroke-width: .8; stroke-dasharray: 2 4; }
+      .grid.baseline { stroke: #8d9d92; stroke-width: 1; stroke-dasharray: none; }
+      .axis { fill: #53665c; font-size: var(--axis-size, 11px); font-variant-numeric: tabular-nums; }
+      .axis.ratio-axis { fill: #805548; }
+      .axis.unit { font-weight: 600; }
+      .column { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+      .column .frame { fill: none; stroke: #a6977a; stroke-width: .8; opacity: .86; vector-effect: non-scaling-stroke; }
+      .column .glint { stroke: #fffefa; stroke-width: .85; opacity: .72; vector-effect: non-scaling-stroke; }
+      .column .shelf { stroke: #a58b61; stroke-width: 1; vector-effect: non-scaling-stroke; }
+      .column .rim { stroke: #7e9789; stroke-width: .8; vector-effect: non-scaling-stroke; }
+      .column .vitrine-shadow { opacity: .63; }
+      .column .specimen image { filter: saturate(.78) contrast(.96); }
+      .column .year { fill: #4c6055; font-size: var(--year-size, 13px); font-variant-numeric: tabular-nums; }
+      .column .quantity {
+        fill: #fffefa;
+        font: 700 var(--number-size, 20px) / 1 var(--figures);
+        font-variant-numeric: lining-nums tabular-nums;
+        dominant-baseline: central;
+        pointer-events: none;
+      }
+      .column:hover .frame, .column.selected .frame { stroke: #81704f; stroke-width: 1.4; opacity: 1; }
+      .column:hover .year, .column.selected .year { fill: #2c5547; font-weight: 700; }
+      .column .focus { fill: none; stroke: #2e6153; stroke-width: 1.5; stroke-dasharray: 3 2; opacity: 0; }
+      .column:focus-visible .focus { opacity: 1; }
+      .trend, .percent-labels { pointer-events: none; }
+      .line-under, .line-core { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .line-under { stroke: #fffefa; stroke-width: 4.2; opacity: .85; }
+      .line-core { stroke: var(--clay); stroke-width: 2.1; }
+      .trend circle { fill: var(--clay); stroke: #fffefa; stroke-width: 1.1; }
+      .percent-labels text {
+        fill: #8f523f;
+        stroke: #fffefa;
+        stroke-width: 3;
+        stroke-linejoin: round;
+        paint-order: stroke;
+        font-size: var(--percent-size, 14px);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+      .percent-labels line { stroke: #ab7564; stroke-width: .8; }
+      .detail {
+        position: absolute;
+        z-index: 2;
+        width: min(309px, calc(100% - 18px));
+        max-height: calc(100% - 16px);
+        overflow: auto;
+        padding: 14px 15px 13px;
+        border: 1px solid #cfdad0;
+        border-radius: 8px;
+        background: #fffefa;
+        color: var(--ink);
+        box-shadow: 0 6px 18px #384c3e16;
+      }
+      .detail header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      .detail h2 { margin: 0; font-size: 17px; font-weight: 650; color: #39594b; }
+      .close {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 30px;
+        height: 30px;
+        padding: 0;
+        border: 0;
+        border-radius: 4px;
+        background: transparent;
+        color: #52665c;
+        cursor: pointer;
+      }
+      .close:hover { background: #edf3ec; }
+      .close:focus-visible { outline: 2px solid #466c5b; outline-offset: 1px; }
+      .close svg { display: block; width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-linecap: round; stroke-width: 1.5; }
+      .detail dl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 13px; margin: 5px 0 0; }
+      .detail dt { color: var(--muted); font-size: 11px; }
+      .detail dd { margin: 2px 0 0; color: #315848; font: 700 25px/1.1 var(--figures); font-variant-numeric: tabular-nums; }
+      .detail dl .proportion dd { color: #8f523f; }
+      .detail .total { margin: 11px 0 0; padding-top: 9px; border-top: 1px solid #e4eae1; color: #53665c; font-size: 11.5px; }
+      .detail .change { margin: 6px 0 0; color: #34493f; font-size: 12px; line-height: 1.65; }
+      @container (max-width: 530px) {
+        .key { display: grid; grid-template-columns: max-content max-content; column-gap: 14px; row-gap: 4px; padding-top: 2px; font-size: 11px; }
+        .detail { padding: 11px 12px; }
+      }
+    </style>
+    <figure aria-label="2018 至 2025 年全国博物馆数量及非国有博物馆占比">
+      <ul class="key" aria-label="图例">
+        <li><span class="swatch private" aria-hidden="true"></span>非国有博物馆</li>
+        <li><span class="swatch public" aria-hidden="true"></span>国有博物馆</li>
+        <li><span class="swatch unknown" aria-hidden="true"></span>性质未分类</li>
+        <li><span class="swatch line" aria-hidden="true"></span>非国有博物馆占比</li>
+      </ul>
+      <div class="plot">
+        <svg class="chart" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="逐年堆叠柱和非国有博物馆比例折线">
+          <defs>
+            <linearGradient id="glass" x2="1" y2="0">
+              <stop stop-color="#d5e0d6"/>
+              <stop offset=".22" stop-color="#eaf0e8"/>
+              <stop offset=".63" stop-color="#e9eee6"/>
+              <stop offset="1" stop-color="#d4e0d6"/>
+            </linearGradient>
+            <radialGradient id="lamp" cx=".43" cy=".09" r=".73">
+              <stop stop-color="#fff9e8" stop-opacity=".92"/>
+              <stop offset=".42" stop-color="#fffbed" stop-opacity=".42"/>
+              <stop offset="1" stop-color="#fffbef" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="pedestal" x1="0" x2="1" y1="0" y2="1">
+              <stop stop-color="#6f8d82"/>
+              <stop offset=".44" stop-color="#58786d"/>
+              <stop offset="1" stop-color="#4b7065"/>
+            </linearGradient>
+            <linearGradient id="side-reflection" x1="0" x2="1" y1="0" y2="0">
+              <stop stop-color="#fffefa" stop-opacity=".64"/>
+              <stop offset="1" stop-color="#fffefa" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="contact">
+              <stop stop-color="#35463a" stop-opacity=".37"/>
+              <stop offset="1" stop-color="#35463a" stop-opacity="0"/>
+            </radialGradient>
+            <pattern id="unclassified" width="3" height="3" patternUnits="userSpaceOnUse">
+              <rect width="3" height="3" fill="#d7c9b4"/>
+              <path d="M0 3 3 0" stroke="#99866d" stroke-width=".6"/>
+            </pattern>
+            <clipPath id="trend-window"><rect width="0" height="0"/></clipPath>
+          </defs>
+          <g class="axes" aria-hidden="true"></g>
+          <g class="columns"></g>
+          <g class="trend" clip-path="url(#trend-window)" aria-hidden="true">
+            <path class="line-under"/><path class="line-core"/>
+            <g class="ratio-points"></g>
+          </g>
+          <g class="percent-labels" aria-hidden="true"></g>
+        </svg>
+        <aside class="detail" id="museum-detail" aria-labelledby="museum-detail-year" hidden>
+          <header>
+            <h2 id="museum-detail-year"></h2>
+            <button class="close" type="button" aria-label="关闭年度详情">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10m0-10L5 15"/></svg>
+            </button>
+          </header>
+          <dl>
+            <div><dt>非国有博物馆 / 家</dt><dd class="detail-private"></dd></div>
+            <div class="proportion"><dt>非国有占比</dt><dd class="detail-ratio"></dd></div>
+          </dl>
+          <p class="total"></p>
+          <p class="change"></p>
+        </aside>
+      </div>
+    </figure>
+  </template>
+  <script type="application/json" data-records>[{"year":2018,"total":5354,"private":1606,"public":3748,"unknown":0,"ratio":29.996264475158757,"desc":"2018年是本图的观察起点，当时每100家博物馆中约有30家为非国有博物馆。"},{"year":2019,"total":5535,"private":1711,"public":3824,"unknown":0,"ratio":30.912375790424573,"desc":"相比2018年，非国有博物馆数量增加105家，占比提高0.92个百分点。"},{"year":2020,"total":5788,"private":1858,"public":3930,"unknown":0,"ratio":32.10089841050449,"desc":"相比2019年，非国有博物馆数量增加147家，占比提高1.19个百分点。"},{"year":2021,"total":6183,"private":1989,"public":4194,"unknown":0,"ratio":32.1688500727802,"desc":"相比2020年，非国有博物馆数量增加131家，占比提高0.07个百分点。"},{"year":2022,"total":6565,"private":2175,"public":4390,"unknown":0,"ratio":33.130236100533125,"desc":"相比2021年，非国有博物馆数量增加186家，占比提高0.96个百分点。"},{"year":2023,"total":6833,"private":2247,"public":4586,"unknown":0,"ratio":32.8845309527294,"desc":"相比2022年，非国有博物馆数量增加72家，占比下降0.25个百分点。"},{"year":2024,"total":7046,"private":2345,"public":4701,"unknown":0,"ratio":33.28129435140505,"desc":"相比2023年，非国有博物馆数量增加98家，占比提高0.40个百分点。"},{"year":2025,"total":7188,"private":2472,"public":4715,"unknown":1,"ratio":34.390651085141904,"desc":"相比2024年，非国有博物馆数量增加127家，占比提高1.11个百分点。与2018年相比，数量共增加866家。"}]</script>
+  <script type="application/json" data-specimens>[{"name":"青铜鼎","page":11,"width":200,"height":227,"src":"../assets/visuals/ff56ee33ad3271303496c133.webp"},{"name":"青花瓷瓶","page":1,"width":150,"height":276,"src":"../assets/visuals/e4acfb845d02352efabda1bf.webp"},{"name":"青釉碗","page":10,"width":200,"height":86,"src":"../assets/visuals/f9e3a7680d1a20896a60a7fa.webp"},{"name":"彩釉陶俑","page":2,"width":142,"height":276,"src":"../assets/visuals/4f564507b2118052512dfd39.webp"},{"name":"青铜酒器","page":11,"width":200,"height":208,"src":"../assets/visuals/228c5190dc31e7c9dd931c87.webp"},{"name":"粉彩盘","page":1,"width":200,"height":202,"src":"../assets/visuals/ebaceccfb584f719f9a7ef9f.webp"},{"name":"珐琅彩瓶","page":1,"width":153,"height":276,"src":"../assets/visuals/f46235a8e8047cc173d9ba71.webp"},{"name":"彩绘瓷碗","page":1,"width":200,"height":116,"src":"../assets/visuals/5afaddc85971e4e0ca3d66f6.webp"}]</script>
+  <script>
+    (() => {
+      'use strict';
+      const host = document.currentScript.parentElement;
+      const root = host.attachShadow({ mode: 'open' });
+      root.append(host.querySelector('template').content.cloneNode(true));
+
+      const data = JSON.parse(host.querySelector('[data-records]').textContent);
+      // The cutouts retain their transparency from pages 1, 2, 10 and 11 of the supplied PDF.
+      // These are exhibit illustrations. They do not encode museum counts or annual collections.
+      const specimens = JSON.parse(host.querySelector('[data-specimens]').textContent);
+      const figure = root.querySelector('figure');
+      const plot = root.querySelector('.plot');
+      const svg = root.querySelector('.chart');
+      const defs = svg.querySelector('defs');
+      const axes = svg.querySelector('.axes');
+      const columns = svg.querySelector('.columns');
+      const trendWindow = svg.querySelector('#trend-window rect');
+      const trendPaths = svg.querySelectorAll('.trend path');
+      const points = svg.querySelector('.ratio-points');
+      const percentLabels = svg.querySelector('.percent-labels');
+      const detail = root.querySelector('.detail');
+      const details = {
+        year: detail.querySelector('h2'), count: detail.querySelector('.detail-private'),
+        share: detail.querySelector('.detail-ratio'), total: detail.querySelector('.total'),
+        change: detail.querySelector('.change'), close: detail.querySelector('.close')
+      };
+      const number = new Intl.NumberFormat('zh-CN');
+      const countLimit = 8000;
+      const percentLimit = 40;
+      const duration = 1980;
+      const svgNamespace = 'http://www.w3.org/2000/svg';
+      const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
+      const ramp = (ms, start, end) => clamp((ms - start) / (end - start), 0, 1);
+      let layout = null;
+      let time = 0;
+      let storyFinished = false;
+      let selected = -1;
+
+      const attrs = (node, attributes) => {
+        for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+        return node;
+      };
+      function append(parent, type, attributes = {}, text = '') {
+        const node = attrs(document.createElementNS(svgNamespace, type), attributes);
+        if (text) node.textContent = text;
+        parent.append(node);
+        return node;
+      }
+      function box(node, x, y, width, height) {
+        attrs(node, { x, y, width, height });
+      }
+      function line(node, x1, y1, x2, y2) {
+        attrs(node, { x1, y1, x2, y2 });
+      }
+
+      const units = [
+        append(axes, 'text', { class: 'axis unit', 'text-anchor': 'end' }, '家'),
+        append(axes, 'text', { class: 'axis unit ratio-axis' }, '占比')
+      ];
+      const ticks = [0, 2000, 4000, 6000, 8000].map(value => ({
+        value,
+        grid: append(axes, 'line', { class: value ? 'grid' : 'grid baseline' }),
+        count: append(axes, 'text', { class: 'axis', 'text-anchor': 'end' }, number.format(value)),
+        share: append(axes, 'text', { class: 'axis ratio-axis' }, value / countLimit * percentLimit + '%')
+      }));
+
+      const display = data.map((record, index) => {
+        const sample = specimens[index];
+        const clipId = 'specimen-' + index;
+        const clip = append(append(defs, 'clipPath', { id: clipId }), 'rect');
+        const col = append(columns, 'g', {
+          class: 'column', tabindex: 0, role: 'button', 'data-year': record.year,
+          'aria-controls': 'museum-detail', 'aria-expanded': 'false',
+          'aria-label': record.year + ' 年，非国有博物馆 ' + number.format(record.private) +
+            ' 家，占比 ' + record.ratio.toFixed(2) + '%，查看年度详情'
+        });
+        const carcass = append(col, 'g', { class: 'stack', 'aria-hidden': 'true' });
+        const state = append(carcass, 'rect', { class: 'state-fill', fill: 'url(#glass)' });
+        const light = append(carcass, 'rect', { fill: 'url(#lamp)' });
+        const privateFill = append(carcass, 'rect', { class: 'private-fill', fill: 'url(#pedestal)' });
+        const unknown = append(carcass, 'rect', { class: 'unknown-fill', fill: 'url(#unclassified)' });
+        const reflection = append(carcass, 'rect', { fill: 'url(#side-reflection)' });
+        const frame = append(carcass, 'rect', { class: 'frame', rx: 1.5 });
+        const shine = append(carcass, 'line', { class: 'glint' });
+        const rim = append(carcass, 'line', { class: 'rim' });
+        const shelf = append(carcass, 'line', { class: 'shelf' });
+        const article = append(append(col, 'g', { 'clip-path': 'url(#' + clipId + ')', 'aria-hidden': 'true' }), 'g', { class: 'specimen' });
+        const shadow = append(article, 'ellipse', { class: 'vitrine-shadow', fill: 'url(#contact)' });
+        const image = append(article, 'image', { href: sample.src, preserveAspectRatio: 'xMidYMax meet' });
+        const quantity = append(col, 'text', { class: 'quantity', 'text-anchor': 'middle', 'aria-hidden': 'true' });
+        const year = append(col, 'text', { class: 'year', 'text-anchor': 'middle', 'aria-hidden': 'true' }, String(record.year));
+        const focus = append(col, 'rect', { class: 'focus', rx: 2 });
+        const hit = append(col, 'rect', { class: 'hit', fill: 'transparent', 'pointer-events': 'all' });
+        const point = append(points, 'circle', { 'data-year': record.year });
+
+        col.addEventListener('click', () => show(index, false));
+        col.addEventListener('keydown', event => {
+          if (event.key !== 'Enter' && event.key !== ' ') return;
+          event.preventDefault();
+          show(index, true);
+        });
+        return {
+          record, sample, col, clip, carcass, state, light, privateFill, unknown, reflection, frame,
+          shine, rim, shelf, article, shadow, image, quantity, year, focus, hit, point
+        };
+      });
+
+      const endpoints = ['30%', '34.39%'].map(label => {
+        const group = append(percentLabels, 'g');
+        const guide = append(group, 'line');
+        const text = append(group, 'text', { 'text-anchor': 'middle' }, label);
+        return { group, guide, text };
+      });
+
+      function reflow() {
+        const width = plot.getBoundingClientRect().width;
+        if (!width || width === layout?.width) return;
+        const compact = width < 530;
+        const height = Math.round(compact ? 313 + .12 * width : clamp(321 + .13 * width, 399, 469));
+        const left = compact ? 37 : 52;
+        const right = width - (compact ? 34 : 50);
+        const top = compact ? 36 : 37;
+        const baseline = height - (compact ? 30 : 38);
+        const heightRange = baseline - top;
+        const pitch = (right - left) / data.length;
+        const cabinet = Math.min(82, pitch * (compact ? .85 : .73));
+        layout = { width, height, baseline, compact, range: heightRange };
+        attrs(svg, { viewBox: [0, 0, width, height].join(' '), width, height });
+        svg.style.setProperty('--axis-size', compact ? '10px' : '11px');
+        svg.style.setProperty('--year-size', compact ? '11px' : '13px');
+        svg.style.setProperty('--number-size', clamp(cabinet * .37, 9.5, compact ? 15 : 24) + 'px');
+        svg.style.setProperty('--percent-size', compact ? '12px' : '15px');
+        box(trendWindow, 0, 0, 0, height);
+        attrs(units[0], { x: left - 8, y: top - 13 });
+        attrs(units[1], { x: right + 8, y: top - 13 });
+
+        for (const tick of ticks) {
+          const y = baseline - heightRange * tick.value / countLimit;
+          line(tick.grid, left, y, right, y);
+          attrs(tick.count, { x: left - 8, y: y + 3.5 });
+          attrs(tick.share, { x: right + 8, y: y + 3.5 });
+        }
+
+        const positions = [];
+        for (let i = 0; i < display.length; i++) {
+          const year = display[i];
+          const { record, sample } = year;
+          const x = left + (i + .5) * pitch;
+          const edge = x - cabinet / 2;
+          const privateH = heightRange * record.private / countLimit;
+          const publicH = heightRange * record.public / countLimit;
+          const unknownH = heightRange * record.unknown / countLimit;
+          const totalH = privateH + publicH + unknownH;
+          const bottom = baseline - privateH;
+          const stateTop = bottom - publicH;
+          const cap = baseline - totalH;
+          const span = Math.min(cabinet * 1.46, publicH * .72);
+          const imageWidth = Math.min(cabinet * .85, span * sample.width / sample.height);
+          const imageHeight = imageWidth * sample.height / sample.width;
+          const shelfOffset = compact ? 4 : 6;
+          const ratioY = baseline - heightRange * record.ratio / percentLimit;
+          Object.assign(year, { x, edge, cabinet, privateH, publicH, unknownH, totalH, ratioY });
+
+          box(year.state, edge, stateTop, cabinet, publicH);
+          box(year.light, edge + 1, stateTop, cabinet - 2, publicH);
+          box(year.privateFill, edge, bottom, cabinet, privateH);
+          box(year.unknown, edge, cap, cabinet, unknownH);
+          box(year.reflection, edge + 1.5, stateTop + 1, Math.max(3, cabinet * .16), publicH - 2);
+          box(year.frame, edge, cap, cabinet, totalH);
+          line(year.shine, edge + 1.5, stateTop + 2.1, edge + cabinet - 1.5, stateTop + 2.1);
+          line(year.rim, edge + 1, baseline - 3.2, edge + cabinet - 1, baseline - 3.2);
+          line(year.shelf, edge, bottom, edge + cabinet, bottom);
+          box(year.image, x - imageWidth / 2, bottom - shelfOffset - imageHeight, imageWidth, imageHeight);
+          attrs(year.shadow, { cx: x, cy: bottom - shelfOffset + 1.3, rx: imageWidth * .45, ry: compact ? 2.8 : 4.6 });
+          attrs(year.quantity, { x });
+          attrs(year.year, { x, y: baseline + (compact ? 17 : 22) });
+          box(year.focus, edge - 2.5, cap - 2.5, cabinet + 5, totalH + 5);
+          box(year.hit, x - pitch / 2 + 1, cap - 1, pitch - 2, totalH + (compact ? 24 : 30));
+          attrs(year.point, { cx: x, cy: ratioY, r: i === 0 || i === data.length - 1 ? 3.7 : 2.9 });
+          positions.push([x, ratioY]);
+        }
+
+        const d = positions.map(([x, y], index) => (index ? 'L' : 'M') + x + ' ' + y).join(' ');
+        for (const path of trendPaths) path.setAttribute('d', d);
+        const start = display[0];
+        const end = display.at(-1);
+        layout.trendLeft = start.x - 5;
+        layout.trendWidth = end.x - start.x + 10;
+        [start, end].forEach((column, i) => {
+          const y = Math.min(column.ratioY - 12, baseline - column.totalH - 9);
+          const { text, guide } = endpoints[i];
+          attrs(text, { x: column.x, y });
+          line(guide, column.x, y + 4, column.x, column.ratioY - 4.5);
+          guide.style.opacity = column.ratioY - y > 16 ? .8 : 0;
+        });
+        paint(time);
+        if (selected >= 0) placeDetail();
+      }
+
+      function paint(ms) {
+        if (storyFinished) ms = duration;
+        time = ms;
+        if (!layout) return;
+        const ratio = ramp(ms, 0, 1690);
+        const grow = 1 - Math.pow(1 - ratio, 2.12);
+        const imageOpacity = ramp(ms, 480, 1460);
+        const { baseline, trendLeft, trendWidth, height } = layout;
+        const transform = 'translate(0 ' + baseline + ') scale(1 ' + grow + ') translate(0 ' + -baseline + ')';
+        for (const year of display) {
+          year.carcass.setAttribute('transform', transform);
+          year.carcass.style.visibility = grow ? 'visible' : 'hidden';
+          box(year.clip, year.edge + 1, baseline - (year.privateH + year.publicH) * grow, year.cabinet - 2, year.publicH * grow);
+          year.article.setAttribute('transform', 'translate(0 ' + (year.privateH * (1 - grow)) + ')');
+          year.article.style.opacity = imageOpacity;
+          year.quantity.setAttribute('y', baseline - year.privateH * .50 * grow);
+          year.quantity.style.opacity = clamp((grow - .16) / .25, 0, 1);
+          year.quantity.textContent = number.format(Math.round(year.record.private * grow));
+        }
+        const lineProgress = ramp(ms, 360, 1890);
+        box(trendWindow, trendLeft, 0, trendWidth * lineProgress, height);
+        endpoints[0].group.style.opacity = ramp(ms, 365, 540);
+        endpoints[1].group.style.opacity = ramp(ms, 1860, duration);
+      }
+
+      function placeDetail() {
+        if (detail.hidden || !layout) return;
+        const { width, height, baseline, compact } = layout;
+        const { x, cabinet, totalH } = display[selected];
+        const boxW = detail.offsetWidth;
+        const boxH = detail.offsetHeight;
+        const fromRight = x + cabinet / 2 + 13;
+        const fromLeft = x - cabinet / 2 - boxW - 13;
+        const preferred = width - fromRight - boxW > 7 ? fromRight : fromLeft;
+        const left = compact ? (width - boxW) / 2 : clamp(preferred, 8, width - boxW - 8);
+        const top = compact ? height * .20 : baseline - totalH + 43;
+        detail.style.left = left + 'px';
+        detail.style.top = clamp(top, 8, height - boxH - 8) + 'px';
+      }
+      function close(refocus) {
+        if (selected < 0) return;
+        const old = display[selected].col;
+        old.classList.remove('selected');
+        old.setAttribute('aria-expanded', 'false');
+        selected = -1;
+        detail.hidden = true;
+        if (refocus) old.focus({ preventScroll: true });
+      }
+      function show(index, keyboard) {
+        if (index === selected) {
+          close(keyboard);
+          return;
+        }
+        close(false);
+        selected = index;
+        const { col, record } = display[index];
+        col.classList.add('selected');
+        col.setAttribute('aria-expanded', 'true');
+        details.year.textContent = record.year + ' 年';
+        details.count.textContent = number.format(record.private);
+        details.share.textContent = record.ratio.toFixed(2) + '%';
+        details.total.textContent = '全国合计 ' + number.format(record.total) + ' 家 · 国有 ' + number.format(record.public) +
+          ' 家' + (record.unknown ? ' · 性质未分类 ' + record.unknown + ' 家' : '');
+        details.change.textContent = record.desc;
+        detail.hidden = false;
+        placeDetail();
+        if (keyboard) details.close.focus({ preventScroll: true });
+      }
+
+      details.close.addEventListener('click', () => close(true));
+      root.addEventListener('keydown', event => {
+        if (event.key !== 'Escape' || detail.hidden) return;
+        close(true);
+        event.stopPropagation();
+      });
+      document.addEventListener('pointerdown', event => {
+        if (detail.hidden) return;
+        const path = event.composedPath();
+        if (!path.includes(detail) && !path.includes(columns)) close(false);
+      }, { passive: true });
+
+      reflow();
+      window.__museumFinishAnimations.push(() => { storyFinished = true; paint(duration); });
+      if ('ResizeObserver' in window) new ResizeObserver(() => requestAnimationFrame(reflow)).observe(plot);
+      else window.addEventListener('resize', reflow);
+
+      if ((window.__museumMotionEnabled === false || matchMedia('(prefers-reduced-motion: reduce)').matches) || !('IntersectionObserver' in window)) {
+        paint(duration);
+      } else {
+        const observer = new IntersectionObserver(entries => {
+          if (!entries.some(entry => entry.isIntersecting)) return;
+          observer.disconnect();
+          const start = performance.now();
+          const animate = now => {
+            if (storyFinished || window.__museumMotionEnabled === false) { storyFinished = true; paint(duration); return; }
+            const ms = Math.min(duration, now - start);
+            paint(ms);
+            if (ms < duration) requestAnimationFrame(animate);
+          };
+          requestAnimationFrame(animate);
+        }, { threshold: .18 });
+        observer.observe(figure);
+      }
+    })();
+  </script>
+</div>
+<script>
+(() => {
+  let scheduled = false, last = 0;
+  const report = () => {
+    scheduled = false;
+    const height = Math.ceil(document.body.getBoundingClientRect().height) + 2;
+    if (height !== last) {
+      last = height;
+      parent.postMessage({type:'museum-chart-height', id:"trend", height}, '*');
+    }
+  };
+  const schedule = () => { if (!scheduled) { scheduled = true; requestAnimationFrame(report); } };
+  new ResizeObserver(schedule).observe(document.body);
+  addEventListener('load', schedule);
+  addEventListener('resize', schedule);
+  document.fonts.ready.then(schedule);
+  schedule();
+})();
+</script></body>
+<link rel="stylesheet" href="chart-page.css"></html>

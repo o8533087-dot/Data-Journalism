@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>观众在意什么？｜上海五家非国有博物馆公众评价主题分析</title>
+<style>
+body.mrm-page{margin:0;background:#fff}
+#mrm{--ink:#44382e;--soft:#786c60;--gold:#b89a63;--rule:#e5dfd5;--serif:"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif;--row:96px;--first:303px;--pad:7px;--tile:58px;--art:92px;max-width:1136px;margin:auto;color:var(--ink);padding:32px 30px 22px;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#fff;text-align:left;isolation:isolate;color-scheme:light}
+#mrm,#mrm *{box-sizing:border-box}
+#mrm [hidden]{display:none!important}
+#mrm button,#mrm summary{font:inherit;cursor:pointer;color:inherit;appearance:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#mrm button{padding:0;border:0;background:none}
+#mrm :focus-visible{outline:2px solid #92662b;outline-offset:3px}
+#mrm header{text-align:center;margin:0 auto 24px}
+#mrm h1{display:flex;align-items:center;justify-content:center;gap:20px;margin:0;font:700 var(--feature-chart-heading-size,32px)/1.4 var(--serif);letter-spacing:.08em}
+#mrm h1 span{margin-right:-.45em}
+#mrm .orn{width:82px;height:16px;stroke:var(--gold);fill:none}
+#mrm .orn:last-child{transform:scaleX(-1)}
+#mrm header p{margin:6px 0 0;font-size:15px;color:var(--soft);letter-spacing:.12em}
+#mrm .scroll{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#dac9aa #faf8f3;overscroll-behavior-x:contain;scroll-padding-left:var(--first)}
+#mrm table{border-spacing:0;width:100%;table-layout:fixed;border-collapse:separate;text-align:center}
+#mrm col:first-child{width:var(--first)}
+#mrm th,#mrm td{padding:0;vertical-align:middle}
+#mrm thead th{height:60px;line-height:1.4;letter-spacing:.08em;font-size:15px;font-weight:600;border-bottom:1px solid #c6ae80}
+#mrm thead .axis{font:600 16px var(--serif);letter-spacing:.16em;text-align:left;padding-left:calc(var(--art) + 19px)}
+#mrm tbody th,#mrm td{height:var(--row);border-bottom:1px solid #eee9e1}
+#mrm tbody tr:last-child>*{border-color:#c6ae80}
+#mrm tbody th{font:600 17px/1.55 var(--serif);letter-spacing:.025em;text-align:left}
+#mrm .name{display:flex;align-items:center;gap:16px;padding-left:3px}
+#mrm img{display:block;object-fit:contain;width:var(--art);height:calc(var(--row) - 13px);flex:none}
+#mrm th{transition:color .2s}
+#mrm .lit{color:#a26920}
+#mrm td{padding-inline:var(--pad)}
+#mrm .tile,#mrm .swatch{display:grid;place-items:center;position:relative;color:white;background:var(--fill);border-radius:7px;font:400 26px/1 Arial,sans-serif}
+#mrm .tile{width:100%;height:var(--tile);transition:box-shadow .2s,filter .2s,transform .2s}
+#mrm .positive{--fill:#c5a15d}
+#mrm .negative{--fill:#c47a5e}
+#mrm .mixed{--fill:linear-gradient(to bottom right,#c5a15d 49.5%,#fffbf3 49.6%,#fffbf3 50.5%,#c47a5e 50.6%)}
+#mrm .mixed i{position:absolute;display:grid;place-items:center;width:50%;height:50%;font:400 21px/1 Arial,sans-serif}
+#mrm .mixed i:first-child{top:5%;left:3%}
+#mrm .mixed i:last-child{bottom:5%;right:3%}
+#mrm .neutral{--fill:#e9ddc6;color:#826943}
+#mrm .neutral:before{content:"";width:12px;height:12px;border:1.7px solid currentColor;border-radius:50%}
+#mrm .not_mentioned{--fill:#f3f0ea;color:#988f81;font-size:19px}
+#mrm .empty{--fill:repeating-linear-gradient(-45deg,#f8f7f5 0px,#f8f7f5 5px,#dfddd8 5px,#dfddd8 6.3px);box-shadow:inset 0 0 0 1px #ece9e3}
+#mrm .uncertain{--fill:#fcfbf9;color:#89847c;border:1.5px dashed #ada69e;font-size:21px}
+#mrm .motive{--fill:#f6e9c8;color:#946f35}
+#mrm .motive svg{width:26px;height:26px}
+#mrm .tile:is(.hovered,:focus-visible,[aria-expanded=true]){transform:translateY(-2px);box-shadow:0 0 0 2px #fff,0 0 0 3px #b18b48;filter:brightness(1.03)}
+#mrm .tile[aria-expanded=true]{box-shadow:0 0 0 2px white,0 0 0 4px #a47c41}
+#mrm .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:22px 0 0;font-size:13px;color:#64594d}
+#mrm .legend{display:flex;flex-wrap:wrap;gap:11px clamp(12px,1.42vw,21px);align-items:center}
+#mrm .item,#mrm .hint{display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+#mrm .swatch{height:18px;width:22px;border-radius:3px;font-size:15px}
+#mrm .swatch.mixed i{font-size:10px}
+#mrm .swatch.neutral:before{width:6px;height:6px;border-width:1px}
+#mrm .swatch.motive svg{width:16px;height:16px}
+#mrm .swatch.not_mentioned{font-size:11px}
+#mrm .hint{color:#856632}
+#mrm .drag{display:none}
+#mrm details{margin:17px auto 0;color:var(--soft);font-size:13px}
+#mrm summary{list-style:none;display:flex;width:max-content;align-items:center;gap:6px;margin:auto;padding:8px;letter-spacing:.04em}
+#mrm summary::-webkit-details-marker{display:none}
+#mrm summary:hover,#mrm details[open] summary{color:#916325}
+#mrm .method{margin-top:10px;background:#faf8f3;padding:18px 24px;line-height:1.9;border-top:1px solid var(--rule);color:#665b50;font-size:14px}
+#mrm .method p{margin:0 0 9px}
+#mrm .method p:last-child{margin:0}
+#mrm .method b{margin-right:1em;color:#493a28}
+#mrm .tip{position:fixed;z-index:8;pointer-events:none;padding:5px 11px;background:#514437;color:white;border-radius:4px;font-size:12px}
+#mrm .card{z-index:10;position:fixed;width:min(390px,calc(100vw - 24px));background:#fffdf8;border:1px solid #c6a974;box-shadow:0 6px 24px #482d131b;border-radius:10px;display:flex;flex-direction:column;padding:17px 19px 12px;overflow:auto;overscroll-behavior:contain}
+#mrm .card h2{font:700 22px/1.4 var(--serif);letter-spacing:.05em;margin:3px 0 0}
+#mrm .museum{font-size:13px;letter-spacing:.06em;color:#816335;margin-right:30px}
+#mrm .card button.icon{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:50%;color:#725635}
+#mrm .card .icon:hover,#mrm .card .icon:focus-visible{background:#f3ebdb}
+#mrm .card .icon.close{position:absolute;right:10px;top:10px;border:0}
+#mrm .tabs{display:flex;gap:5px;flex-wrap:wrap;margin:11px 0 1px}
+#mrm .tabs>*{display:inline-block;padding:6px 9px;font-size:13px;line-height:1.5;border-radius:4px;color:#756758}
+#mrm .tabs button:hover{background:#f7f2e8}
+#mrm .tabs button[aria-pressed=false]{text-decoration:underline;text-decoration-color:#c8bbaa;text-underline-offset:4px}
+#mrm .tabs [aria-pressed=true]{background:var(--shade);color:var(--tone)}
+#mrm [data-kind=positive],#mrm [data-kind=motive]{--shade:#f6e6bb;--tone:#775315}
+#mrm [data-kind=negative]{--shade:#f7dccc;--tone:#863f28}
+#mrm [data-kind=neutral]{--shade:#eee5d3;--tone:#6b583f}
+#mrm [data-kind=uncertain]{--shade:#eae8e4;--tone:#585450}
+#mrm .reading{margin:10px 0 13px;min-height:46px;max-height:clamp(105px,32vh,265px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d9c5a2 transparent;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.85;font-size:15px}
+#mrm .reading mark{background:var(--shade);color:inherit;padding:2px 0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#mrm .reading p{margin:0}
+#mrm .note{color:#75695e;font-size:13px;margin:10px 0 0}
+#mrm .source{display:flex;align-items:center;gap:5px;padding-top:10px;border-top:1px solid var(--rule);font-size:12px;color:var(--soft);flex-wrap:wrap}
+#mrm .source a{color:#825c23;text-decoration:none;display:inline-flex;gap:2px;align-items:center;padding:5px 0}
+#mrm .source a:hover{text-decoration:underline}
+#mrm .byline{margin-right:auto;display:flex;align-items:center;flex-wrap:wrap;gap:0 8px}
+#mrm .byline span{white-space:nowrap}
+#mrm .arrows{display:flex;gap:6px}
+#mrm .sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+@media(max-width:1080px){
+#mrm{padding-inline:22px;--row:90px;--art:80px;--first:273px;--pad:6px;--tile:54px}
+#mrm tbody th{font-size:16px}
+#mrm .name{gap:11px}
+#mrm thead .axis{padding-left:calc(var(--art) + 14px)}
+#mrm .foot{justify-content:center}
+}
+@media(max-width:950px){
+#mrm{--row:85px;--first:213px;--art:75px;--pad:5px;--tile:49px}
+#mrm tbody th span span{display:block}
+#mrm .legend{justify-content:center}
+#mrm .foot{gap:12px;font-size:12px}
+#mrm .name{gap:8px}
+#mrm thead .axis{padding-left:calc(var(--art) + 11px)}
+}
+@media(max-width:760px){
+#mrm{--row:81px;--first:184px;--art:65px;--tile:46px;padding:24px 14px 15px}
+#mrm h1{gap:12px}
+#mrm .orn{width:50px}
+#mrm header p{font-size:13px;letter-spacing:.06em}
+#mrm header{margin-bottom:15px}
+#mrm tbody th,#mrm thead th{font-size:14px}
+#mrm table{min-width:calc(var(--first) + 512px)}
+#mrm tr>:first-child{position:sticky;left:0;z-index:2;background:#fff;box-shadow:5px 0 7px -7px #66492055}
+#mrm .name{padding-left:0}
+#mrm thead .axis{padding-left:calc(var(--art) + 8px)}
+#mrm .foot{margin-top:17px}
+#mrm details{margin-top:9px}
+#mrm .method{padding:13px;font-size:13px}
+}
+@media(max-width:723px){
+#mrm .drag{display:inline}
+#mrm .legend{display:grid;grid-template-columns:repeat(4,auto);gap:10px 13px}
+}
+@media(max-width:520px){
+#mrm{--row:109px;--first:109px;--art:61px;--pad:5px;padding-inline:10px}
+#mrm .name{flex-direction:column;gap:3px;text-align:center;padding-right:3px}
+#mrm img{height:58px}
+#mrm thead .axis{padding:0;text-align:center;font-size:14px}
+#mrm tbody th{font:600 13px/1.34 var(--serif)}
+#mrm thead th{height:52px;font-size:13px}
+#mrm .card{padding:13px 15px 10px}
+#mrm .tabs>*{padding:6px 7px;font-size:12px}
+#mrm .reading{max-height:26vh;font-size:14px}
+#mrm .source{gap:3px}
+#mrm .byline{gap:0 6px}
+#mrm .legend{gap:10px}
+#mrm .item{gap:4px}
+#mrm .swatch{width:18px;height:16px}
+#mrm header p{letter-spacing:.025em}
+}
+@media(max-width:365px){
+#mrm .legend{gap:8px 6px;font-size:11px}
+#mrm .orn{width:30px}
+#mrm{--first:106px}
+}
+@keyframes mrm-in{from{opacity:0;translate:0 5px}to{opacity:1;translate:0 0}}
+@keyframes mrm-light{from{background:transparent}to{background:var(--shade)}}
+@media(prefers-reduced-motion:no-preference){
+#mrm.enter .reveal{animation:mrm-in .38s var(--delay,0ms) backwards ease-out}
+#mrm .card:not([hidden]){animation:mrm-in .22s ease-out}
+#mrm mark{animation:mrm-light .26s ease-out}
+}
+@media(prefers-reduced-motion:reduce){#mrm *{transition:none!important}}
+</style>
+</head>
+<body class="mrm-page">
+<main id="mrm">
+<header class="reveal">
+<h1><svg aria-hidden="true" class="orn" viewBox="0 0 82 16"><path d="M0 8H63M63 8l7-5 7 5-7 5z"/><path fill="#b89a63" d="M68 8l2-2 2 2-2 2zM80 7h1v2h-1z"/></svg><span>观众在意什么？</span><svg aria-hidden="true" class="orn" viewBox="0 0 82 16"><path d="M0 8H63M63 8l7-5 7 5-7 5z"/><path fill="#b89a63" d="M68 8l2-2 2 2-2 2zM80 7h1v2h-1z"/></svg></h1>
+<p>上海五家非国有博物馆公众评价主题分析</p>
+</header>
+<div class="scroll">
+<table aria-label="上海五馆公众评价矩阵" aria-describedby="mrm-help">
+<colgroup><col><col span="8"></colgroup>
+<thead><tr class="reveal" style="--delay:90ms"><th scope="col" class="axis">博物馆</th></tr></thead><tbody></tbody>
+</table>
+</div>
+<div class="reveal" style="--delay:1390ms">
+<div class="foot">
+<div class="legend" aria-label="图例"></div>
+<div class="hint" id="mrm-help"><svg aria-hidden="true" width="16" height="18" viewBox="0 0 20 22" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"><path d="M6 12V6a1.6 1.6 0 013.2 0v5-2a1.5 1.5 0 013 0v2-1a1.5 1.5 0 013 0v2a1.5 1.5 0 013 0v3c0 3-2 5-5 5h-3c-2 0-3-1-4-2L2 13q-1-3 2-2l2 2zM3 6a4.6 4.6 0 019.2 0"/></svg><span><span class="drag">左右滑动矩阵，</span>点击色块查看真实评价</span></div>
+</div>
+<details>
+<summary>研究方法与数据来源 <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor"><circle cx="8" cy="8" r="6.6"/><path d="M8 7v5m0-8v1.5" stroke-width="1.5"/></svg></summary>
+<div class="method">
+<p><b>来源与时间</b>数据来自《上海五馆公众评价汇总.xlsx》，于北京时间 2026 年 12 月 19 日 17:40 至 18:20 采集。纳入的文本来自携程、高德地图、老小孩、Géoforum 和哔哩哔哩，包含点评、游记、论坛首帖及个人参观视频简介。已知发布日期从 2020 年 8 月 21 日至 2026 年 8 月 17 日。未标注日期的记录保留空值，部分链接指向收录评论的场馆页。</p>
+<p><b>样本筛选</b>原表共 58 条记录。先剔除跨语言重复、官方及媒体内容、推广与资料页，另将讨论、致谢和无法确认参观的攻略等排除在初筛样本之外。对表中初筛的 33 条参观评价，结合现场行为、具体感受、展品细节及个人见闻复核，另有 12 条因仅见概括性推荐、导览或缺少可确认的亲历信息而待复核。攻略式文本有具体亲历证据时仍可纳入，不凭文体推断作者身份。</p>
+<p class="counts"></p>
+<p><b>如何编码</b>每条文本按八个主题分别标记，保留原文证据。动机只标记原文明确提到的亲子、打卡或集体参观等情境，不推断作者的个人动机。文化价值关注知识、馆藏和历史认同，互动包括动手体验及机械动态展示，服务包括讲解和现场接待，空间涉及展陈与环境，门槛涉及交通、停车和入馆条件，价格包括相关支出，持续吸引力关注推荐、重游或展览更新。</p>
+<p><b>如何读图</b>逐条判断各主题的正面、负面、中性、正负并存、未提及或无法判断状态，再按馆汇总。无论来自一条还是多条评价，同一主题下出现正负两类反馈就用双色，分割面积不代表比例。明确的褒贬优先于无法判断和中性描述，点击后可分组查看原文。仅陈述事实记为中性，涉及评价但态度不清时标记为无法判断。例如，农垦馆的评价提及公园票价，却未明确判断性价比。未提及指现有样本没有相关内容，缺少数据指该馆没有符合条件的样本。</p>
+<p><b>局限</b>部分平台只能读取首屏，评价中的票价、开放情况及展品说法均按原文保留。本图基于公开网络评价开展探索性内容分析，展示现有样本中出现的评价主题与反馈类型。受平台覆盖及数据可获取性限制，分析结果不代表全部参观者的总体意见。</p>
+</div>
+</details>
+</div>
+<div class="tip" aria-hidden="true" hidden>点击查看相关评价</div>
+<section id="mrm-card" class="card" role="dialog" aria-labelledby="mrm-museum mrm-topic" hidden>
+<button type="button" class="icon close" aria-label="关闭评价"><svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button>
+<div class="museum" id="mrm-museum"></div><h2 id="mrm-topic"></h2>
+<div class="tabs" role="group" aria-label="评价类型"></div><p class="note" hidden></p>
+<div class="reading" aria-live="polite" tabindex="0"></div>
+<div class="source">
+<div class="byline"><span class="platform"></span><span class="date"></span><a target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">查看原文<svg width="12" height="12" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.3" fill="none" aria-hidden="true"><path d="M3 11l8-8M4 3h7v7"/></svg></a></div>
+<div class="arrows"><button type="button" class="icon prev" aria-label="上一条评价"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2L4 8l6 6"/></svg></button><button type="button" class="icon next" aria-label="下一条评价"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 2l6 6-6 6"/></svg></button></div>
+</div></section>
+</main>
+<script id="mrm-data" type="application/json">{"names":["上海百诺巧克力博物馆","上海大来时间博物馆","上海农垦博物馆","上海电线电缆博物馆","上海观止矿晶博物馆"],"dims":["参观动机","文化价值","互动体验","服务讲解","空间设施","参观门槛","消费价格","持续吸引力"],"records":[{"record_id":"M01-TRIP-01","museum_id":"M01","museum_name":"上海百诺巧克力博物馆","platform":"Trip.com","content_type":"review","title":"百諾巧克力博物館 Reviews","content":"💜 Shanghai Bainuo Chocolate Museum looks like a chocolate dream factory, with the colors of milk and cocoa, as if it is a world of chocolate beans. This chocolate-flavored factory with a real cocoa scent is like we broke into Charlie's chocolate factory, it is really a paradise for children.⚪🟤 At present, the museum is in the trial operation stage, as long as you scan the public account at the entrance to pay attention to the museum for free. ⚡🎉💜 Tickets: Limited-time free tickets 🎟💜 Time: 10:00-17:00 (16:30 stop admission) Closed Monday 💜 Address: No. 117 Jinqiu Road, Baoshan District 📍🌆……（英文机器翻译全文，与 M01-CT-02 中文原文同源，此处仅留前段）","language":"en","publish_date":"2024-01-24","source_url":"https://sg.trip.com/travel-guide/attraction/shanghai/city-144551377/","text_completeness":"截断","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"明确参观","data_class":"A","duplicate_of":"M01-CT-02","exclusion_reason":null,"screening":"excluded","reason":"跨语言重复"},{"record_id":"M01-CT-01","museum_id":"M01","museum_name":"上海百诺巧克力博物馆","platform":"携程","content_type":"review","title":null,"content":"基本没啥东西，巧克力也不好吃，比起科隆的巧克力博物馆差远了。门卫也很搞，公司在这搞家庭活动免费停车，结果我出去吃个晚饭回来再开走，就晚了一个多小时，就让我付一整个下午的停车费，很坑。","language":"zh","publish_date":"2025-08-02","source_url":"https://you.ctrip.com/sight/shanghai2/144551377.html","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"明确参观","data_class":"A","duplicate_of":null,"exclusion_reason":null,"screening":"included","reason":null,"theme":"单位家庭活动","codes":[{"status":"neutral","evidence":[{"type":"neutral","quote":"公司在这搞家庭活动"}]},{"status":"uncertain","evidence":[{"type":"uncertain","quote":"基本没啥东西"}]},{"status":"not_mentioned","evidence":[]},{"status":"negative","evidence":[{"type":"negative","quote":"门卫也很搞"}]},{"status":"not_mentioned","evidence":[]},{"status":"negative","evidence":[{"type":"negative","quote":"公司在这搞家庭活动免费停车，结果我出去吃个晚饭回来再开走，就晚了一个多小时，就让我付一整个下午的停车费，很坑"}]},{"status":"negative","evidence":[{"type":"negative","quote":"就让我付一整个下午的停车费，很坑"}]},{"status":"not_mentioned","evidence":[]}]},{"record_id":"M01-CT-02","museum_id":"M01","museum_name":"上海百诺巧克力博物馆","platform":"携程","content_type":"review","title":null,"content":"💜上海百诺巧克力博物馆的外观就像一座巧克力梦工厂，有着牛奶和可可的颜色，仿佛是一个巧克力豆子的世界。这个真正飘着可可香味的巧克力味工厂就像是我们闯进了查理的巧克力工厂，真的是小朋友的天堂。⚪🟤目前，博物馆正处于试运营阶段，只要在入口处扫描公众号关注即可免费入馆。⚡🎉 💜门票：限时免门票🎟 💜时间：10:00-17:00（16:30停止入场）周一闭馆 💜地址：宝山区锦秋路117号📍🌆 💜交通：地铁7号线南陈路站1号口步行570米，如果自驾的话，停车场是免费的哦！🚇🚗 💜用餐：附近有经纬汇商场，可以去那里用餐，商场一楼还设有儿童无动力设施，让孩子们玩得开心。🍽🎠 💜婴儿车：不能推进馆内，可放在门口寄存 💜在博物馆里，你将有机会了解巧克力的起源和发展历史，还可以亲眼观看巧克力的制作过程。博物馆内陈列着各种巧克力制作工具和设备，让您可以近距离观察巧克力的制作过程。博物馆共分为两层，一楼展厅主要模拟了可可树在热带雨林中的生长环境，让小朋友们可以了解到这种独特气候对可可树的影响。二楼则通过大银幕滚动播放的方式，向您展示可可的历史，并展示了从19世纪开始使用的各种大型巧克力机器，讲述了巧克力生产不断发展的故事。此外，还有一个复古风情的百诺巧克力欧洲小镇，星空幕布非常适合拍照打卡，氛围感满满。🍫🌳🌌📸 💜一楼的商店售卖着各种百诺巧克力，价格在5-35元之间。此外，还有《繁花》和迪士尼系列的巧克力可供选择。作为上海的老牌巧克力公司，百诺的巧克力性价比非常高。如果您想要购买更便宜的巧克力，可以去隔壁工厂的门卫处购买（相对于博物馆出口处的精品店，价格会更实惠，只是种类可能会稍少一些）。🛍🍫💰温馨提示，婴儿车不能推进馆内，但可以放在门口的寄存处。👶🚼 💜总的来说，上海百诺巧克力博物馆是一个很好的去处，无论您是巧克力爱好者还是想要了解巧克力制作过程的人，都能在这里找到乐趣。🍫🏛😄","language":"zh","publish_date":"2024-01-24","source_url":"https://you.ctrip.com/sight/shanghai2/144551377.html","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"明确参观","data_class":"A","duplicate_of":null,"exclusion_reason":null,"screening":"review","reason":"攻略中有比喻性的“我们”，未能区分亲历和导览文案"},{"record_id":"M01-CT-03","museum_id":"M01","museum_name":"上海百诺巧克力博物馆","platform":"携程","content_type":"review","title":null,"content":"百诺巧克力博物馆周末和节假日带着自家的小朋友一起去看看不错的。里面有咖啡豆的种植、收获、加工全部过程。可以近距离观看制做咖啡豆的各个环节。有打卡的好地方。地方虽然不大但打卡还是可以的","language":"zh","publish_date":"2024-12-07","source_url":"https://you.ctrip.com/sight/shanghai2/144551377.html","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"明确参观","data_class":"A","duplicate_of":null,"exclusion_reason":null,"screening":"included","reason":null,"theme":"亲子、打卡","codes":[{"status":"neutral","evidence":[{"type":"neutral","quote":"周末和节假日带着自家的小朋友一起去看看不错的"},{"type":"neutral","quote":"有打卡的好地方"}]},{"status":"neutral","evidence":[{"type":"neutral","quote":"里面有咖啡豆的种植、收获、加工全部过程。可以近距离观看制做咖啡豆的各个环节"}]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]},{"status":"positive","evidence":[{"type":"neutral","quote":"地方虽然不大"},{"type":"positive","quote":"打卡还是可以的"}]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]},{"status":"positive","evidence":[{"type":"positive","quote":"周末和节假日带着自家的小朋友一起去看看不错的"}]}]},{"record_id":"M01-CT-04","museum_id":"M01","museum_name":"上海百诺巧克力博物馆","platform":"携程","content_type":"review","title":null,"content":"做这个巧克三分钟，观看视频半小时。体验感真的是一般般","language":"zh","publish_date":"2026-06-08","source_url":"https://you.ctrip.com/sight/shanghai2/144551377.html","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"明确参观","data_class":"A","duplicate_of":null,"exclusion_reason":null,"screening":"included","reason":null,"theme":"","codes":[{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]},{"status":"negative","evidence":[{"type":"negative","quote":"做这个巧克三分钟，观看视频半小时。体验感真的是一般般"}]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]}]},{"record_id":"M01-CT-05","museum_id":"M01","museum_name":"上海百诺巧克力博物馆","platform":"携程","content_type":"review","title":null,"content":"很不错的地方，很好玩的。会考虑再次前往的，附近有地铁的，交通很方便的，风景很漂亮的，","language":"zh","publish_date":"2025-05-09","source_url":"https://you.ctrip.com/sight/shanghai2/144551377.html","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"明确参观","data_class":"A","duplicate_of":null,"exclusion_reason":null,"screening":"included","reason":null,"theme":"","codes":[{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]},{"status":"positive","evidence":[{"type":"positive","quote":"附近有地铁的，交通很方便的"}]},{"status":"not_mentioned","evidence":[]},{"status":"positive","evidence":[{"type":"positive","quote":"会考虑再次前往的"}]}]},{"record_id":"M01-CT-06","museum_id":"M01","museum_name":"上海百诺巧克力博物馆","platform":"携程","content_type":"review","title":null,"content":"真是一个宝藏的遛娃神地，各种好吃的好玩的，一定让你不虚此行","language":"zh","publish_date":"2024-10-10","source_url":"https://you.ctrip.com/sight/shanghai2/144551377.html","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"明确参观","data_class":"A","duplicate_of":null,"exclusion_reason":null,"screening":"review","reason":"仅有泛泛的亲子推荐"},{"record_id":"M01-CT-07","museum_id":"M01","museum_name":"上海百诺巧克力博物馆","platform":"携程","content_type":"review","title":null,"content":"做了巧克力很好吃，馆内人少体验佳","language":"zh","publish_date":"2025-07-04","source_url":"https://you.ctrip.com/sight/shanghai2/144551377.html","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"明确参观","data_class":"A","duplicate_of":null,"exclusion_reason":null,"screening":"included","reason":null,"theme":"","codes":[{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]},{"status":"positive","evidence":[{"type":"positive","quote":"做了巧克力很好吃"}]},{"status":"not_mentioned","evidence":[]},{"status":"positive","evidence":[{"type":"positive","quote":"馆内人少体验佳"}]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]}]},{"record_id":"M01-GD-01","museum_id":"M01","museum_name":"上海百诺巧克力博物馆","platform":"高德地图","content_type":"review","title":null,"content":"📍POI：百诺巧克力博物馆#十一的Local打开方式参观门票：免费参观，但是一定要提前在小程序/公众号预约 ▫️DIY巧克力体验：需要额外付费，也要提前预约，最晚16:30截止报名 ▫️游玩时长：1.5～2小时，非常适合亲子遛娃，科普+动手一体 🍫必玩亮点 ✅可可丛林展区：了解可可的原产地与生长知识 ✅动态历史长卷：读懂巧克力的发展历史 ✅巧克力工业展区：观摩巧克力工业化生产相关展示 ✅3D动物巧克力展示，造型精致很适合拍照打卡 ✅DIY巧克力亲手制作体验，小朋友超爱 ✅巧克力雪糕品尝，出口商店可选购平价巧克力伴手礼 🗺️游玩路线 🔹基础参观路线：可可丛林展区→动态历史长卷→巧克力工业展区→DIY体验区 🔹特色体验路线：入口巧克力装置→巧克力雪糕体验→3D动物巧克力展示→小朋友DIY区 💡小贴士：部分游客反馈动线设计一般，可以两条路线灵活调整顺序游览 🚗交通\u0026停车 ▪️🚗自驾：免费停车2小时，地面+地下车位都有；地下车库通往场馆的通道偏暗，优先选地面车位 ▪️🚇公共交通：地铁7号线 / 公交828路，下车步行几分钟就到 💡游玩心得\u0026贴士 ▪️亲子遛娃宝地，科普互动丰富，寓教于乐，小朋友可以边玩边学巧克力知识 ▪️单纯参观免费，想做DIY一定要提前预约，16:30就截止，别跑空 ▪️出口商店巧克力性价比很高，大多是纯可可脂，可以买点伴手礼带回家 ▪️国庆人流量大，官方渠道提前预约是最重要的一步 ▪️自驾记得控制好时间，免费停车只有2小时#走啊去赏秋#嗨玩城市的一百种方法#城市好逛地图#周未玩一夏#造星计划","language":"zh","publish_date":null,"source_url":"https://www.amap.com/place/B0JKSC5CXG","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"明确参观","data_class":"A","duplicate_of":null,"exclusion_reason":null,"screening":"review","reason":"路线清单与转述，缺少可辨认的本人经历"},{"record_id":"M01-GD-02","museum_id":"M01","museum_name":"上海百诺巧克力博物馆","platform":"高德地图","content_type":"review","title":null,"content":"整座场馆氛围感直接拉满，复古英伦街道、星光隧道、巨型可可树、复古工业风生产装置，拍照巨出片。 从可可种植、历史画卷到巧克力制作全流程科普，小朋友边逛边学，趣味满满。 店里可以吃现做巧克力冰淇淋，浓郁丝滑不齁甜，还有超多精致巧克力伴手礼。互动打卡墙、巨型勺子装置，随手拍都是大片。 场馆不大但内容丰富，节奏轻松不累，室内不怕晒不怕雨，亲子友好，遛娃首选。 🚗交通停车：免费停车","language":"zh","publish_date":null,"source_url":"https://www.amap.com/place/B0JKSC5CXG","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"明确参观","data_class":"A","duplicate_of":null,"exclusion_reason":null,"screening":"included","reason":null,"theme":"拍照打卡","codes":[{"status":"neutral","evidence":[{"type":"neutral","quote":"互动打卡墙、巨型勺子装置，随手拍都是大片"}]},{"status":"positive","evidence":[{"type":"positive","quote":"从可可种植、历史画卷到巧克力制作全流程科普，小朋友边逛边学，趣味满满"}]},{"status":"positive","evidence":[{"type":"positive","quote":"互动打卡墙、巨型勺子装置，随手拍都是大片"}]},{"status":"not_mentioned","evidence":[]},{"status":"positive","evidence":[{"type":"positive","quote":"整座场馆氛围感直接拉满，复古英伦街道、星光隧道、巨型可可树、复古工业风生产装置，拍照巨出片"},{"type":"neutral","quote":"场馆不大"},{"type":"positive","quote":"室内不怕晒不怕雨，亲子友好"}]},{"status":"neutral","evidence":[{"type":"neutral","quote":"免费停车"}]},{"status":"neutral","evidence":[{"type":"neutral","quote":"免费停车"}]},{"status":"positive","evidence":[{"type":"positive","quote":"遛娃首选"}]}]},{"record_id":"M01-GD-03","museum_id":"M01","museum_name":"上海百诺巧克力博物馆","platform":"高德地图","content_type":"review","title":null,"content":"比较小众的博物馆，属于宝山当地的老品牌了，内有停车场，比较方便，地铁7号线下来步行几百米也可以到达，门票免费，但是必须预约，最近有圣诞节活动，带小孩来了解巧克力的知识也比较好，里面还有互动环节小游戏，介绍了巧克力从一颗树上的可可豆变成可以进嘴的食品，建议花半天时间游玩「上海百诺巧克力博物馆」#周末去哪儿","language":"zh","publish_date":null,"source_url":"https://www.amap.com/place/B0JKSC5CXG","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"明确参观","data_class":"A","duplicate_of":null,"exclusion_reason":null,"screening":"review","reason":"以交通、游玩建议和活动介绍为主，未能确认到访"},{"record_id":"M01-GD-04","museum_id":"M01","museum_name":"上海百诺巧克力博物馆","platform":"高德地图","content_type":"review","title":null,"content":"巧克力博物馆还是不错的，它上下共分为两层，下面这一层有巧克力原材料可可树的一些介绍知识，然后有各种巧克力纪念品可以购买，还有制作巧克力的工坊，可以在前台买票按固定的时间进去亲手制作。 2楼呢是一个巧克力小镇，比较适合打卡，也比较好看，很适合带娃来逛个一两个小时！","language":"zh","publish_date":null,"source_url":"https://www.amap.com/place/B0JKSC5CXG","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"明确参观","data_class":"A","duplicate_of":null,"exclusion_reason":null,"screening":"review","reason":"介绍楼层和体验方式，未能确认到访"},{"record_id":"M01-GD-05","museum_id":"M01","museum_name":"上海百诺巧克力博物馆","platform":"高德地图","content_type":"review","title":null,"content":"周边很不错，逛过博物馆，可以尝尝巧克力味道的甜筒，还有小孩子喜欢的巧克力 门票，现场扫码预约也可以，带小孩很合适 还有diy课堂，看别人参与感觉应该挺好玩的 博物馆最近六一儿童节也有活动 感觉在这里的小孩都很快乐","language":"zh","publish_date":null,"source_url":"https://www.amap.com/place/B0JKSC5CXG","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"明确参观","data_class":"A","duplicate_of":null,"exclusion_reason":null,"screening":"included","reason":null,"theme":"","codes":[{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]},{"status":"uncertain","evidence":[{"type":"uncertain","quote":"还有diy课堂，看别人参与感觉应该挺好玩的"}]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]},{"status":"neutral","evidence":[{"type":"neutral","quote":"现场扫码预约也可以"}]},{"status":"not_mentioned","evidence":[]},{"status":"positive","evidence":[{"type":"positive","quote":"带小孩很合适"}]}]},{"record_id":"M01-C-03","museum_id":"M01","museum_name":"上海百诺巧克力博物馆","platform":"上观新闻","content_type":"media_report","title":"宝山这家新开的博物馆，太适合遛娃啦！打卡攻略收好~","content":"位于宝山区大场镇的百诺巧克力博物馆，今年春节时刚刚开放，目前还在免费试运营阶段，在这里不仅可以了解到巧克力诞生、制造的许多知识，还可以体验亲手DIY巧克力。","language":"zh","publish_date":null,"source_url":"https://web.shobserver.com/sgh/detail?id=1323580","text_completeness":"摘要","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"不适用","data_class":"C","duplicate_of":null,"exclusion_reason":null,"screening":"excluded","reason":"官方、媒体、推广或资料页"},{"record_id":"M01-C-05","museum_id":"M01","museum_name":"上海百诺巧克力博物馆","platform":"今日头条","content_type":"media_report","title":"月参观人数破万！不收门票、好吃好逛，宝山这家博物馆你去过吗？","content":"上海宝山有家藏在工厂里的博物馆——上海百诺巧克力博物馆。最近每日仅散客就有一百五六十人，5月份节假日多，参观人数更是直接破万。","language":"zh","publish_date":"2025-07-21","source_url":"http://news.qq.com/rain/a/20250721A07YVJ00","text_completeness":"摘要","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"不适用","data_class":"C","duplicate_of":null,"exclusion_reason":null,"screening":"excluded","reason":"官方、媒体、推广或资料页"},{"record_id":"M01-C-01","museum_id":"M01","museum_name":"上海百诺巧克力博物馆","platform":"博雅网","content_type":"official_content","title":"上海百诺巧克力博物馆 场馆介绍","content":"上海百诺巧克力博物馆的业务范围是举办巧克力相关陈列展览，开展巧克力相关艺术设计交流活动、科普教育、文创设计开发。位于上海百诺巧克力创意园区内，占地面积1024平方米，展厅面积约2500平方米，共由4个展厅、一个研学教室、商店及咖啡厅所组成。四大展厅分别为：可可丛林、历史的回眸、行进的脚步和百诺城。博物馆在开放后也受到了多家媒体报道。场馆评论：无更多评论；场馆评分10.0，9-10分档1人，其余档0人。","language":"zh","publish_date":null,"source_url":"https://www.21boya.cn/dianping/place/detail?id=7065","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"不适用","data_class":"C","duplicate_of":null,"exclusion_reason":null,"screening":"excluded","reason":"官方、媒体、推广或资料页"},{"record_id":"M01-C-06","museum_id":"M01","museum_name":"上海百诺巧克力博物馆","platform":"搜狐","content_type":"promotional_content","title":"上海最容易发胖的地方找到了！空气里都是巧克力香，关键还免费！","content":"刚看到这句的时候我还嗤了一声……直到上周踩点到宝山大场镇的百诺巧克力博物馆，推开门先撞了满鼻子的可可烘香，才反应过来这说法没掺水。馆是从原来的食品厂旧车间改的，外观整得像块切了角的牛奶巧克力，2500平。进门大厅中央立着把金色的勺子雕塑……（原文需展开剩余76%，仅取得首屏）","language":"zh","publish_date":"2026-07-18","source_url":"https://m.sohu.com/a/1051795415_122744094/","text_completeness":"截断","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"不适用","data_class":"C","duplicate_of":null,"exclusion_reason":null,"screening":"excluded","reason":"官方、媒体、推广或资料页"},{"record_id":"M01-C-02","museum_id":"M01","museum_name":"上海百诺巧克力博物馆","platform":"澎湃新闻","content_type":"media_report","title":"开启巧克力甜梦之旅，手作趣味乐无穷","content":"在宝山，有一座充满奇趣又梦幻的巧克力梦工厂，那就是百诺巧克力博物馆。带着女儿来游玩的家长黄苗苗表示：“这里有很多有特色的东西，比如可以了解到巧克力的生产过程、生产工具和设备，了解到它的文化和历史，进行巧克力DIY制作，还有一些我们小时候玩过的复古玩具，非常有趣。”","language":"zh","publish_date":null,"source_url":"https://m.thepaper.cn/newsDetail_forward_26874070","text_completeness":"摘要","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"不适用","data_class":"C","duplicate_of":null,"exclusion_reason":null,"screening":"excluded","reason":"官方、媒体、推广或资料页"},{"record_id":"M01-C-04","museum_id":"M01","museum_name":"上海百诺巧克力博物馆","platform":"腾讯新闻","content_type":"media_report","title":"免费！上海这家新开的博物馆，太适合遛娃啦！打卡攻略来了","content":"位于宝山区的百诺巧克力博物馆，今年春节时刚刚开放，目前还在免费试运营阶段。这座博物馆的外观很特别，就像一块巨大的牛奶巧克力。","language":"zh","publish_date":"2024-05-03","source_url":"http://news.qq.com/rain/a/20240503A04PVS00","text_completeness":"摘要","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"不适用","data_class":"C","duplicate_of":null,"exclusion_reason":null,"screening":"excluded","reason":"官方、媒体、推广或资料页"},{"record_id":"M02-2b0fd3e123","museum_id":"M02","museum_name":"上海大来时间博物馆","platform":"携程","content_type":"review","title":null,"content":"值得去看看特别是带上孩子能提高孩子对于时间和时钟的概念","language":"zh","publish_date":"2026-06-14","source_url":"https://you.ctrip.com/sight/shanghai2/79912053.html","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"明确参观","data_class":"A","duplicate_of":null,"exclusion_reason":null,"screening":"review","reason":"只建议带孩子参观"},{"record_id":"M02-GD-01","museum_id":"M02","museum_name":"上海大来时间博物馆","platform":"高德地图","content_type":"review","title":null,"content":"✨游玩体验：整个大来博物馆分一楼二楼，运气好还能看到老爷爷修钟。 🚗交通停车：建议自驾游比较方便。 📷出片指南：每一个钟都有自己的故事，百年老钟拍照打卡不错。 👍游玩推荐：建议带上小朋友亲子游。 「上海大来时间博物馆」#跟着高德去旅行","language":"zh","publish_date":null,"source_url":"https://www.amap.com/place/B0HUTAXEQ8","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"明确参观","data_class":"A","duplicate_of":null,"exclusion_reason":null,"screening":"review","reason":"分项攻略，修钟是可能遇见的情形"},{"record_id":"M02-GD-02","museum_id":"M02","museum_name":"上海大来时间博物馆","platform":"高德地图","content_type":"review","title":null,"content":"展品非常丰富，展馆里有全世界各种各样的钟，法国拿破仑时期的，顶级法国宫廷钟，鎏金壁炉钟，布谷钟，还有老式的古董留声机，自动机械钢琴，八音盒，至今都还可演奏，每天定时还有里面的工作人员讲解，非常值得一看！","language":"zh","publish_date":null,"source_url":"https://www.amap.com/place/B0HUTAXEQ8","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"明确参观","data_class":"A","duplicate_of":null,"exclusion_reason":null,"screening":"included","reason":null,"theme":"","codes":[{"status":"not_mentioned","evidence":[]},{"status":"positive","evidence":[{"type":"positive","quote":"展品非常丰富，展馆里有全世界各种各样的钟，法国拿破仑时期的，顶级法国宫廷钟，鎏金壁炉钟，布谷钟"}]},{"status":"neutral","evidence":[{"type":"neutral","quote":"老式的古董留声机，自动机械钢琴，八音盒，至今都还可演奏"}]},{"status":"neutral","evidence":[{"type":"neutral","quote":"每天定时还有里面的工作人员讲解"}]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]},{"status":"positive","evidence":[{"type":"positive","quote":"非常值得一看"}]}]},{"record_id":"M02-GD-03","museum_id":"M02","museum_name":"上海大来时间博物馆","platform":"高德地图","content_type":"review","title":null,"content":"大來时间博物馆在上海安亭镇政府旁和静路口，是私人珍藏钟表捐赠给政府成立了一个钟表博物馆。里面收T藏了许多中外古董钟表。乘地铁11号线安亭站下車步行不遠就到了！在安亭镇市民广场里。问一下当地居民都知道。周一休息！参观的人也不多（双休日人较多）可以慢慢地观看欣赏。有个时钟高2米多。现在还能走并报时！值得一看！","language":"zh","publish_date":null,"source_url":"https://www.amap.com/place/B0HUTAXEQ8","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"明确参观","data_class":"A","duplicate_of":null,"exclusion_reason":null,"screening":"included","reason":null,"theme":"","codes":[{"status":"not_mentioned","evidence":[]},{"status":"neutral","evidence":[{"type":"neutral","quote":"里面收T藏了许多中外古董钟表"}]},{"status":"neutral","evidence":[{"type":"neutral","quote":"有个时钟高2米多。现在还能走并报时"}]},{"status":"not_mentioned","evidence":[]},{"status":"positive","evidence":[{"type":"positive","quote":"参观的人也不多（双休日人较多）可以慢慢地观看欣赏"}]},{"status":"positive","evidence":[{"type":"positive","quote":"乘地铁11号线安亭站下車步行不遠就到了"},{"type":"neutral","quote":"周一休息"}]},{"status":"not_mentioned","evidence":[]},{"status":"positive","evidence":[{"type":"positive","quote":"值得一看"}]}]},{"record_id":"M02-GD-04","museum_id":"M02","museum_name":"上海大来时间博物馆","platform":"高德地图","content_type":"review","title":null,"content":"景色：馆藏千余件古董钟表与八音盒，机械美学浓郁，古典精致，展厅明亮有序，时光氛围感十足。 设施：两层展厅分区清晰，设互动区、维修观摩区，免费参观，有科普与DIY体验，设施完善友好。 交通：地铁11号线安亭站步行约20分钟，或转乘嘉定公交；自驾近市民广场，位置偏但公共交通可达 。","language":"zh","publish_date":null,"source_url":"https://www.amap.com/place/B0HUTAXEQ8","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"明确参观","data_class":"A","duplicate_of":null,"exclusion_reason":null,"screening":"review","reason":"分项设施与路线介绍，未能确认到访"},{"record_id":"M02-GD-05","museum_id":"M02","museum_name":"上海大来时间博物馆","platform":"高德地图","content_type":"review","title":null,"content":"来参观的时候正好碰上李大来先生正在给游客讲解，学到了很多知识。还有志愿者也讲解了很多，涨知识了。 上海大来时间博物馆，原名大来时间展示馆，位于上海市嘉定区安亭镇和静路。博物馆的建立历时三年改造升级，于2021年重新对外开放。经过批准，该展示馆在2020年正式更名为“上海大来时间博物馆”。 博物馆内陈列了来自世界各地、各时期的机械钟、八音盒等藏品，展示了中西方百年来在科学探索、机械制造方面的发展历程。如今，馆内展品的数量已达到1400多件，包括古希腊到现代的各种机械和钟表。其中有许多精美别致的古旧钟，如会升降的宝塔钟，可换碟的八音盒等。 除了展示各种钟表藏品，大来时间博物馆还致力于普及科普知识，提供了定制学习材料和活动，让孩子们有机会学习和欣赏机械的发展和人类的文化。","language":"zh","publish_date":null,"source_url":"https://www.amap.com/place/B0HUTAXEQ8","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"明确参观","data_class":"A","duplicate_of":null,"exclusion_reason":null,"screening":"included","reason":null,"theme":"","codes":[{"status":"not_mentioned","evidence":[]},{"status":"positive","evidence":[{"type":"positive","quote":"学到了很多知识"},{"type":"positive","quote":"其中有许多精美别致的古旧钟，如会升降的宝塔钟，可换碟的八音盒等"}]},{"status":"neutral","evidence":[{"type":"neutral","quote":"会升降的宝塔钟，可换碟的八音盒"}]},{"status":"positive","evidence":[{"type":"positive","quote":"来参观的时候正好碰上李大来先生正在给游客讲解，学到了很多知识。还有志愿者也讲解了很多，涨知识了"}]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]}]},{"record_id":"M02-C-03","museum_id":"M02","museum_name":"上海大来时间博物馆","platform":"哔哩哔哩","content_type":"video_caption","title":"人类如何驯服时间？上海这座博物馆藏着答案","content":"馆方账号发布的科普视频，页面可见标题、播放与弹幕计数；正文简介未取得。评论区未采集。","language":"zh","publish_date":null,"source_url":"https://www.bilibili.com/video/BV1doguzhE1p/","text_completeness":"标题","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"不适用","data_class":"C","duplicate_of":null,"exclusion_reason":null,"screening":"excluded","reason":"官方、媒体、推广或资料页"},{"record_id":"M02-C-01","museum_id":"M02","museum_name":"上海大来时间博物馆","platform":"大来时间博物馆官网","content_type":"official_content","title":"关于我们","content":"大来时间博物馆是一家非营利的公益性博物馆，本馆收藏和陈列世界各地各个时期的机械钟、八音盒和相关的藏品，同时也接受国内外人士的捐赠。2016年，83岁的李大来先生在阔别家乡安亭70年之后，将自己收藏的古钟捐献给了安亭镇人民政府。","language":"zh","publish_date":null,"source_url":"http://www.dl-museum.com/index.php?a=lists\u0026catid=5","text_completeness":"摘要","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"不适用","data_class":"C","duplicate_of":null,"exclusion_reason":null,"screening":"excluded","reason":"官方、媒体、推广或资料页"},{"record_id":"M02-C-02","museum_id":"M02","museum_name":"上海大来时间博物馆","platform":"澎湃新闻","content_type":"media_report","title":"“嘉”门口的研学好去处，来这儿与时间对话②","content":"大来时间博物馆位于安亭镇，是一座非营利性公益博物馆，以其捐赠者李大来先生命名，占地约1500平方米。目前馆藏2369件，其中钟表1596件，八音盒、留声机及自动乐器446件。","language":"zh","publish_date":null,"source_url":"https://m.thepaper.cn/newsDetail_forward_26040702","text_completeness":"摘要","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"不适用","data_class":"C","duplicate_of":null,"exclusion_reason":null,"screening":"excluded","reason":"官方、媒体、推广或资料页"},{"record_id":"M03-0de7cc4b93","museum_id":"M03","museum_name":"上海农垦博物馆","platform":"携程","content_type":"review","title":null,"content":"奉贤其实很早前是以渔业为主的，不过这个博物馆也是展示了当地农民曾经使用的一些农耕工具，很有乡土气息，也是进一步了解了奉贤文化","language":"zh","publish_date":"2021-04-02","source_url":"https://you.ctrip.com/sight/shanghai2/111217.html","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"明确参观","data_class":"A","duplicate_of":null,"exclusion_reason":null,"screening":"included","reason":null,"theme":"","codes":[{"status":"not_mentioned","evidence":[]},{"status":"positive","evidence":[{"type":"positive","quote":"很有乡土气息，也是进一步了解了奉贤文化"}]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]}]},{"record_id":"M03-102917b32b","museum_id":"M03","museum_name":"上海农垦博物馆","platform":"携程","content_type":"review","title":null,"content":"主要是在海湾国家森林公园里面，得先买大门票大人80一个人，小孩半价，才能进入看到。一股霉味，大热天的也没有开着空调，全场就我们四个人参观。这个性价比实在是不知道怎么评价。不过真为当年垦荒的人和精神感动。","language":"zh","publish_date":"2020-08-21","source_url":"https://you.ctrip.com/sight/shanghai2/111217.html","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"明确参观","data_class":"A","duplicate_of":null,"exclusion_reason":null,"screening":"included","reason":null,"theme":"","codes":[{"status":"not_mentioned","evidence":[]},{"status":"positive","evidence":[{"type":"positive","quote":"不过真为当年垦荒的人和精神感动"}]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]},{"status":"negative","evidence":[{"type":"negative","quote":"一股霉味，大热天的也没有开着空调"}]},{"status":"neutral","evidence":[{"type":"neutral","quote":"得先买大门票大人80一个人，小孩半价，才能进入看到"}]},{"status":"uncertain","evidence":[{"type":"uncertain","quote":"这个性价比实在是不知道怎么评价"},{"type":"neutral","quote":"大门票大人80一个人，小孩半价"}]},{"status":"not_mentioned","evidence":[]}]},{"record_id":"M03-205c1e9d49","museum_id":"M03","museum_name":"上海农垦博物馆","platform":"携程","content_type":"review","title":null,"content":"顺便过来看了一下，奉贤的农业和渔业都是比较发达的，农业之前也是它们的主要的产业，所以这里也诚实了，当时当地农民所用的一些工具，还有劳作的方式","language":"zh","publish_date":"2021-04-04","source_url":"https://you.ctrip.com/sight/shanghai2/111217.html","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"明确参观","data_class":"A","duplicate_of":null,"exclusion_reason":null,"screening":"included","reason":null,"theme":"顺路参观","codes":[{"status":"neutral","evidence":[{"type":"neutral","quote":"顺便过来看了一下"}]},{"status":"neutral","evidence":[{"type":"neutral","quote":"当时当地农民所用的一些工具，还有劳作的方式"}]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]}]},{"record_id":"M03-60bad013e1","museum_id":"M03","museum_name":"上海农垦博物馆","platform":"携程","content_type":"review","title":null,"content":"上海农垦博物馆博物馆占地4300平方米，馆内分为“围垦造田”、“青春年华”和“改革开放”三大版块，前两个版块沿着上海农垦事业50年的发展脉络，通过实物、照片和文字材料，原样展示知青们的工作和生活。","language":"zh","publish_date":"2022-03-20","source_url":"https://you.ctrip.com/sight/shanghai2/111217.html","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"明确参观","data_class":"A","duplicate_of":null,"exclusion_reason":null,"screening":"review","reason":"场馆面积和展览简介"},{"record_id":"M03-dd2d93ecd6","museum_id":"M03","museum_name":"上海农垦博物馆","platform":"携程","content_type":"review","title":null,"content":"【景色】\n【趣味】\n【性价比】各方面都挺好的","language":"zh","publish_date":"2023-05-10","source_url":"https://you.ctrip.com/sight/shanghai2/111217.html","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"明确参观","data_class":"A","duplicate_of":null,"exclusion_reason":null,"screening":"review","reason":"模板标签与笼统评价，无参观细节"},{"record_id":"M03-OK-01","museum_id":"M03","museum_name":"上海农垦博物馆","platform":"老小孩","content_type":"travelogue","title":"【原创】参观上海农垦博物馆","content":"最近，我们单位的退休支部组织老同志到奉贤参观上海农垦博物馆，受益匪浅。农垦博物馆坐落于奉贤区的上海海湾国家森林公园内，占地面积19200平方米，于2004年10月29日落成开馆。农垦博物馆是记录和展现上海人民围垦历程的专题型博物馆、馆内分为“围垦造田”、“青春年华”和“改革开放”三大版块，记载了上海农垦50多年的发展史，讴歌了农垦人“艰苦创业、勇于开拓”的农垦精神，展示了上海农垦取得的辉煌成就，是反映农垦事业发展历程的重要窗口。\n进入展区，首先映入眼帘的是1960年由《解放日报》记者在崇明围垦现场拍摄的巨幅照片，真实反映了当年围垦的壮观场景，同时也把人们的思维带进了围垦的历史年轮。\n自1954年10月1日上海农垦在原奉贤海滩筑堤造田，建立本市第一家国营农场“五四农场”以来，沪郊各农场先后有37万知青在数十次的“围垦战役”中，共为上海的城市版图增加了82万亩土地。\n第一部分“围垦造田”，主要记载围垦围海造田建场开荒的历史，馆内以大量的文字、图片资料和实物陈列和艺术场景，反映上海农垦半个世纪以来的创业史。再现了从1954年到2001年上海历次围垦使上海增加82万亩土地的壮举，讴歌了老围垦“艰苦奋斗，勇于开拓”的农垦精神。\n浩瀚的长江，成年累月地裹携着无数泥沙滚滚东下，江流入海时，由于受海水的顶托，产生巨大的回流，有半数泥沙在长江口和杭州湾北岸区域沉淀积淤，形成众多的江心河洲、河口沙岛和水下三角洲，并使江海滩涂不断淤涨，孕育了丰富的滩涂资源。当年老围垦、复转军人和“知青”大军，在原本是“潮来一片汪洋，潮退一片荒凉”的盐碱滩涂上围海造田，凭着理想和信念硬是向“东海龙王”索要了这片神奇的土地，积淀了围垦战士可歌可泣的感人故事。\n第二部分“青春年华”，映入眼帘的是20世纪60至80年代上海农垦所建立的184个国营农场的基本分布情况，记载着上海国营农场安置知识青年的历史。馆内以照片、实物、记录片、灯箱等表现方式展现37万知识青年劳动、生活、学习的情景，以及知识青年中涌现的各行各业的人才。\n那个时代知青的电影放映机。\n一张张老照片、一件件老物品，生动再现了知青们艰苦奋斗、战天斗地的生活实景和劳动场景，仿佛将大家带到了那段激情燃烧的岁月。\n在这50多年围垦和建设的奋斗岁月中，从崇明岛到杭州湾，从黄海之滨到皖南山麓，一批又一批的“知识青年”走出家门，带着稚气和憧憬从城市来到郊区，他们经受着艰苦的劳动和生活的磨炼，在蓝天、大海、芦苇中操持着镰刀、扁担、簸箕；在篝火、帐篷、板床中感受着人生之旅；在实践中锤炼意志和品格，孕育着友情和爱情，为追求人生理想积聚着精神财富。泪水与欢笑，艰辛与激情，凝聚成永志不忘的农垦情结。\n多少风流人物将青春年华留给了这片土地，而又有多少农垦精英默默地奉献着他们的一生。这里凝结着泥土与汗水、耕耘与丰收的豪迈激情！\n第三部分是 “改革开放”，主要展现党的十一展三中全会，尤其是改革开放以来给上海农垦所带来的发展变化和所取得的成就和业绩。上海农垦从上世纪90年代中期到本世纪初，在“走出农场、走进市场”发展战略下进行了战略调整，精干主业，整合资源，强化管理，形成了以现代农业为核心，以连锁商贸业、房地产业、都市服务业和都市工业等优势产业为支撑的产业结构，寻找出了新的经济增长点，上海农垦由此而发展、壮大成为主营业务突出、具有综合经营能力和体现经济实力的大型国有企业集团——上海光明食品（集团）有限公司。\n上海农垦博物馆是爱国主义教育的重要基地，浓缩了农垦人“艰苦奋斗、追求卓越”的开拓精神，记录着一代又一代的上海农垦人走过的风雨兼程的50年，以汗水和智慧创造了上海农垦丰硕的精神财富和物质成果，以充满激情的史诗，以浓重笔墨和详实史料，向世人展示在这片土地上拼搏的创业者风采。 我们驻足在那些珍贵的历史照片面前，对那些把青春和热血洒在这片土地上的围垦大军们的敬意由然而生。\n(注：您的设备不支持flash)","language":"zh","publish_date":"2021-03-04","source_url":"https://www.oldkids.cn/blog/view.php?bid=1552718","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"明确参观","data_class":"A","duplicate_of":null,"exclusion_reason":null,"screening":"included","reason":null,"theme":"集体参观","codes":[{"status":"neutral","evidence":[{"type":"neutral","quote":"我们单位的退休支部组织老同志到奉贤参观上海农垦博物馆"}]},{"status":"positive","evidence":[{"type":"positive","quote":"一张张老照片、一件件老物品，生动再现了知青们艰苦奋斗、战天斗地的生活实景和劳动场景，仿佛将大家带到了那段激情燃烧的岁月"},{"type":"positive","quote":"我们驻足在那些珍贵的历史照片面前，对那些把青春和热血洒在这片土地上的围垦大军们的敬意由然而生"}]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]},{"status":"neutral","evidence":[{"type":"neutral","quote":"馆内分为“围垦造田”、“青春年华”和“改革开放”三大版块"},{"type":"neutral","quote":"进入展区，首先映入眼帘的是1960年由《解放日报》记者在崇明围垦现场拍摄的巨幅照片"}]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]}]},{"record_id":"M03-GD-01","museum_id":"M03","museum_name":"上海农垦博物馆","platform":"高德地图","content_type":"review","title":null,"content":"上海农垦博物馆坐落在上海海湾国家森林公园内部，是上海记录围海造田、知青农垦史最重要的专题博物馆，也是上海市爱国主义教育基地 。 基本概况 始建：2004年10月，原址在五四农场场部；2015年搬迁入海湾森林公园内 占地：4300㎡，展厅面积约2000㎡ 建筑造型：整体平面设计形似一把镰刀，寓意农垦收获，红砖外立面充满质朴厚重感 参观门槛：不需要额外购票，凭海湾森林公园门票就可以免费入馆参观 三大展厅 《围垦岁月》。讲述自1954年起上海沿海多次大规模围海造田，前后累计造出82万亩滩涂土地的宏大工程。馆内有沙盘模型还原当年的围堤、挑泥场景，复原“滚地龙”芦苇棚：早期农垦人就地割芦苇搭建简易草棚，四面漏风，在滩涂上艰苦安家。陈列大量老照片、旧工具、防汛物资，再现与海潮抗争的岁月 。 ②《青春年华》。是最打动老知青的展区，记录41.8万名上海知青奔赴上海各个国营农场劳动的往事。展品：旧农具、煤油灯、搪瓷缸、老书信、劳动记录本。场景复原农场集体宿舍、食堂；沙盘还原农场连队样貌。很多下乡知青十几岁来到奉贤、崇明等农场，在这里度过漫长的青春时光，也是很多老知青回访追忆之地 。 ③《今日光明》（新的篇章）。展示农垦转型：当年的农工商集团，演变为如今的光明食品集团，展现现代农业、乳业等产业的发展成果，体现农垦事业从荒滩开垦走向现代产业的变迁。 主要展品类型 大型场景沙盘：围垦工地模型、知青连队村落模型。实物藏品：锄头、扁担、蓑衣、旧水壶、老证件。海量历史影像、原版老照片。知青书信、日记本等私人遗物 游览贴士 1\\. 海湾森林公园面积很大，博物馆距离公园大门较远，建议坐园内观光小火车前往 2\\. 开放时间一般跟随公园：8:30 —16:30（建议尽量下午16点前入馆） 3\\. 参观时长大约30～50分钟；很多老一辈知青游客专程过来寻访记忆 4\\. 公园内相邻还有知青部落（欢庭知青宾馆），同为农垦主题，可以一并游览。","language":"zh","publish_date":null,"source_url":"https://www.amap.com/place/B0FFGXH63Y","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"无法判断","data_class":"B","duplicate_of":null,"exclusion_reason":"长文为攻略式介绍，缺少第一人称参观叙述，暂列B类","screening":"review","reason":"攻略式介绍，未能确认到访"},{"record_id":"M03-C-01","museum_id":"M03","museum_name":"上海农垦博物馆","platform":"上海市奉贤区人民政府","content_type":"media_report","title":"海湾人的燃情岁月丨《奉贤报》月末聚焦","content":"2004年10月上海农工商（集团）有限公司和上海市五四农场场部建立上海农垦博物馆。2015年8月，上海农垦博物馆移址上海海湾国家森林公园。","language":"zh","publish_date":"2026-06-12","source_url":"https://www.fengxian.gov.cn/gzms/20260612/108485.html","text_completeness":"摘要","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"不适用","data_class":"C","duplicate_of":null,"exclusion_reason":null,"screening":"excluded","reason":"官方、媒体、推广或资料页"},{"record_id":"M04-C-01","museum_id":"M04","museum_name":"上海电线电缆博物馆","platform":"上海国际人才网","content_type":"media_report","title":"奉贤 | 这场工匠沙龙暨政府开放日活动超有料~","content":"青村镇总工会于7月5日下午开展“工匠沙龙”活动，组织工匠们前往上海浦东电线电缆集团参观并进行座谈交流。工匠们在此先后参观了工匠创新工作室、浦东电线电缆博物馆。","language":"zh","publish_date":"2024-07-09","source_url":"https://www.sh-italent.com/Article/202407/202407090001.shtml","text_completeness":"摘要","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"不适用","data_class":"C","duplicate_of":null,"exclusion_reason":null,"screening":"excluded","reason":"官方、媒体、推广或资料页"},{"record_id":"M04-C-04","museum_id":"M04","museum_name":"上海电线电缆博物馆","platform":"哔哩哔哩","content_type":"promotional_content","title":"上海电线电缆博物馆 文旅推广视频","content":"文旅推广视频，页面可见标题与简介框架；发布者为推广方，正文不作为游客反馈。","language":"zh","publish_date":null,"source_url":"https://www.bilibili.com/video/BV1LGprexEFX/","text_completeness":"标题","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"不适用","data_class":"C","duplicate_of":null,"exclusion_reason":null,"screening":"excluded","reason":"官方、媒体、推广或资料页"},{"record_id":"M04-C-02","museum_id":"M04","museum_name":"上海电线电缆博物馆","platform":"承办方官网","content_type":"official_content","title":"上海电线电缆博物馆简介","content":"上海电线电缆博物馆坐落于奉城工业园区上海浦东电线电缆集团总部大楼内，创建于2021年8月，是经上海市文化和旅游局、中共上海市委宣传部批准，上海电线电缆行业协会牵头、上海浦东电线电缆集团承办的民办非企业单位。","language":"zh","publish_date":null,"source_url":"http://www.shangxian.com/home/hynews/info/id/59/catId/31.html","text_completeness":"摘要","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"不适用","data_class":"C","duplicate_of":null,"exclusion_reason":null,"screening":"excluded","reason":"官方、媒体、推广或资料页"},{"record_id":"M04-C-03","museum_id":"M04","museum_name":"上海电线电缆博物馆","platform":"澎湃新闻","content_type":"media_report","title":"陈泽南：深耕实业，薪火相传丨筑梦奉贤","content":"最具说服力的是集团新开设的上海电线电缆博物馆。电线电缆是传输光明的“神经和血脉”，它历史悠远，随着时代发展被广泛运用于电力电器、新能源、轨道交通、航空航天、国防军用等领域。","language":"zh","publish_date":null,"source_url":"https://m.thepaper.cn/newsDetail_forward_34410653","text_completeness":"摘要","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"不适用","data_class":"C","duplicate_of":null,"exclusion_reason":null,"screening":"excluded","reason":"官方、媒体、推广或资料页"},{"record_id":"M05-GF-01","museum_id":"M05","museum_name":"上海观止矿晶博物馆","platform":"Géoforum","content_type":"travelogue","title":"Compte rendu d’une visite du plus grand musée de minéraux privé de Shanghai","content":"Le musée 上海观止矿晶博物馆 (« musée des minéraux et cristaux à contempler de Shanghai ») est un petit musée de minéraux à Shanghai. C’est un musée privé sans aide publique à priori. Il est situé au 阿拉城 (A La Town), au 66 rue Xianfeng de l’arrondissement Minhang (闵行区，先锋街66号)\nIl est ouvert de 9h30 à 11h30 et de 13h à 16h30 (fermeture entrée à 16h)\nLe billet plein tarif coûte 50 yuans (environ 6,5 €), le musée n’est pas très grand en soi mais comporte de très belles pièces.\nIl y a une exposition gratuite au rez-de-chaussée de l’immeuble A La Town avec quelques très grands minéraux. Le musée est situé l’étage au-dessus avec une petite boutique. Il n’y a pas forcément quelqu’un en permanence dans le musée, lors de ma première visite il n’y avait personne et j’ai scanné le QR code We-Chat sur la porte du musée, cela m’a donné un contact privé sur WeChat d’une jeune femme chinoise ; j’étais un peu suspicieux que cela soit une arnaque mais en fait pas du tout, la personne travaille bien pour le musée et m’a confirmé que je pourrai repasser aux horaires d’ouverture et que si il n’y a personne il vaut mieux appeler le numéro de portable sur la porte. J’y suis retourné un autre jour et j’ai croisé des employés du musée donc ils ont pu m’ouvrir les portes après que j’ai payé par l’application WeChat le prix d’entrée.\nIl faut que je précise que je me débrouille assez bien en chinois oral ou écrit donc cela ma facilite un peu ce genre de visite, je ne sais pas si le personnel parle anglais ou pas.\nDans le musée ils mettent en avant une dizaine de pièces d’exception dont un lézard dans de l’ambre et de jolis rutiles.\nIl y a une majorité de minéraux chinois, et plusieurs venant du Brésil, il y a aussi une partie minéraux sensibles aux UV. On fait vite un tour si on parcoure en vitesse la collection, 15mn environ, mais si on prend son temps on peut passer facilement 30/45mn. Il y a une petite boutique à la sortie du musée, pas avec des prix transcendants, il y avait une petite émeraude sympa mais j’ai juste craqué pour une pierre appelée « pierre de lotus » (en photo, qui était à moitié prix), mais je ne sais pas de quoi elle est composée exactement. On dirait qu'il y a régulièrement des évènements de rencontres et ventes.\nEn résumé c’est un petit musée mais une véritable petite pépite pour les amateurs dans l’immensité de Shanghai.\nCi-joint de nombreuses photos de l’essentiel.\nNB : le guerrier de l'antiquité est un Sparte\nNB2 : sur une photo on trouve les 12 signes du zodiaque chinois","language":"fr","publish_date":"2026-08-17","source_url":"https://www.geoforum.fr/topic/64196-compte-rendu-d%E2%80%99une-visite-du-plus-grand-mus%C3%A9e-de-min%C3%A9raux-priv%C3%A9-de-shanghai/#comment-845121","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"明确参观","data_class":"A","duplicate_of":null,"exclusion_reason":null,"screening":"included","reason":null,"theme":"","codes":[{"status":"not_mentioned","evidence":[]},{"status":"positive","evidence":[{"type":"positive","quote":"Dans le musée ils mettent en avant une dizaine de pièces d’exception dont un lézard dans de l’ambre et de jolis rutiles."},{"type":"positive","quote":"de très belles pièces"}]},{"status":"not_mentioned","evidence":[]},{"status":"neutral","evidence":[{"type":"neutral","quote":"lors de ma première visite il n’y avait personne"},{"type":"neutral","quote":"la personne travaille bien pour le musée et m’a confirmé que je pourrai repasser aux horaires d’ouverture"}]},{"status":"neutral","evidence":[{"type":"neutral","quote":"le musée n’est pas très grand en soi"},{"type":"neutral","quote":"Il y a une petite boutique à la sortie du musée"}]},{"status":"neutral","evidence":[{"type":"neutral","quote":"Il est ouvert de 9h30 à 11h30 et de 13h à 16h30 (fermeture entrée à 16h)"},{"type":"neutral","quote":"si il n’y a personne il vaut mieux appeler le numéro de portable sur la porte"}]},{"status":"uncertain","evidence":[{"type":"neutral","quote":"Le billet plein tarif coûte 50 yuans (environ 6,5 €)"},{"type":"uncertain","quote":"pas avec des prix transcendants"},{"type":"neutral","quote":"qui était à moitié prix"}]},{"status":"positive","evidence":[{"type":"positive","quote":"une véritable petite pépite pour les amateurs dans l’immensité de Shanghai"}]}]},{"record_id":"M05-BILI-01","museum_id":"M05","museum_name":"上海观止矿晶博物馆","platform":"哔哩哔哩","content_type":"video_caption","title":"上海的博物馆之观止矿晶博物馆","content":"上海的博物馆之观止矿晶博物馆 更多内容可关注b站频道，欢迎点赞投币 闵行区，阿拉城3号门的1楼和2楼，不用预约，1楼免费，2楼收费，镇馆之宝有中国最大的自然金和一个俄罗斯陨石，有很多矿物标本，荧光矿物在荧光下好看，看到了紫水晶原石，一些化石和陨石，上海最深的石头，值得参观。","language":"zh","publish_date":null,"source_url":"https://www.bilibili.com/video/BV13u4y1U7Pu/","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"明确参观","data_class":"A","duplicate_of":null,"exclusion_reason":null,"screening":"included","reason":null,"theme":"","codes":[{"status":"not_mentioned","evidence":[]},{"status":"positive","evidence":[{"type":"positive","quote":"荧光矿物在荧光下好看"},{"type":"neutral","quote":"看到了紫水晶原石，一些化石和陨石"}]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]},{"status":"neutral","evidence":[{"type":"neutral","quote":"阿拉城3号门的1楼和2楼"}]},{"status":"neutral","evidence":[{"type":"neutral","quote":"不用预约"}]},{"status":"neutral","evidence":[{"type":"neutral","quote":"1楼免费，2楼收费"}]},{"status":"positive","evidence":[{"type":"positive","quote":"值得参观"}]}]},{"record_id":"M05-CT-01","museum_id":"M05","museum_name":"上海观止矿晶博物馆","platform":"携程","content_type":"review","title":null,"content":"上海观止矿晶博物馆，在爱琴海购物公园的后面，先锋街66号阿拉城二楼。 观止矿晶博物馆，一楼科晋厅，常年免费开放；二楼极品厅，多件世界之最，比如中国最大的自然金“女皇”（图一）、世界唯一的琥珀水胆蜥蜴🦎化石（图二）等。 观止矿晶博物馆属于比较小众的博物馆，推荐的，值得观赏。","language":"zh","publish_date":null,"source_url":"https://gs.ctrip.com/html5/you/sight/shanghai2/90499529.html","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"明确参观","data_class":"A","duplicate_of":null,"exclusion_reason":null,"screening":"included","reason":null,"theme":"","codes":[{"status":"not_mentioned","evidence":[]},{"status":"neutral","evidence":[{"type":"neutral","quote":"多件世界之最，比如中国最大的自然金“女皇”（图一）、世界唯一的琥珀水胆蜥蜴🦎化石（图二）等"}]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]},{"status":"neutral","evidence":[{"type":"neutral","quote":"一楼科晋厅，常年免费开放；二楼极品厅"}]},{"status":"not_mentioned","evidence":[]},{"status":"neutral","evidence":[{"type":"neutral","quote":"一楼科晋厅，常年免费开放"}]},{"status":"positive","evidence":[{"type":"positive","quote":"推荐的，值得观赏"}]}]},{"record_id":"M05-CT-02","museum_id":"M05","museum_name":"上海观止矿晶博物馆","platform":"携程","content_type":"review","title":null,"content":"今天带娃去阿拉城三号楼的上海观止矿晶博物馆，有各种矿石、陨石、奇石…非常值得带娃去看一看，一楼二楼都有展厅，镇馆之宝是流云和自然金。","language":"zh","publish_date":null,"source_url":"https://gs.ctrip.com/html5/you/sight/shanghai2/90499529.html","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"明确参观","data_class":"A","duplicate_of":null,"exclusion_reason":null,"screening":"included","reason":null,"theme":"亲子","codes":[{"status":"neutral","evidence":[{"type":"neutral","quote":"今天带娃去阿拉城三号楼的上海观止矿晶博物馆"}]},{"status":"neutral","evidence":[{"type":"neutral","quote":"有各种矿石、陨石、奇石"},{"type":"neutral","quote":"镇馆之宝是流云和自然金"}]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]},{"status":"neutral","evidence":[{"type":"neutral","quote":"一楼二楼都有展厅"}]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]},{"status":"positive","evidence":[{"type":"positive","quote":"非常值得带娃去看一看"}]}]},{"record_id":"M05-GD-01","museum_id":"M05","museum_name":"上海观止矿晶博物馆","platform":"高德地图","content_type":"review","title":null,"content":"景色 坐落于阿拉城商业体内，展厅暗调灯光衬托各色矿晶熠熠生辉，巨型紫晶洞、自然金原石极具看点。划分化石与矿石展区，静谧神秘，尽显亿万年前大地造物之美。 设施 一层科普展厅免费开放，二层精品展区需购票，配有展品文字介绍。开设矿石科普课堂，搭配休息区域与矿石文创售卖，参观建议提前电话预约，午间会闭馆休整。 交通 地处闵行先锋街阿拉城，地铁10号线龙柏新村站2号口出站步行百余米即达。商圈配备收费停车场，多条公交途经站点，公共交通出行十分便捷。","language":"zh","publish_date":null,"source_url":"https://www.amap.com/place/B0FFL0081S","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"明确参观","data_class":"A","duplicate_of":null,"exclusion_reason":null,"screening":"review","reason":"分项导览与交通信息，未能确认到访"},{"record_id":"M05-GD-02","museum_id":"M05","museum_name":"上海观止矿晶博物馆","platform":"高德地图","content_type":"review","title":null,"content":"景色：矿晶色彩瑰丽，自然金、琥珀水胆蜥蜴化石等珍品震撼，展陈光影衬得藏品质感十足，小众却极具观赏与科普价值。 设施：展厅整洁，标识清晰，免费科普厅与收费精品厅分区合理，休息区偏少。 交通：地铁10号线龙柏新村站步行可达，阿拉城有地下车库，公交便利。","language":"zh","publish_date":null,"source_url":"https://www.amap.com/place/B0FFL0081S","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"明确参观","data_class":"A","duplicate_of":null,"exclusion_reason":null,"screening":"review","reason":"分项式攻略，未能确认到访"},{"record_id":"M05-GD-03","museum_id":"M05","museum_name":"上海观止矿晶博物馆","platform":"高德地图","content_type":"review","title":null,"content":"🏛️ 推荐：上海观止矿晶博物馆绝对值得一游！这里不仅展示了丰富的矿物标本，还有详细的科学解释，非常适合家庭亲子活动。 📈 环境：博物馆内部设计现代且宽敞，各个展览区域布局合理，灯光柔和，让人感到舒适。 🎫 设施：除了基本的展示柜外，还设有互动装置，让孩子们能亲身体验科学的魅力。 🤝 服务：工作人员非常友好且有耐心，特别是那位小姐姐，她的详细解说让人受益匪浅。 💡 展品：尤其是那块名为“锁云”的矿石，其独特的外观和背后的故事深深吸引了我。 🕖 开放时间：虽然平日需购票，但每年5·18国际博物馆日时是免费的，这样安排让更多人能够亲近科学。 🚇 交通：交通便利，靠近龙柏商圈，公共交通工具方便到达。「上海观止矿晶博物馆(阿拉城)」","language":"zh","publish_date":null,"source_url":"https://www.amap.com/place/B0FFL0081S","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"明确参观","data_class":"A","duplicate_of":null,"exclusion_reason":null,"screening":"included","reason":null,"theme":"","codes":[{"status":"not_mentioned","evidence":[]},{"status":"positive","evidence":[{"type":"positive","quote":"尤其是那块名为“锁云”的矿石，其独特的外观和背后的故事深深吸引了我"}]},{"status":"positive","evidence":[{"type":"positive","quote":"还设有互动装置，让孩子们能亲身体验科学的魅力"}]},{"status":"positive","evidence":[{"type":"positive","quote":"工作人员非常友好且有耐心，特别是那位小姐姐，她的详细解说让人受益匪浅"}]},{"status":"positive","evidence":[{"type":"positive","quote":"博物馆内部设计现代且宽敞，各个展览区域布局合理，灯光柔和，让人感到舒适"}]},{"status":"positive","evidence":[{"type":"positive","quote":"交通便利，靠近龙柏商圈，公共交通工具方便到达"}]},{"status":"positive","evidence":[{"type":"positive","quote":"虽然平日需购票，但每年5·18国际博物馆日时是免费的，这样安排让更多人能够亲近科学"}]},{"status":"positive","evidence":[{"type":"positive","quote":"上海观止矿晶博物馆绝对值得一游"}]}]},{"record_id":"M05-GD-04","museum_id":"M05","museum_name":"上海观止矿晶博物馆","platform":"高德地图","content_type":"review","title":null,"content":"一楼以科普为主，二楼欣赏。很好看，珍贵的化石、陨石在国内都很少见","language":"zh","publish_date":null,"source_url":"https://www.amap.com/place/B0FFL0081S","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"明确参观","data_class":"A","duplicate_of":null,"exclusion_reason":null,"screening":"included","reason":null,"theme":"","codes":[{"status":"not_mentioned","evidence":[]},{"status":"positive","evidence":[{"type":"positive","quote":"很好看，珍贵的化石、陨石在国内都很少见"}]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]},{"status":"neutral","evidence":[{"type":"neutral","quote":"一楼以科普为主，二楼欣赏"}]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]}]},{"record_id":"M05-GD-05","museum_id":"M05","museum_name":"上海观止矿晶博物馆","platform":"高德地图","content_type":"review","title":null,"content":"这里导航位置也是非常的精准的，可以直接导航到这里，也是非常的方便停车的，这里面的核心展品震撼感还是非常的高的","language":"zh","publish_date":null,"source_url":"https://www.amap.com/place/B0FFL0081S","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"明确参观","data_class":"A","duplicate_of":null,"exclusion_reason":null,"screening":"included","reason":null,"theme":"","codes":[{"status":"not_mentioned","evidence":[]},{"status":"positive","evidence":[{"type":"positive","quote":"这里面的核心展品震撼感还是非常的高的"}]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]},{"status":"positive","evidence":[{"type":"positive","quote":"这里导航位置也是非常的精准的，可以直接导航到这里，也是非常的方便停车的"}]},{"status":"not_mentioned","evidence":[]},{"status":"not_mentioned","evidence":[]}]},{"record_id":"M05-GF-845177","museum_id":"M05","museum_name":"上海观止矿晶博物馆","platform":"Géoforum","content_type":"comment","title":null,"content":"Bonjour,\nMerci pour ce sympatique reportage et ces belles photos.\nice tea","language":"fr","publish_date":"2026-08-18","source_url":"https://www.geoforum.fr/topic/64196-compte-rendu-d%E2%80%99une-visite-du-plus-grand-mus%C3%A9e-de-min%C3%A9raux-priv%C3%A9-de-shanghai/#comment-845177","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"无法判断","data_class":"B","duplicate_of":null,"exclusion_reason":"礼貌致谢，无评价信息；保留原文，清洗时不计入A/B类统计","screening":"excluded","reason":"礼貌致谢，无评价信息；保留原文，清洗时不计入A/B类统计"},{"record_id":"M05-GF-845269","museum_id":"M05","museum_name":"上海观止矿晶博物馆","platform":"Géoforum","content_type":"comment","title":null,"content":"Bonjour,\nMerci pour cette publication. C'est la première fois que j'entends parler à la fois d'un musée privé en Chine et d'un musée payant en Chine (où j'ai vécu et travaillé, dont un an à Shanghaï, mais ça commence à dater). Les musées publics sont-ils toujours gratuits ?\nMarrant de voir qu'il y a une \"patte chinoise\" en pleine muséographie : les petits supports en bois sur mesure, les pierres exposées en tant que paréidolies et probablement un peu beaucoup retouchées pour cela... J'étais au musée de Jussieu il y a quelques jours, en mélangeant les photos on pourrait retrouver du premier coup dans beaucoup de cas laquelle est française et laquelle est chinoise. Ca tranche avec l'uniformisation des musées occidentaux (étagère en verre ou support parallélépipédique peint).\nUne survivance des pierres de lettré.","language":"fr","publish_date":"2026-08-19","source_url":"https://www.geoforum.fr/topic/64196-compte-rendu-d%E2%80%99une-visite-du-plus-grand-mus%C3%A9e-de-min%C3%A9raux-priv%C3%A9-de-shanghai/#comment-845269","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"无法判断","data_class":"B","duplicate_of":null,"exclusion_reason":null,"screening":"excluded","reason":"未见本馆参观经历"},{"record_id":"M05-GF-845290","museum_id":"M05","museum_name":"上海观止矿晶博物馆","platform":"Géoforum","content_type":"comment","title":null,"content":"Excellente exposition de minéraux et fossiles\nj'aimerai bien la visiter\npouvez vous partager sa localisation ?","language":"fr","publish_date":"2026-08-20","source_url":"https://www.geoforum.fr/topic/64196-compte-rendu-d%E2%80%99une-visite-du-plus-grand-mus%C3%A9e-de-min%C3%A9raux-priv%C3%A9-de-shanghai/#comment-845290","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"未参观","data_class":"B","duplicate_of":null,"exclusion_reason":null,"screening":"excluded","reason":"未见本馆参观经历"},{"record_id":"M05-GF-845343","museum_id":"M05","museum_name":"上海观止矿晶博物馆","platform":"Géoforum","content_type":"comment","title":null,"content":"Le 20/08/2026 à 18:11,\nsaid.saad\na dit :\nExcellente exposition de minéraux et fossiles\nj'aimerai bien la visiter\npouvez vous partager sa localisation ?\nBonjour,\nAvec le code ci-dessous dans google vous devriez trouver l'emplacement.\nC'est pas très loin de l'aéroport de Hongqiao, il y a un métro pas trop éloigné non plus.\n59HF+27 District de Minhang, Shanghai, Chine","language":"fr","publish_date":"2026-08-21","source_url":"https://www.geoforum.fr/topic/64196-compte-rendu-d%E2%80%99une-visite-du-plus-grand-mus%C3%A9e-de-min%C3%A9raux-priv%C3%A9-de-shanghai/#comment-845343","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"未参观","data_class":"B","duplicate_of":null,"exclusion_reason":null,"screening":"excluded","reason":"未见本馆参观经历"},{"record_id":"M05-GF-845344","museum_id":"M05","museum_name":"上海观止矿晶博物馆","platform":"Géoforum","content_type":"comment","title":null,"content":"Le 20/08/2026 à 05:37,\nGuillaume Hermann\na dit :\nBonjour,\nMerci pour cette publication. C'est la première fois que j'entends parler à la fois d'un musée privé en Chine et d'un musée payant en Chine (où j'ai vécu et travaillé, dont un an à Shanghaï, mais ça commence à dater). Les musées publics sont-ils toujours gratuits ?\nMarrant de voir qu'il y a une \"patte chinoise\" en pleine muséographie : les petits supports en bois sur mesure, les pierres exposées en tant que paréidolies et probablement un peu beaucoup retouchées pour cela... J'étais au musée de Jussieu il y a quelques jours, en mélangeant les photos on pourrait retrouver du premier coup dans beaucoup de cas laquelle est française et laquelle est chinoise. Ca tranche avec l'uniformisation des musées occidentaux (étagère en verre ou support parallélépipédique peint).\nUne survivance des pierres de lettré.\nExpand\nBonjour,\nJ'ai aussi fait de nombreux (courts) séjours à Shanghai, ce musée met bien en avant qu'il n'est pas public peut-être pour montrer qu'ils n'ont pas trop de soutien de la ville. Mais à la base je crois que c'est une collection privée et puis ensuite des accords avec des associations de minéralogie et fossile. Les première fois où j'étais à Shanghai datent aussi et je me souviens que à l'époque le musée de Shanghai était payant puis est devenu gratuit. Il y avait même eu un musée privé du sexe (avec peintures et \"accessoires\" d'époque) qui était une collection d'un universitaire, le musée avait ensuite migré à Tongli, puis je crois qu'il a disparu. Ça fluctue pas mal en fait !\nLa plupart des paréidolies étaient plutôt destinées à la vente. Mais c'est bien vrai que ça fait objet précieux qu'on trouve dans les petites vitrines de plein de familles chinoises ! Comme les films et séries chinoises où on trouve des bureaux de directeur/directrice avec exposées de belles pierres ou sculptures en jade.","language":"fr","publish_date":"2026-08-21","source_url":"https://www.geoforum.fr/topic/64196-compte-rendu-d%E2%80%99une-visite-du-plus-grand-mus%C3%A9e-de-min%C3%A9raux-priv%C3%A9-de-shanghai/#comment-845344","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"无法判断","data_class":"B","duplicate_of":null,"exclusion_reason":null,"screening":"excluded","reason":"未见本馆参观经历"},{"record_id":"M05-GF-845408","museum_id":"M05","museum_name":"上海观止矿晶博物馆","platform":"Géoforum","content_type":"comment","title":null,"content":"Tout fluctue en Chine. Rien n'y dure, sinon le fait que rien n'y dure.\nJ'ai vécu à Shanghaï en 2008 et 2009, avant de partir vers le Nord chinois. A cette époque, les musées étaient gratuits, tandis que ce qui tient lieu en Chine de \"site naturel\" (c'est-à-dire des sites entièrement artificiels mais en plein air) était payant, et même assez cher. Ton souvenir du musée de Shanghaï payant (celui de People's square je suppose) doit être antérieur ?\nA cette époque il y avait fort peu de musées en Chine : histoire locale, héros du communisme, et c'est à peu près tout. Mais on savait que c'était en pleine expansion, et aussi qu'une partie, voire une grande partie, de ce qui naîtrait de cette expansion ne serait pas durable.\nDans les plus grands musées de Shanghaï il n'y avait que des scolaires et des Blancs. Visiter un musée n'était pas du tout dans les habitudes chinoises.","language":"fr","publish_date":"2026-08-23","source_url":"https://www.geoforum.fr/topic/64196-compte-rendu-d%E2%80%99une-visite-du-plus-grand-mus%C3%A9e-de-min%C3%A9raux-priv%C3%A9-de-shanghai/#comment-845408","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"无法判断","data_class":"B","duplicate_of":null,"exclusion_reason":null,"screening":"excluded","reason":"未见本馆参观经历"},{"record_id":"M05-C-03","museum_id":"M05","museum_name":"上海观止矿晶博物馆","platform":"博雅网","content_type":"official_content","title":"上海观止矿晶博物馆 场馆页","content":"场馆页显示“因评论不足，暂无评分”，未见文字评论与评论总数。","language":"zh","publish_date":null,"source_url":"https://www.21boya.cn/dianping/place/detail?id=5611","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"不适用","data_class":"C","duplicate_of":null,"exclusion_reason":null,"screening":"excluded","reason":"官方、媒体、推广或资料页"},{"record_id":"M05-C-02","museum_id":"M05","museum_name":"上海观止矿晶博物馆","platform":"同程旅行","content_type":"official_content","title":"上海观止矿晶博物馆 景点页","content":"省市级矿晶专题博物馆。游客须知栏目显示“暂无评分”，未见文字评论。门票成人50元、儿童/老人/军官25元、学生25元。","language":"zh","publish_date":null,"source_url":"https://m.ly.com/scenery_1/detail/?sceneryId=685780","text_completeness":"全文","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"不适用","data_class":"C","duplicate_of":null,"exclusion_reason":null,"screening":"excluded","reason":"官方、媒体、推广或资料页"},{"record_id":"M05-C-01","museum_id":"M05","museum_name":"上海观止矿晶博物馆","platform":"哔哩哔哩","content_type":"video_caption","title":"【岩矿60】上海观止矿晶博物馆的镇观之宝：蜥蜴琥珀、女皇金","content":"地质科普UP主“天哥地说”发布的参观视频，标题点明镇馆之宝；页面播放3.4万，评论37条。视频简介文本未在页面取得，评论未采集。","language":"zh","publish_date":"2024-07-21","source_url":"https://www.bilibili.com/video/BV1em421G7et/","text_completeness":"标题","collected_at":"2026-12-19T18:00:00+08:00","visit_status":"不适用","data_class":"C","duplicate_of":null,"exclusion_reason":null,"screening":"excluded","reason":"官方、媒体、推广或资料页"}],"art":["../assets/visuals/0fe5fff7faae6e15a3191c61.webp","../assets/visuals/ab00b68fbac46d5f2843c409.webp","../assets/visuals/11e4aa3194d2d42bbe2da963.webp","../assets/visuals/960a1755609a8f1dcd3474f0.webp","../assets/visuals/3ede3612913cb9e8f2302d6d.webp"]}</script>
+<script>
+(()=>{
+'use strict';
+const root=document.getElementById('mrm'), $=s=>root.querySelector(s);
+const {names,dims,records,art}=JSON.parse(document.getElementById('mrm-data').textContent);
+const eligible=records.filter(r=>r.screening==='included');
+const rows=names.map(n=>eligible.filter(r=>r.museum_name===n));
+const objects=['可可果实与巧克力','木质座钟','拖拉机与麦穗','木质电缆卷盘','矿物晶簇'];
+const labels={motive:'参观动机',positive:'正面',negative:'负面',mixed:'正负皆有',neutral:'中性',not_mentioned:'未提及',empty:'缺少数据',uncertain:'无法判断'};
+const feedback={motive:'参观动机',positive:'正面反馈',negative:'负面反馈',neutral:'中性描述',uncertain:'无法判断'};
+const explanations={empty:'目前暂无可供分析的公开参观评价。',not_mentioned:'现有公开评价中暂未涉及该主题。',uncertain:'现有文本不足以支持明确的评价判断。'};
+const add=(p,t,c='',text='')=>{const el=document.createElement(t);if(c)el.className=c;el.textContent=text;p.append(el);return el};
+const clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const card=$('.card'),tip=$('.tip'),tabs=$('.tabs'),reading=$('.reading'),scroller=$('.scroll'),controls=[],rowHeaders=[],columns=[];
+let active=null,hot=null,timer,group='',index=0;
+function icon(el,state){
+ el.classList.add(state);
+ if(state==='motive'){
+ el.innerHTML='<svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="9" r="4"/><path d="M3 22v-1c0-4 3-6 8-6s8 2 8 6v1H3zM18 5.5a3.8 3.8 0 0 1 0 7.2M21 15.8q4 1 4 5.2v1h-2.5"/></svg>';
+ }else if(state==='mixed'){add(el,'i','','+');add(el,'i','','−')}
+ else el.textContent=({positive:'+',negative:'−',not_mentioned:'—',uncertain:'?'})[state]||'';
+}
+function aggregate(i,j){
+ const list=rows[i],groups={};
+ for(const key of Object.keys(feedback)){
+ const matches=list.filter(r=>r.codes[j].evidence.some(e=>(j===0?'motive':e.type)===key));
+ if(matches.length)groups[key]=matches;
+ }
+ const state=!list.length?'empty':groups.motive?'motive':groups.positive&&groups.negative?'mixed':groups.positive?'positive':groups.negative?'negative':groups.uncertain?'uncertain':groups.neutral?'neutral':'not_mentioned';
+ return {i,j,state,groups};
+}
+for(const [key,label] of Object.entries(labels)){
+ const item=add($('.legend'),'span','item');
+ const swatch=add(item,'span','swatch');swatch.setAttribute('aria-hidden','true');icon(swatch,key);item.append(label);
+}
+const count=$('.counts');add(count,'b','','纳入样本');count.append('共 '+eligible.length+' 条。'+names.map((name,i)=>name+' '+rows[i].length+' 条').join('，')+'。');
+dims.forEach(d=>{let th=add($('thead tr'),'th','',d.slice(0,2));th.scope='col';th.append(document.createElement('br'),d.slice(2));columns.push(th)});
+names.forEach((name,i)=>{
+ const tr=add($('tbody'),'tr'),th=add(tr,'th');th.scope='row';rowHeaders.push(th);
+ const box=add(th,'div','name reveal');box.style.setProperty('--delay',(225+i*84)+'ms');
+ const img=add(box,'img');img.alt=objects[i];img.src=art[i];img.draggable=false;
+ const text=add(box,'span','',name.slice(0,-3));add(text,'span','','博物馆');
+ dims.forEach((dim,j)=>{
+ const cell=aggregate(i,j),td=add(tr,'td'),el=add(td,'button','tile reveal');
+ controls.push(el);cell.el=el;el.type='button';el.style.setProperty('--delay',(635+i*92+j*45)+'ms');
+ icon(el,cell.state);
+ el.setAttribute('aria-label',[name,dim,labels[cell.state]].join('，'));
+ el.setAttribute('aria-haspopup','dialog');el.setAttribute('aria-expanded','false');el.setAttribute('aria-controls',card.id);
+ el.addEventListener('click',()=>openCell(cell));
+ el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hot=cell;el.classList.add('hovered');light();clearTimeout(timer);if(!active)timer=setTimeout(()=>showTip(el),330)}});
+ el.addEventListener('pointerleave',()=>{if(hot===cell)clearHot()});
+ el.addEventListener('focus',()=>{if(active&&active!==cell)closeCard(false);light(cell)});
+ el.addEventListener('blur',()=>light());
+ el.addEventListener('keydown',e=>{
+ const move={ArrowLeft:[i,j-1],ArrowRight:[i,j+1],ArrowUp:[i-1,j],ArrowDown:[i+1,j],Home:[i,0],End:[i,7]}[e.key];
+ if(!move)return;
+ e.preventDefault();
+ const button=controls[clamp(move[0],0,4)*8+clamp(move[1],0,7)];
+ button.focus({preventScroll:true});button.scrollIntoView({block:'nearest',inline:'nearest'});
+ });
+ });
+});
+function light(c=hot||active){
+ rowHeaders.forEach((h,i)=>h.classList.toggle('lit',c?.i===i));
+ columns.forEach((h,j)=>h.classList.toggle('lit',c?.j===j));
+}
+function clearHot(){
+ clearTimeout(timer);tip.hidden=true;hot?.el.classList.remove('hovered');hot=null;light();
+}
+function showTip(el){
+ if(active||hot?.el!==el)return;
+ const b=el.getBoundingClientRect();tip.hidden=false;
+ tip.style.left=clamp(b.left+(b.width-tip.offsetWidth)/2,6,innerWidth-tip.offsetWidth-6)+'px';
+ tip.style.top=(b.top>tip.offsetHeight+12?b.top-tip.offsetHeight-9:b.bottom+9)+'px';
+}
+function openCell(c){
+ clearHot();
+ if(active===c){closeCard(true);return}
+ if(active)active.el.setAttribute('aria-expanded','false');
+ active=c;active.el.setAttribute('aria-expanded','true');light();
+ $('.museum').textContent=names[c.i];$('h2').textContent=dims[c.j];
+ const keys=Object.keys(c.groups);
+ tabs.replaceChildren();tabs.hidden=!keys.length;
+ for(const k of keys){
+ const t=add(tabs,keys.length>1?'button':'span','',feedback[k]);t.dataset.kind=k;
+ if(keys.length>1){t.type='button';t.addEventListener('click',()=>switchGroup(k))}
+ }
+ card.hidden=false;group='';index=0;
+ switchGroup(keys.includes(c.state)?c.state:keys[0],true);
+ $('.close').focus({preventScroll:true});
+}
+function switchGroup(k,first=false){
+ group=k;index=0;
+ for(const t of tabs.children)t.setAttribute('aria-pressed',String(t.dataset.kind===group));
+ render(first);
+}
+function closeCard(restore){
+ if(!active)return;
+ const el=active.el;active=null;card.hidden=true;el.setAttribute('aria-expanded','false');clearHot();
+ if(restore)el.focus({preventScroll:true});
+}
+function quote(rec){
+ const p=document.createElement('p');p.lang=rec.language||'zh';
+ const str=rec.content;
+ const spans=rec.codes[active.j].evidence.filter(s=>group==='motive'||s.type===group)
+ .map(s=>({start:str.indexOf(s.quote),text:s.quote})).filter(s=>s.start>=0).sort((a,b)=>a.start-b.start);
+ let pos=0;
+ for(const {start,text} of spans){
+ if(start<pos)continue;
+ p.append(str.slice(pos,start));const m=add(p,'mark','',text);m.dataset.kind=group;pos=start+text.length;
+ }
+ p.append(str.slice(pos));return p;
+}
+function render(first=false){
+ const list=active.groups[group]||[],rec=list[index],note=$('.note'),from=$('.source');
+ const last=reading.firstElementChild;
+ for(const ghost of card.querySelectorAll('.oldText'))ghost.remove();
+ if(!first&&last&&!reduced.matches&&rec){
+ const ghost=last.cloneNode(true),b=reading.getBoundingClientRect(),a=card.getBoundingClientRect();
+ Object.assign(ghost.style,{position:'absolute',pointerEvents:'none',top:(b.top-a.top)+'px',left:(b.left-a.left)+'px',margin:0,width:b.width+'px',height:b.height+'px',overflow:'hidden',whiteSpace:'pre-wrap',lineHeight:'1.85',fontSize:getComputedStyle(reading).fontSize});
+ ghost.className='oldText';ghost.setAttribute('aria-hidden','true');card.append(ghost);ghost.scrollTop=reading.scrollTop;
+ ghost.animate([{opacity:1},{opacity:0}],{duration:130,fill:'both'}).onfinish=()=>ghost.remove();
+ }
+ reading.style.height='';reading.replaceChildren();reading.scrollTop=0;from.hidden=!rec;note.hidden=group!=='uncertain';note.textContent=note.hidden?'':explanations.uncertain;
+ if(rec){
+ if(list.length>1){
+ let max=0;
+ for(const r of list){
+ const probe=quote(r);reading.append(probe);max=Math.max(max,probe.offsetHeight);probe.remove();
+ }
+ reading.style.height=Math.ceil(max+1)+'px';
+ }
+ const p=quote(rec);reading.append(p);
+ if(!first&&!reduced.matches)p.animate([{opacity:0},{opacity:1}],{duration:215,easing:'ease-out'});
+ $('.platform').textContent=rec.platform;$('.date').textContent=rec.publish_date||'日期未标注';
+ const a=$('.byline a');a.hidden=!/^https?:\/\//i.test(rec.source_url);if(!a.hidden)a.href=rec.source_url;
+ $('.arrows').hidden=list.length<2;
+ if(!active.j)tabs.firstChild.textContent='参观动机 · '+rec.theme;
+ }else{reading.textContent=explanations[active.state]}
+ card.scrollTop=0;place();revealMark();
+}
+function revealMark(){
+ const mark=reading.querySelector('mark');if(!mark)return;
+ const top=mark.getBoundingClientRect().top-reading.getBoundingClientRect().top;
+ if(top>reading.clientHeight*.5||top<0)reading.scrollTop+=top-18;
+}
+function step(n){
+ const list=active?.groups[group];if(!list||list.length<2)return;
+ index=(index+n+list.length)%list.length;render();
+}
+$('.next').onclick=()=>step(1);$('.prev').onclick=()=>step(-1);$('.close').onclick=()=>closeCard(true);
+let clip=null;
+function place(){
+ if(!active)return;
+ const b=active.el.getBoundingClientRect(),v=window.visualViewport;
+ let l=(v?.offsetLeft||0),t=(v?.offsetTop||0),r=l+(v?.width||innerWidth),d=t+(v?.height||innerHeight);
+ if(window!==window.top){
+ let visible=clip;
+ try{
+ const frame=window.frameElement;
+ if(frame){
+ const frameRect=frame.getBoundingClientRect(),offset=frameRect.top+frame.clientTop;
+ visible={top:Math.max(0,-offset),bottom:Math.min(innerHeight,window.parent.innerHeight-offset)};
+ }
+ }catch{}
+ if(visible&&visible.bottom-visible.top>100){t=Math.max(t,visible.top);d=Math.min(d,visible.bottom)}
+ }
+ const pad=10,gap=14;
+ card.style.maxWidth=Math.max(1,r-l-pad*2)+'px';
+ card.style.maxHeight=Math.max(1,Math.min(d-t-pad*2,Math.max(260,(d-t)*.70)))+'px';
+ const w=card.offsetWidth,h=card.offsetHeight;
+ let x,y;
+ if(r-l>660&&(b.right+w+gap+pad<r||b.left-w-gap-pad>l)){
+ x=b.right+w+gap+pad<r?b.right+gap:b.left-w-gap;
+ y=b.top+(b.height-h)/2;
+ }else{
+ x=b.left+(b.width-w)/2;
+ y=(d-b.bottom>=h+gap+pad||d-b.bottom>b.top-t)?b.bottom+gap:b.top-h-gap;
+ }
+ card.style.left=clamp(x,l+pad,r-pad-w)+'px';card.style.top=clamp(y,t+pad,d-pad-h)+'px';
+}
+document.addEventListener('click',e=>{if(active&&!card.contains(e.target)&&!active.el.contains(e.target)&&!e.target.closest('#mrm .tile'))closeCard(false)});
+document.addEventListener('keydown',e=>{
+ if(!active)return;
+ if(e.key==='Escape'){e.preventDefault();closeCard(true);return}
+ if(card.contains(e.target)){
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
+ if(e.key==='Tab'){
+ const targets=[...card.querySelectorAll('button,a,[tabindex="0"]')].filter(b=>b.getClientRects().length);
+ if((e.shiftKey&&targets[0]===e.target)||(!e.shiftKey&&targets.at(-1)===e.target)){
+ e.preventDefault();const next=controls[controls.indexOf(active.el)+(e.shiftKey?0:1)]||$('summary');closeCard(false);next.focus();
+ }
+ }
+ }
+});
+function scroll(){clearHot();if(active){const b=active.el.getBoundingClientRect(),s=scroller.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight||b.right<=rowHeaders[0].getBoundingClientRect().right||b.left>=s.right)closeCard(false);else place()}}
+window.addEventListener('scroll',scroll,{passive:true});scroller.addEventListener('scroll',scroll,{passive:true});
+window.addEventListener('resize',place);window.visualViewport?.addEventListener('resize',place);
+if(window!==window.top){
+ try{
+ window.parent.addEventListener('scroll',place,{passive:true});
+ window.parent.addEventListener('resize',place);
+ }catch{}
+}
+if('IntersectionObserver' in window){
+ const watch=new IntersectionObserver(([e])=>{
+ if(e.isIntersecting){root.classList.add('enter');watch.disconnect()}
+ });watch.observe(root);
+ if(window!==window.top){
+ const areas=new Map();
+ const observer=new IntersectionObserver(entries=>{
+ for(const e of entries)areas.set(e.target,e.intersectionRect);
+ const rects=[...areas.values()].filter(r=>r.height>0);
+ clip=rects.length?{top:Math.min(...rects.map(r=>r.top)),bottom:Math.max(...rects.map(r=>r.bottom))}:null;
+ place();
+ },{threshold:Array.from({length:51},(_,i)=>i/50)});
+ for(const part of root.querySelectorAll('header,tr,.foot,details'))observer.observe(part);
+ }
+}else root.classList.add('enter');
+})();
+</script>
+<style id="story-embed">html,body{height:auto!important;min-height:0!important;margin:0!important;background:#f2eadb!important}body.mrm-page{background:#f2eadb!important}#mrm{background:#f2eadb!important;padding:16px 0 18px!important}#mrm.enter .reveal{animation-delay:.12s!important}@media(max-width:760px){#mrm tr>:first-child{background:#f2eadb!important}}</style>
+<script>
+(()=>{
+ let queued=false,last=0;
+ function report(){
+  queued=false;
+  const b=document.body;
+  const height=Math.ceil(Math.max(b.getBoundingClientRect().height,b.offsetHeight))+2;
+  if(height>0&&height!==last){last=height;parent.postMessage({type:'museum-chart-height',id:"audience",height},'*')}
+ }
+ function schedule(){if(!queued){queued=true;requestAnimationFrame(report)}}
+ if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.body);
+ addEventListener('load',schedule);addEventListener('resize',schedule);
+ document.fonts?.ready.then(schedule);schedule();
+})();
+</script>
+</body>
+<link rel="stylesheet" href="chart-page.css"><style>body.mrm-page,#mrm,#mrm .method{background:transparent!important}@media(min-width:761px){#mrm tr>:first-child{background:transparent!important}}</style></html>

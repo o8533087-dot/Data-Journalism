@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>上海五家非国有博物馆的经营探索</title>
+<style>
+:root{
+  --paper:#F2E9DC;
+  --paper-texture:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>");
+  --paper-2:#F8F1E5;
+  --paper-3:#FBF5E9;
+  --ink:#4A3F35;
+  --ink-2:#6C5C4D;
+  --ink-3:#8B7B6A;
+  --terra:#A65D4E;
+  --bronze:#B08A5E;
+  --gold:#C8A568;
+  --blue:#7891A8;
+  --mauve:#A18B9F;
+  --taupe:#9A806C;
+  --hair:rgba(74,63,53,.15);
+  --serif:"Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC","SimSun",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper)}
+body{
+  font-family:var(--sans);color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  padding:16px clamp(14px,3vw,40px) 26px;
+  position:relative;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  opacity:.055;mix-blend-mode:multiply;
+  background-image:var(--paper-texture);
+}
+.page{max-width:1360px;margin-inline:auto}
+.page ::selection{background:#e4c197;color:#3f3026}
+.page :focus-visible{outline:2px solid #88542e;outline-offset:4px}
+.page button{font:inherit;color:inherit;appearance:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.page [hidden]{display:none!important}
+.a11y{
+  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);
+  white-space:nowrap;
+}
+
+/* The legend and controls sit outside the scrolling drawing. */
+.bar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:8px 19px;flex-wrap:wrap;padding:0 0 13px;
+  border-bottom:1px solid rgba(129,100,72,.26);
+  color:var(--ink-2);
+}
+.legend{display:flex;align-items:center;gap:7px 18px;flex-wrap:wrap}
+.legend .item{display:inline-flex;align-items:center;gap:7px;font-size:13px;white-space:nowrap}
+.legend svg{display:block;overflow:visible}
+.legend .note{font-size:12px;color:#716251}
+.actions{display:flex;gap:3px 15px;align-items:center}
+.bar .plain,.jump button{
+  display:inline-flex;align-items:center;gap:6px;min-height:37px;
+  background:none;border:0;padding:3px 1px;
+  font-size:13px;white-space:nowrap;
+}
+.bar .plain{color:#6f4e36}
+.bar .plain:hover:not(:disabled),.jump button:hover{color:#844631;text-decoration:underline;text-underline-offset:4px}
+.bar .plain:disabled{opacity:.55;cursor:default}
+.jump{display:none}
+.viewport{
+  position:relative;width:100%;overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:thin;scrollbar-color:#b7a28a transparent;
+}
+.viewport:focus-visible{outline-offset:-2px}
+.stage{position:relative;margin-inline:auto;isolation:isolate}
+.colhead{
+  z-index:1;position:absolute;font-size:15px;font-weight:550;line-height:1.6;
+  letter-spacing:.095em;color:#6b5641;white-space:nowrap;
+}
+.colhead:nth-child(2){text-align:center}
+.colhead::after{
+  content:"";display:block;width:26px;height:1px;margin-top:6px;
+  background:#a98863;opacity:.65;
+}
+.colhead:nth-child(2)::after{margin-inline:auto}
+
+/* Tape has a paper edge where it crosses another tape. */
+.net{z-index:0;position:absolute;inset:0;overflow:visible;pointer-events:none}
+.ribbon{transition:opacity .43s ease;pointer-events:none}
+.ribbon .casing,.ribbon .band,.ribbon .edge{
+  fill:none;stroke-linecap:butt;stroke-linejoin:round;
+}
+.ribbon .casing{stroke:var(--paper);stroke-width:10.8}
+.ribbon .band{stroke:var(--color);stroke-width:7.6}
+.ribbon .edge{stroke:#79482d;stroke-width:10;opacity:0}
+.ribbon .mark{fill:var(--paper);stroke:var(--marker);stroke-width:1.65}
+.ribbon.dim{opacity:.19}
+.node .name,.feature .state{transition:color .32s,opacity .32s}
+.node.dim .name,.feature.dim .state{opacity:.72}
+.node.dim:hover .name,.node.dim:focus-visible .name{opacity:1;color:var(--ink)}
+.ribbon.active .band{stroke:var(--selected)}
+.ribbon.preview,.ribbon.keyboard{opacity:1}
+.ribbon.keyboard .edge{opacity:1}
+.ribbon.preview .band{stroke:var(--selected)}
+.net .hit{
+  fill:none;stroke:transparent;stroke-width:24px;stroke-linecap:round;
+  cursor:pointer;pointer-events:stroke;outline:none;
+}
+
+.node{
+  border:0;z-index:1;position:absolute;display:block;text-align:left;background:none;
+  -webkit-user-select:none;user-select:none;
+}
+.node:focus-visible{z-index:2}
+.museum{height:var(--museum-height);width:var(--museum-width)}
+.museum .specimen{
+  display:block;position:absolute;left:50%;bottom:46px;width:var(--art-width);
+  height:var(--art-height);object-fit:contain;object-position:50% 100%;
+  transform:translateX(-50%);user-select:none;-webkit-user-drag:none;
+  filter:drop-shadow(0 3px 3px rgba(69,51,35,.11));
+  transition:opacity .49s ease,filter .49s ease,transform .47s ease;
+}
+.museum .plaque{
+  position:absolute;inset:auto 0 0;height:42px;display:grid;place-items:center;
+  border-block:1px solid #b08a5e63;background:#fff7e670;
+  transition:background .43s ease,border-color .43s ease;
+}
+.museum .name{
+  font-family:var(--serif);font-size:var(--museum-type);line-height:1.35;
+  font-weight:700;letter-spacing:.025em;white-space:nowrap;color:#47392c;
+  transition:color .43s ease;
+}
+.museum.active .plaque{background:#fff7e7c7;border-color:var(--node-color)}
+.museum.active .name{color:#362519}
+.museum.active .specimen{
+  transform:translate(-50%,-2px);
+  filter:brightness(1.055) saturate(1.09) drop-shadow(0 4px 4px #68472826);
+}
+.museum.dim .specimen{opacity:.53;filter:saturate(.52)}
+.museum.dim .plaque{background:#fff7e62b;border-color:#a48b6b52}
+.museum.dim .name{color:#73614e}
+.common{
+  width:var(--common-width);height:var(--common-height);
+  display:flex;align-items:center;gap:9px;padding:0 5px 0 0;
+}
+.common .name{
+  font-family:var(--serif);font-weight:700;font-size:19px;
+  color:#4d3d30;letter-spacing:.035em;white-space:nowrap;
+  transition:color .43s;
+}
+.common.dim .name{color:#73614e}
+.feature-group{
+  z-index:1;position:absolute;width:var(--feature-width);
+  border-left:1px solid var(--group-line);
+}
+.feature{
+  position:relative;display:flex;align-items:center;justify-content:space-between;
+  gap:6px;width:100%;height:var(--feature-row);padding:0 6px 0 13px;
+  border-bottom:1px solid var(--group-line);
+  transition:background .43s,border-color .43s;
+}
+.feature:first-of-type{border-top:1px solid var(--group-line)}
+.feature-group .group-label{display:none}
+.is-cropped .feature-group .group-label{
+  display:block;position:absolute;left:13px;top:-22px;color:var(--state-ink);
+  font-size:12.5px;line-height:1.5;letter-spacing:.02em;white-space:nowrap;
+}
+.feature:before{
+  content:"";position:absolute;top:50%;left:-1px;width:6px;height:1px;
+  background:var(--node-color);
+}
+.feature .name{
+  font-size:15.5px;line-height:1.5;font-weight:500;
+  letter-spacing:.012em;color:#4e3d30;white-space:nowrap;transition:color .43s;
+}
+.feature .state{
+  flex:none;font-size:12px;line-height:1.45;white-space:nowrap;
+  font-weight:550;color:var(--state-ink);letter-spacing:.02em;
+}
+.feature.active{background:#fff7e6b3;border-bottom-color:var(--node-color)}
+.feature.dim .name,.feature.dim .state{color:#73614e}
+.feature.dim:before{opacity:.55}
+@media(hover:hover){
+  .museum:hover .plaque{border-color:var(--node-color)}
+  .feature:hover{background:#fff7e6a6}
+}
+
+@media(max-width:1103px){
+  .jump{display:flex;align-items:center;gap:4px 11px;color:#6d5742;font-size:12px;margin:5px 0 4px}
+  .jump .label{color:#735f4d}
+  .jump button{min-height:32px}
+  .jump button[aria-current="true"]{color:#854b30;text-decoration:underline;text-underline-offset:4px}
+  .legend .note{display:none}
+  .colhead{font-size:14px}
+}
+@media (min-width:761px) and (max-width:1090px){body{padding-inline:16px}}
+@media(max-width:760px){
+  body{padding:12px 14px 16px}
+  .bar{padding-bottom:5px;column-gap:10px;row-gap:3px}
+  .legend{column-gap:12px;row-gap:5px}
+  .legend .item{font-size:12px;gap:5px}
+  .legend svg{width:24px;height:10px}
+  .actions{margin-left:auto}
+  .bar .plain{font-size:12px;min-height:32px}
+}
+@media(max-width:420px){
+  .legend{display:grid;grid-template-columns:repeat(2,max-content);gap:4px 10px}
+  .legend .item{gap:5px}
+  .jump{gap:4px 8px}
+  .jump button{font-size:12px}
+  .jump .label{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  .page *,.page ::before,.page ::after{animation:none!important;transition:none!important}
+}
+
+/* Illustrated labels follow a shared baseline with the left ribbon terminals. */
+.common .still-life{
+  width:var(--common-art);height:calc(var(--common-art) * .93);flex:none;
+  object-fit:contain;user-select:none;-webkit-user-drag:none;
+  transform:translateY(-1px);
+  transition:opacity .43s ease,filter .43s ease,transform .43s ease;
+}
+.common .measure-caption{
+  position:relative;align-self:center;
+  display:flex;align-items:center;width:100%;
+  min-height:45px;padding:7px 0;
+  border-bottom:1px solid var(--label-line);
+  transition:background .43s,border-color .43s;
+}
+.common .name{font-size:var(--common-type);letter-spacing:.015em}
+.common .terminal{
+  position:absolute;right:0;top:50%;width:2px;
+  transform:translateY(-50%);background:var(--node-color);
+}
+.common.active .still-life{transform:translateY(-3px)}
+.common.active .measure-caption{background:var(--label-idle);border-color:var(--node-color)}
+.common.dim .still-life{opacity:.54;filter:saturate(.58)}
+.common.dim .terminal{opacity:.52}
+.common.dim .measure-caption{border-color:#a48b6b54}
+
+.ribbon .casing{stroke-width:10}
+
+.ribbon .grains{pointer-events:none}
+
+.ribbon .grains [opacity="0"]{visibility:hidden}
+
+@media(hover:hover){
+  .common:hover{background:none}
+  .common:hover .measure-caption{border-color:var(--node-color)}
+}
+@media(max-width:420px){
+  .actions{gap:2px 8px}
+  .bar .plain{font-size:11.5px}
+}
+
+.ribbon .casing,.ribbon .band,.ribbon .edge{fill:none;stroke-linecap:butt;stroke-linejoin:round}
+.ribbon.broken .casing,.ribbon.broken .edge{stroke-linecap:round}
+.ribbon.broken .casing{stroke-width:9.2}
+.ribbon .mineral,.ribbon .satin{fill:none;pointer-events:none}
+.ribbon .mineral{stroke-width:7.6}
+.ribbon .satin{stroke-width:3.1;stroke-linecap:round}
+.net:not(.has-pigment) :is(.satin,.mineral,.grains){display:none}
+@media(prefers-reduced-motion:reduce){
+  .net :is(.mineral,.satin,.grains){display:none}
+}
+
+/* 展签与图面共用纸纹，内层在矮视窗中独立滚动。 */
+.exhibit{
+  position:fixed;z-index:18;background:#fcf6e9;color:#47372a;
+  border:1px solid #b49770;
+  box-shadow:0 3px 6px #5436170a,0 10px 25px #54361710;
+  --shift-x:0px;--shift-y:0px;
+}
+.exhibit::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:var(--paper-texture);opacity:.048;mix-blend-mode:multiply;
+}
+.exhibit .sheet{
+  position:relative;overflow:auto;max-height:var(--read-height);
+  padding:19px 23px 21px;scrollbar-width:thin;scrollbar-color:#bc9c76 transparent;
+  font-size:15px;line-height:1.82;line-break:strict;
+}
+.exhibit .sheet:focus-visible{outline-offset:-3px}
+.exhibit h2{font:700 23px/1.35 var(--serif);letter-spacing:.035em;padding-right:21px}
+.exhibit .methods{
+  font:500 13px/1.8 var(--sans);color:#885436;letter-spacing:.025em;
+  margin:6px 0 12px;padding-bottom:10px;border-bottom:1px solid #b08a5e69;
+  text-wrap:balance;
+}
+.methods span{display:inline-block}
+.methods span+span::before{content:"·";margin:0 .55em;color:#a77b4b}
+.exhibit p{text-wrap:pretty}
+.exhibit p+p{margin-top:.6em}
+.exhibit strong{color:#974636;font-weight:600;white-space:nowrap}
+.exhibit .figure{
+  font:700 1.39em/1 "Times New Roman",Georgia,var(--serif);
+  letter-spacing:.005em;margin-inline:.12em;white-space:nowrap;
+}
+.figure small{font:600 .72em/1 var(--serif);margin-left:3px}
+.exhibit .close{
+  position:absolute;right:7px;top:8px;width:38px;height:38px;
+  border:0;background:none;color:#816044;
+}
+.close::before,.close::after{
+  content:"";position:absolute;top:50%;left:calc(50% - 8px);width:16px;
+  height:1px;background:currentColor;transform:rotate(45deg);
+}
+.close::after{transform:rotate(-45deg)}
+.close:hover{color:#953e2d}
+.exhibit[data-side=right]{--shift-x:-5px}
+.exhibit[data-side=left]{--shift-x:5px}
+.exhibit[data-side=below]{--shift-y:-5px}
+.exhibit[data-side=above]{--shift-y:5px}
+.exhibit.enter{animation:openLabel 245ms cubic-bezier(.2,.65,.25,1) both}
+@keyframes openLabel{
+  from{opacity:0;transform:translate(var(--shift-x),var(--shift-y))}
+  to{opacity:1;transform:none}
+}
+@media(max-width:1140px),(max-height:790px){
+  .exhibit .sheet{padding:16px 18px 18px;font-size:14px;line-height:1.75}
+  .exhibit h2{font-size:21px}
+  .exhibit .methods{font-size:12.5px;margin:4px 0 10px;padding-bottom:8px}
+  .exhibit .close{top:5px;right:4px}
+}
+
+@media(max-width:355px){
+  .exhibit h2{font-size:19px}
+  .exhibit .sheet{padding-inline:14px}
+  .exhibit .methods{letter-spacing:0;font-size:12px}
+  .methods span+span::before{margin-inline:.35em}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar">
+    <div class="legend" aria-label="举措实施状态">
+      <span class="item">
+        <svg aria-hidden="true" width="30" height="13" viewBox="0 0 30 13">
+          <path stroke="#9e7853" stroke-width="4" d="M0 6.5H30"/>
+        </svg>已开展
+      </span>
+      <span class="item">
+        <svg aria-hidden="true" width="30" height="13" viewBox="0 0 30 13">
+          <path stroke="#9e7853" stroke-width="4" stroke-linecap="round" stroke-dasharray="9 7" d="M2 6.5H28"/>
+        </svg>筹划或探索中
+      </span>
+      <span class="item">
+        <svg aria-hidden="true" width="30" height="13" viewBox="0 0 30 13">
+          <path stroke="#9e7853" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 7 0.5 7" d="M2 6.5H28"/>
+        </svg>曾尝试
+      </span>
+      <span class="item">
+        <svg aria-hidden="true" width="30" height="13" viewBox="0 0 30 13">
+          <path stroke="#9e7853" stroke-width="4" stroke-linecap="round" stroke-dasharray="0.1 7" d="M2 6.5H28"/>
+        </svg>洽谈未落地
+      </span>
+      <span class="note">丝带等宽，线型表示实施状态</span>
+    </div>
+    <div class="actions">
+      <button class="plain" type="button" id="motion" aria-pressed="false">暂停流动</button>
+      <button class="plain" type="button" id="reset">重置视图</button>
+    </div>
+  </div>
+  <nav class="jump" id="jump" aria-label="跳转到关系图列" hidden>
+    <span class="label">左右滑动 · 跳转</span>
+    <button type="button" data-column="0">共同举措</button>
+    <button type="button" data-column="1">博物馆</button>
+    <button type="button" data-column="2">特色举措</button>
+  </nav>
+  <div class="viewport" id="viewport" role="region" aria-label="上海五家非国有博物馆经营策略关系图" tabindex="0">
+    <div class="stage" id="stage">
+      <div id="headings" aria-hidden="true">
+        <span class="colhead">共同经营举措</span>
+        <span class="colhead">五家受访博物馆</span>
+        <span class="colhead">特色经营举措</span>
+      </div>
+      <div id="nodes"></div>
+      <svg class="net" id="net" aria-label="经营关系连线">
+        <defs id="pigments"></defs>
+        <g id="base-tapes" aria-hidden="true"></g>
+        <g id="top-tapes" aria-hidden="true"></g>
+        <g id="tape-targets" role="group" aria-label="选择一条关系"></g>
+      </svg>
+    </div>
+  </div>
+  <aside class="exhibit" id="exhibit" aria-labelledby="exhibit-title" hidden></aside>
+  <span class="a11y" id="announcement" role="status" aria-live="polite"></span>
+</div>
+<script>
+(() => {
+'use strict';
+const MUSEUMS = [
+  {id:'guanzhi', name:'上海观止矿晶博物馆', accent:'#C09A5E',
+   img:'../assets/visuals/3ede3612913cb9e8f2302d6d.webp',
+   lede:'场馆位于闵行区一座商场内，采取分区收费：一楼科普厅免费，二楼极品厅 25 元一人。门票约占收入的两至三成，其余主要来自研学与矿物标本销售。'},
+  {id:'nongken', name:'上海农垦博物馆', accent:'#A65D4E',
+   img:'../assets/visuals/11e4aa3194d2d42bbe2da963.webp',
+   lede:'博物馆免费开放，团队预约讲解每场 200 元。馆内约九成藏品来自老职工与老围垦人员的捐赠。'},
+  {id:'bainuo', name:'上海百诺巧克力博物馆', accent:'#8A6046',
+   img:'../assets/visuals/0fe5fff7faae6e15a3191c61.webp',
+   lede:'基础参观免费，巧克力 DIY 体验 98 元一人。主要经营收入涉及授权费及分成。'},
+  {id:'dianlan', name:'上海电线电缆博物馆', accent:'#7D8894',
+   img:'../assets/visuals/960a1755609a8f1dcd3474f0.webp',
+   lede:'由企业集团支持运营，每年投入约 50 万至 60 万元，不含人员成本。文创多用于赠送，盈利并非主要目的。'},
+  {id:'dalai', name:'上海大来时间博物馆', accent:'#85705C',
+   img:'../assets/visuals/ab00b68fbac46d5f2843c409.webp',
+   lede:'场地由政府免费提供，部分人员与后勤经费也由政府承担。馆方通过精简人员控制成本，并探索捐赠等其他资金来源。'}
+];
+
+/* ───────── 左侧：共同经营举措 ───────── */
+const COMMONS = [
+  {id:'school',   title:'学校与机构合作', color:'#9A806C',
+   lede:'与学校、旅行社等渠道对接，把学生团队与团体观众带进场馆。'},
+  {id:'free',     title:'免费基础开放', color:'#A18B9F',
+   lede:'免费开放本身不直接产生收入，主要作用是降低进馆门槛、积累人流。'},
+  {id:'paid',     title:'付费延伸服务', color:'#B99A64',
+   lede:'在免费开放之外，通过讲解、特色展厅或体验项目收费。'},
+  {id:'study',    title:'研学与团体教育', color:'#7891A8',
+   lede:'面向学生与团体设计主题参观，是多家场馆共同尝试的方向。'},
+  {id:'creative', title:'文创与衍生产品开发', color:'#B76C58',
+   lede:'围绕馆藏与主题开发商品，但投入与销售情况差异明显。'}
+];
+
+/* ───────── 右侧：特色经营举措 ───────── */
+const FEATURES = [
+  {id:'f1', museum:'guanzhi', title:'商场选址与商业空间引流', state:'done',
+   note:'场馆设在商场内，选址时即考虑借助商业空间的人流；房租占总支出一半以上。',
+   quote:'房租，肯定是房租，一半以上。当时觉得商场这个位置有人流。'},
+  {id:'f2', museum:'guanzhi', title:'矿物标本销售', state:'done',
+   note:'面向到馆观众出售小型矿物标本，是门票之外的一项收入。',
+   quote:'主要是一些小孩，喜欢石头的，会自己买小型的矿石标本，什么虎眼石、粉水晶之类。'},
+  {id:'f3', museum:'guanzhi', title:'分区收费模式', state:'done',
+   note:'一楼科普厅常年免费开放，二楼极品厅收费 25 元一人，形成免费与付费并行的分区。'},
+  {id:'f4', museum:'guanzhi', title:'IP 授权洽谈', state:'tried', flag:'未落地',
+   note:'曾就 IP 授权与外部洽谈，因馆体量较小没有下文，尚未落地。',
+   quote:'IP 授权曾经也有谈过，但是没下文，嫌馆体量小。'},
+
+  {id:'f5', museum:'nongken', title:'团队预约讲解', state:'done',
+   note:'团队讲解每场收费 200 元，是农垦博物馆目前较明确的收费项目。'},
+  {id:'f6', museum:'nongken', title:'跨景区研学线路开发', state:'plan', flag:'筹划中',
+   note:'设想与周边景区联动：上午参加工业研学，下午到馆开展农垦主题研学。目前仍在筹划，尚未落地。',
+   quote:'以后如果有合适的景区，可以进行联动，比如上午参加工业研学，下午到我们这里开展农垦主题研学。'},
+
+  {id:'f7', museum:'bainuo', title:'巧克力 DIY 付费体验', state:'done',
+   note:'在免费参观之外，游客可花费 98 元亲手制作巧克力。'},
+  {id:'f8', museum:'bainuo', title:'品牌联名与产品合作', state:'done',
+   note:'开展联名产品等合作，收入涉及授权费与分成；合作方能否维持收支平衡，仍是这一模式需要面对的问题。'},
+
+  {id:'f9', museum:'dianlan', title:'依托企业企划部门开发文创', state:'done',
+   note:'由企业集团企划部门陆续开发文创产品，但尚未进行大规模生产销售。',
+   quote:'毕竟这是一个公益项目，我们每年都需要投入大量资金来运营博物馆。'},
+  {id:'f10', museum:'dianlan', title:'文创纪念品赠送', state:'done',
+   note:'帆布袋、徽章、掼蛋牌等主要作为纪念品赠送给参观者，盈利并非主要目的。'},
+
+  {id:'f11', museum:'dalai', title:'精简人员配置，控制运营成本', state:'done',
+   note:'通过精简人员配置压缩日常开支，属于控制成本，而非新增收入。'},
+  {id:'f12', museum:'dalai', title:'探索企业及个人捐赠', state:'plan', flag:'探索中',
+   note:'正在探索企业及个人捐赠等资金来源，尚未形成稳定的捐赠收入。'}
+];
+
+/* ───────── 左侧连线（共同举措 → 博物馆） ───────── */
+const LEFT_LINKS = [
+  {from:'school', to:'guanzhi', state:'done', note:'与学校及相关机构合作，组织矿物主题研学团体。'},
+  {from:'school', to:'nongken', state:'done', note:'通过学校及旅行社等渠道接待学生团队，并安排学生讲解。'},
+
+  {from:'free', to:'guanzhi', state:'done', note:'一楼科普厅常年免费开放，二楼极品厅另行收费。'},
+  {from:'free', to:'nongken', state:'done', note:'博物馆整体免费开放，参观不收取门票。'},
+  {from:'free', to:'bainuo', state:'done', note:'基础参观免费，游客可自由了解巧克力的历史与制作过程。'},
+
+  {from:'paid', to:'guanzhi', state:'done', note:'特色展厅收费，二楼极品厅 25 元一人。'},
+  {from:'paid', to:'nongken', state:'done', note:'团队预约讲解每场收费 200 元。'},
+  {from:'paid', to:'bainuo', state:'done', note:'巧克力 DIY 手工体验 98 元一人。'},
+
+  {from:'study', to:'guanzhi', state:'done', note:'开展矿物主题研学；在门票之外，研学与矿物标本销售是主要收入来源。',
+   quote:'这个不好说，应该是研学吧。别的都不行，文创投入成本太大了，跟学校和机构合作，游客是一小团一小团来。'},
+  {from:'study', to:'nongken', state:'done', note:'为学生团体提供农垦主题讲解，研学目前暂不收费。',
+   quote:'现在形式比较单一，主要是学校或者旅行社推荐学生团队过来，我们安排比较简单的学生讲解。'},
+  {from:'study', to:'dianlan', state:'done', note:'接待周边中小学的暑期研学与社区小队活动；幼小年龄段到访时，馆方需增加人手、围出重点区域。',
+   quote:'比如附近社区的小学、中学，以及整个奉贤地区的中小学生都会过来参观。他们有暑假研学活动，也有平时的一些小队活动。'},
+  {from:'study', to:'dalai', state:'tried', note:'曾尝试通过研学活动增加收入，但客流规模有限，尚未形成稳定收入。'},
+
+  {from:'creative', to:'bainuo', state:'done', note:'开展巧克力主题文创及衍生产品开发，并与品牌合作推出联名产品。'},
+  {from:'creative', to:'dianlan', state:'done', note:'依托企业资源开发帆布袋、徽章、掼蛋牌等文创，多数作为纪念品赠送，尚未实现大规模销售。'},
+  {from:'creative', to:'dalai', state:'tried', note:'曾尝试开发文创产品，有限的客流与品牌影响力使销售难以覆盖前期投入。'}
+];
+
+const MEASURE_ART = {"school": "../assets/visuals/4ffa77104e43b3d59274f9e1.webp", "free": "../assets/visuals/461de95323bec319bf860220.webp", "paid": "../assets/visuals/cda06ddf5dd4dc5387538da6.webp", "study": "../assets/visuals/91a34dec1b288c39f23c759c.webp", "creative": "../assets/visuals/76cb2f88432625932519e6df.webp"};
+const NS = 'http://www.w3.org/2000/svg';
+const $ = id => document.getElementById(id);
+const stage = $('stage');
+const viewport = $('viewport');
+const net = $('net');
+const nodesWrap = $('nodes');
+const columns = Array.from($('headings').children);
+const baseTapes = $('base-tapes');
+const topTapes = $('top-tapes');
+const targets = $('tape-targets');
+const pigments = $('pigments');
+const motionButton = $('motion');
+const exhibit = $('exhibit');
+const resetButton = $('reset');
+const jump = $('jump');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+const OBJECTS = new Map(
+  [...MUSEUMS, ...COMMONS, ...FEATURES].map(record => [record.id, record])
+);
+const LINKS = [
+  ...LEFT_LINKS.map(link => ({...link, kind: 'left'})),
+  ...FEATURES.map(feature => ({
+    from: feature.museum, to: feature.id, kind: 'right',
+    state: feature.state, flag: feature.flag, note: feature.note, quote: feature.quote
+  }))
+].map((link, index) => ({...link, id: 'L' + (index + 1)}));
+const LINK_BY_ID = new Map(LINKS.map(link => [link.id, link]));
+const FEATURES_BY_MUSEUM = new Map(
+  MUSEUMS.map(museum => [museum.id, FEATURES.filter(feature => feature.museum === museum.id)])
+);
+const PLACEMENTS = new Map();
+const NODES = new Map();
+const GROUPS = new Map();
+const RIBBONS = new Map();
+const ART_SIZES = {
+  guanzhi: [118, 108], nongken: [124, 105], bainuo: [122, 104],
+  dianlan: [116, 103], dalai: [121, 103]
+};
+let selection = null;
+let preview = null;
+let keyboard = null;
+let lastPointerType = 'mouse';
+let columnCenters = [];
+let paintOrder = [];
+
+function element(parent, tag, className, content) {
+  const item = document.createElement(tag);
+  if (className) item.className = className;
+  if (content !== undefined) item.textContent = content;
+  parent.append(item);
+  return item;
+}
+
+function svg(parent, tag, attributes) {
+  const item = document.createElementNS(NS, tag);
+  for (const [name, value] of Object.entries(attributes)) item.setAttribute(name, value);
+  parent.append(item);
+  return item;
+}
+
+function stateStyle(record) {
+  if (record.flag === '未落地') return {name: '洽谈未落地', marker: 'unlanded'};
+  if (record.state === 'plan') return {name: record.flag || '筹划或探索中', marker: 'plan'};
+  if (record.state === 'tried') return {name: '曾尝试', marker: 'tried'};
+  return {name: '已开展', marker: 'done'};
+}
+
+function darken(hex, amount) {
+  const target = [62, 44, 31];
+  const components = (hex.slice(1).match(/../g) || []).map(value => parseInt(value, 16));
+  const channels = components.map((value, i) => Math.round(value + (target[i] - value) * amount));
+  return '#' + channels.map(value => value.toString(16).padStart(2, '0')).join('');
+}
+
+function linkColor(link) {
+  const source = OBJECTS.get(link.from);
+  return link.kind === 'left' ? source.color : source.accent;
+}
+
+function registerNode(parent, record, type) {
+  const node = element(parent, 'button', 'node ' + type);
+  node.type = 'button';
+  node.dataset.id = record.id;
+  node.dataset.type = type;
+  if (type === 'museum') {
+    node.setAttribute('aria-controls','exhibit');
+    node.setAttribute('aria-expanded','false');
+  }
+  node.setAttribute('aria-pressed', 'false');
+  NODES.set(record.id, node);
+  return node;
+}
+
+function renderNodes() {
+  // Group each museum's feature labels together in both the layout and reading order.
+  for (const common of COMMONS) {
+    const node = registerNode(nodesWrap, common, 'common');
+    node.style.setProperty('--node-color', common.color);
+    node.style.setProperty('--label-line', common.color + '69');
+    const stillLife = element(node, 'img', 'still-life');
+    stillLife.alt = '';
+    stillLife.draggable = false;
+    stillLife.src = MEASURE_ART[common.id];
+    const caption = element(node, 'span', 'measure-caption');
+    element(caption, 'span', 'name', common.title);
+    const terminal = element(node, 'i', 'terminal');
+    terminal.setAttribute('aria-hidden', 'true');
+    const degree = LEFT_LINKS.filter(link => link.from === common.id).length;
+    terminal.style.height = (degree - 1) * 14 + 9 + 'px';
+  }
+  for (const museum of MUSEUMS) {
+    const node = registerNode(nodesWrap, museum, 'museum');
+    node.style.setProperty('--node-color', museum.accent);
+    const img = element(node, 'img', 'specimen');
+    img.src = museum.img;
+    img.alt = '';
+    img.draggable = false;
+    element(element(node, 'span', 'plaque'), 'span', 'name', museum.name);
+  }
+  for (const museum of MUSEUMS) {
+    const group = element(nodesWrap, 'div', 'feature-group');
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-label', museum.name + '特色经营举措');
+    group.style.setProperty('--node-color', museum.accent);
+    group.style.setProperty('--group-line', museum.accent + '5C');
+    group.style.setProperty('--state-ink', darken(museum.accent, .56));
+    element(group, 'span', 'group-label', museum.name).setAttribute('aria-hidden', 'true');
+    GROUPS.set(museum.id, group);
+    for (const feature of FEATURES_BY_MUSEUM.get(museum.id)) {
+      const node = registerNode(group, feature, 'feature');
+      element(node, 'span', 'name', feature.title);
+      if (feature.flag) element(node, 'span', 'state', stateStyle(feature).name);
+    }
+  }
+}
+
+function position(item, x, y) {
+  item.style.left = x + 'px';
+  item.style.top = y + 'px';
+}
+
+function layout() {
+  const available = viewport.clientWidth;
+  if (!available) return;
+  const width = Math.max(1024, available);
+  const enlargement = Math.min(1, (width - 1024) / 336);
+  const compact = width < 1180;
+  const pitch = compact ? 151 : 161;
+  const first = (compact ? 186 : 195) + (width > available + 1 ? 17 : 0);
+  const height = first + 4 * pitch + 44;
+  const commonWidth = 253 + 36 * enlargement;
+  const museumWidth = 258 + 30 * enlargement;
+  const featureWidth = 278 + 24 * enlargement;
+  const leftX = 24;
+  const museumX = (width - museumWidth) / 2;
+  const featureX = width - 24 - featureWidth;
+  const artFactor = compact ? .895 : 1;
+  const museumHeight = compact ? 146 : 157;
+  const featureRow = compact ? 37 : 38;
+
+  stage.style.width = width + 'px';
+  stage.style.height = height + 'px';
+  net.setAttribute('width', width);
+  net.setAttribute('height', height);
+  net.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+  stage.style.setProperty('--common-width', commonWidth + 'px');
+  stage.style.setProperty('--common-art', (70 + 13 * enlargement) + 'px');
+  stage.style.setProperty('--common-height', (76 + 9 * enlargement) + 'px');
+  stage.style.setProperty('--common-type', (16.8 + 1.5 * enlargement) + 'px');
+  stage.style.setProperty('--museum-width', museumWidth + 'px');
+  stage.style.setProperty('--museum-height', museumHeight + 'px');
+  stage.style.setProperty('--museum-type', (21.5 + enlargement) + 'px');
+  stage.style.setProperty('--feature-width', featureWidth + 'px');
+  stage.style.setProperty('--feature-row', featureRow + 'px');
+  COMMONS.forEach((record, index) => {
+    const y = first + (index * .92 + .05) * pitch;
+    PLACEMENTS.set(record.id, {x: leftX, y, width: commonWidth});
+    NODES.get(record.id).style.setProperty('--label-idle',record.color + '13');
+    position(NODES.get(record.id), leftX, y - (76 + 9 * enlargement) / 2);
+  });
+  MUSEUMS.forEach((museum, index) => {
+    const y = first + pitch * index;
+    PLACEMENTS.set(museum.id, {x: museumX, y, width: museumWidth});
+    const node = NODES.get(museum.id);
+    const [artWidth, artHeight] = ART_SIZES[museum.id];
+    node.style.setProperty('--art-width', artWidth * artFactor + 'px');
+    node.style.setProperty('--art-height', artHeight * artFactor + 'px');
+    position(node, museumX, y + 21 - museumHeight);
+
+    const features = FEATURES_BY_MUSEUM.get(museum.id);
+    // Align the last row with the plaque, leaving its lower edge clear.
+    const groupY = y + 21 - featureRow * features.length;
+    position(GROUPS.get(museum.id), featureX, groupY);
+    features.forEach((feature,index) => {
+      PLACEMENTS.set(feature.id, {x: featureX, y: groupY + (index + .5) * featureRow});
+    });
+  });
+
+  position(columns[0], leftX, 10);
+  position(columns[1], museumX, 10);
+  columns[1].style.width = museumWidth + 'px';
+  position(columns[2], featureX + 12, 10);
+  columnCenters = [leftX + commonWidth / 2, width / 2, featureX + featureWidth / 2];
+  jump.hidden = width <= available + 1;
+  stage.classList.toggle('is-cropped', !jump.hidden);
+  routeLinks();
+  syncJump();
+  placeExhibit();
+}
+
+function distributePorts(links, direction) {
+  const group = new Map();
+  const nodeKey = direction === 'start' ? 'from' : 'to';
+  const otherKey = direction === 'start' ? 'to' : 'from';
+  for (const link of links) {
+    const id = link[nodeKey];
+    if (!group.has(id)) group.set(id, []);
+    group.get(id).push(link);
+  }
+  const ports = new Map();
+  for (const [id, list] of group) {
+    const node = PLACEMENTS.get(id);
+    list.sort((a,b) => PLACEMENTS.get(a[otherKey]).y - PLACEMENTS.get(b[otherKey]).y);
+    const pitch = NODES.get(id).dataset.type === 'museum' ? 10.6 : 14;
+    list.forEach((link, index) => {
+      const y = node.y + (index - (list.length - 1) / 2) * pitch;
+      const x = direction === 'start' ? node.x + node.width - 1.2 : node.x + .4;
+      ports.set(link.id, {x, y});
+    });
+  }
+  return ports;
+}
+
+function shape(a,b) {
+  const dx = b.x - a.x;
+  const dy = Math.abs(b.y - a.y);
+  const inset = Math.max(.37, .48 - dy / 2360) * dx;
+  return 'M' + a.x + ' ' + a.y +
+    ' C' + (a.x + inset) + ' ' + a.y +
+    ' ' + (b.x - inset) + ' ' + b.y +
+    ' ' + b.x + ' ' + b.y;
+}
+
+function nameFor(link) {
+  const museum = OBJECTS.get(link.kind === 'left' ? link.to : link.from);
+  const measure = OBJECTS.get(link.kind === 'left' ? link.from : link.to);
+  return {museum, measure};
+}
+
+function renderRibbons() {
+  for (const [index, link] of LINKS.entries()) {
+    const color = linkColor(link);
+    const g = svg(baseTapes, 'g', {class:'ribbon', 'data-id':link.id});
+    g.style.setProperty('--color', darken(color, .06));
+    g.style.setProperty('--selected', darken(color, .16));
+    g.style.setProperty('--marker', darken(color, .56));
+    const casing = svg(g, 'path', {class:'casing'});
+    const edge = svg(g, 'path', {class:'edge'});
+    const state = stateStyle(link);
+    const filters = DASHES[state.marker];
+    const ink = svg(g,'g',{class:'ribbon-ink'});
+    const band = svg(ink,'path',{class:'band'});
+    let mask, limit;
+    if (filters) {
+      g.classList.add('broken');
+      mask = svg(pigments,'mask',{id:'limit-'+link.id,maskUnits:'userSpaceOnUse',x:0,y:0,'mask-type':'alpha'});
+      limit = svg(mask,'path',{fill:'none',stroke:'#fff','stroke-width':7.6,'stroke-linecap':'round','stroke-dasharray':filters.join(' ')});
+      ink.setAttribute('mask','url(#limit-'+link.id+')');
+      for (const border of [casing, edge]) border.setAttribute('stroke-dasharray',filters.join(' '));
+    }
+    const motion = prepareMotion(index, link.id, color, ink);
+    const {museum, measure} = nameFor(link);
+    const hit = svg(targets, 'path', {
+      class: 'hit', tabindex:0, role:'button', 'aria-pressed':'false', 'data-id':link.id,
+      'aria-label':[museum.name, measure.title, state.name].join('，')
+    });
+    const paths = [casing,edge,band,hit,...motion.paths];
+    if (limit) paths.push(limit);
+    RIBBONS.set(link.id, {g, band, hit, paths, mask, samples:[], motion});
+  }
+}
+
+function routeLinks() {
+  const starts = distributePorts(LINKS, 'start');
+  const ends = distributePorts(LINKS, 'end');
+  for (const link of LINKS) {
+    const ribbon = RIBBONS.get(link.id);
+    const d = shape(starts.get(link.id), ends.get(link.id));
+    ribbon.paths.forEach(path => path.setAttribute('d', d));
+    const length = ribbon.band.getTotalLength();
+    ribbon.samples = Array.from({length: Math.ceil(length / 6) + 1}, (_,i) =>
+      ribbon.band.getPointAtLength(Math.min(length,i * 6))
+    );
+    if (ribbon.mask) {
+      ribbon.mask.setAttribute('width',stage.offsetWidth);
+      ribbon.mask.setAttribute('height',stage.offsetHeight);
+    }
+    ribbon.length = length;
+    positionPigment(ribbon);
+  }
+  paintOrder = LINKS.slice().sort((a,b) => RIBBONS.get(b.id).length - RIBBONS.get(a.id).length);
+  paint(selection);
+  drawPigments();
+}
+
+function moveToColumn(index, smooth = false) {
+  const target = columnCenters[index] - viewport.clientWidth / 2;
+  viewport.scrollTo({left: target, behavior: smooth && !reducedMotion.matches ? 'smooth' : 'instant'});
+  syncJump();
+}
+
+function syncJump() {
+  if (jump.hidden) return;
+  const center = viewport.scrollLeft + viewport.clientWidth / 2;
+  const distances = columnCenters.map(x => Math.abs(x - center));
+  const closest = distances.indexOf(Math.min(...distances));
+  Array.from(jump.querySelectorAll('button')).forEach((button, index) =>
+    button.setAttribute('aria-current', String(index === closest))
+  );
+}
+
+function linkedTo(state) {
+  if (!state) return [];
+  if (state.type === 'link') return [LINK_BY_ID.get(state.id)];
+  return LINKS.filter(link => link.from === state.id || link.to === state.id);
+}
+
+function paint(state) {
+  const links = linkedTo(state);
+  const activeRibbons = new Set(links.map(link => link.id));
+  const activeNodes = new Set(links.flatMap(link => [link.from,link.to]));
+  if (state && state.type !== 'link') activeNodes.add(state.id);
+  for (const [id, node] of NODES) {
+    node.classList.toggle('active', activeNodes.has(id));
+    node.classList.toggle('dim', !!state && !activeNodes.has(id));
+    if (node.dataset.type === 'museum') node.setAttribute('aria-expanded', String(state?.id === id));
+    node.setAttribute('aria-pressed', String(!!state && state.type !== 'link' && state.id === id));
+  }
+  for (const link of paintOrder) {
+    const {g, hit} = RIBBONS.get(link.id);
+    const active = activeRibbons.has(link.id);
+    g.classList.toggle('active', active);
+    g.classList.toggle('dim', !!state && !active);
+    hit.setAttribute('aria-pressed', String(state?.type === 'link' && state.id === link.id));
+    if (active) topTapes.append(g);
+    else baseTapes.append(g);
+  }
+  reflectPreview();
+  return links;
+}
+
+function reflectPreview() {
+  for (const [id, {g}] of RIBBONS) {
+    g.classList.toggle('preview', id === preview && !selection);
+    g.classList.toggle('keyboard', id === keyboard);
+    if (id === keyboard || id === preview && !selection) {
+      // A keyboard focus outline belongs above the faded routes, below the active ones.
+      if (g.classList.contains('active')) topTapes.append(g);
+      else baseTapes.append(g);
+    }
+  }
+}
+
+const DASHES = {plan:[21,14],tried:[16,14,1,14],unlanded:[.1,14]};
+const TAU = Math.PI * 2, BINS = 30, SWEEP = 810;
+const FOIL = ['#ffda82','#fff1c9','#eaa24d','#fff0b5','#f1ba62'];
+let paused = false, visible = true, timer = 0, last = null, phaseClock = 0;
+const clamp = (v,min,max) => Math.max(min,Math.min(max,v));
+const wrap = n => n - Math.floor(n);
+const ease = v => v*v*(3-2*v);
+const channels = color => color.slice(1).match(/../g).map(s=>parseInt(s,16));
+const mix = (a,b,t) => a.map((v,i)=>v+(b[i]-v)*t);
+const rgb = a => '#' + a.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
+const swatches = new Map();
+function pigmentRange(color) {
+  if (swatches.has(color)) return swatches.get(color);
+  const base = channels(color);
+  const dark = mix(base,[57,37,31],.42);
+  const light = mix(base,[251,230,191],.69);
+  const tones = Array.from({length:65},(_,i)=>{
+    const t = i/64;
+    return rgb(t<.53 ? mix(dark,base,t/.53) : mix(base,light,(t-.53)/.47));
+  });
+  swatches.set(color,tones);
+  return tones;
+}
+
+function prepareMotion(index,id,color,ink) {
+  const random = n => wrap(Math.sin((index+1)*31.283 + n*91.191)*16467.819);
+  const mineral = svg(pigments,'linearGradient',{id:'color-'+id,gradientUnits:'userSpaceOnUse',y1:0,y2:0});
+  const satin = svg(pigments,'linearGradient',{id:'gold-'+id,gradientUnits:'userSpaceOnUse',y1:0,y2:0});
+  const stops = Array.from({length:BINS+1},()=>svg(mineral,'stop',{'stop-color':color}));
+  const gold = Array.from({length:BINS+1},()=>svg(satin,'stop',{'stop-color':'#ffdb94','stop-opacity':0}));
+  const paths = [
+    svg(ink,'path',{class:'mineral',stroke:'url(#color-'+id+')'}),
+    svg(ink,'path',{class:'satin',stroke:'url(#gold-'+id+')'})
+  ];
+  const group = svg(ink,'g',{class:'grains'});
+  const grains = Array.from({length:9},(_,i)=>{
+    const skew = -.31 + .76*random(i+38);
+    const size = .78 + .63*random(i+2);
+    const path = svg(group,'path',{
+      fill:FOIL[(index+i)%FOIL.length],
+      d:'M-3.4 .04 Q-1.65 -.24 -.52 -.57 L'+skew+' -.79 1.14 -.21 .65 .69 -.48 .7Z',
+      opacity:0
+    });
+    return {path, size, seed:random(i+14), cross:(random(i+25)-.5)*3.8};
+  });
+  return {
+    mineral,satin,stops,gold,paths,grains,tones:pigmentRange(color),
+    phase:random(47), period:3320+1510*random(48), separation:.46+.12*random(50),
+    strength:0,pulseAt:null
+  };
+}
+function positionPigment(ribbon) {
+  const {mineral,satin,stops,gold} = ribbon.motion;
+  const start = ribbon.samples[0].x, end = ribbon.samples.at(-1).x;
+  for (const el of [mineral,satin]) {
+    el.setAttribute('x1',start);el.setAttribute('x2',end);
+  }
+  stops.forEach((stop,index)=>{
+    const p=ribbon.band.getPointAtLength(ribbon.length*index/BINS);
+    const offset=((p.x-start)/(end-start)).toFixed(5);
+    stop.setAttribute('offset',offset);gold[index].setAttribute('offset',offset);
+  });
+}
+function packet(phase, spread) {
+  const d = Math.abs(wrap(phase+.5)-.5);
+  return d >= spread ? 0 : .5+.5*Math.cos(Math.PI*d/spread);
+}
+function setAttr(el,name,value) {
+  if(el.getAttribute(name)!==value) el.setAttribute(name,value);
+}
+function paintGrain(ribbon,grain,position,opacity,swell) {
+  const {path,cross,size}=grain;
+  opacity *= Math.min(1,position*39,(1-position)*39);
+  if (opacity<.028) {setAttr(path,'opacity','0');return}
+  const arc=position*ribbon.length;
+  const k=Math.min(ribbon.samples.length-2,Math.floor(arc/6));
+  const a=ribbon.samples[k],b=ribbon.samples[k+1];
+  const fraction=(arc-k*6)/Math.min(6,ribbon.length-k*6);
+  const angle=Math.atan2(b.y-a.y,b.x-a.x);
+  const x=a.x+(b.x-a.x)*fraction-Math.sin(angle)*cross;
+  const y=a.y+(b.y-a.y)*fraction+Math.cos(angle)*cross;
+  path.setAttribute('transform','translate('+x.toFixed(2)+' '+y.toFixed(2)+') rotate('+(angle*180/Math.PI).toFixed(1)+') scale('+(size*swell).toFixed(2)+')');
+  setAttr(path,'opacity',opacity.toFixed(2));
+}
+function drawPigments() {
+  if (paused || reducedMotion.matches) return;
+  for (const ribbon of RIBBONS.values()) {
+    const {motion:m,g,length}=ribbon;
+    if (!length) continue;
+    const active=g.classList.contains('active'), inactive=g.classList.contains('dim');
+    m.strength+=((active?1:0)-m.strength)*.16;
+    const phase=phaseClock/m.period+m.phase;
+    const age=m.pulseAt===null?1:clamp((phaseClock-m.pulseAt)/SWEEP,0,1);
+    const head=-.18+1.36*(age*.45+ease(age)*.55);
+    const fire=Math.sin(Math.PI*age)**.8;
+    for (let i=0;i<=BINS;i++) {
+      const s=i/BINS, t=s-phase;
+      // Different-width mineral currents travel together with lighter edges
+      // and a darker interval. A separate narrower foil layer follows them.
+      const broad=packet(t,.205), minor=packet(t-m.separation,.146);
+      const shadow=packet(t-.27,.145);
+      const focus=fire*Math.exp(-((s-head)**2)/.024);
+      const depth=clamp(.46+.5*broad+.30*minor-.53*shadow+.07*m.strength+.29*focus,.035,1);
+      setAttr(m.stops[i],'stop-color',m.tones[Math.round(depth*64)]);
+      const foil=packet(t-.048,.135)*.53+packet(t-m.separation+.035,.112)*.27+focus*.64;
+      setAttr(m.gold[i],'stop-opacity',(Math.min(.93,foil*(inactive?.66:1.06+.17*m.strength))).toFixed(2));
+    }
+    const count=clamp(Math.round(5+length/143)+(g.classList.contains('broken')?1:0),4,7);
+    for (const [i,grain] of m.grains.entries()) {
+      if (i>=count) {
+        if(active && age<1 && i-count<2){
+          const s=clamp(head-.028-(i-count)*.086-grain.seed*.078,0,1);
+          paintGrain(ribbon,grain,s,.92*fire,1.18);
+        }else setAttr(grain.path,'opacity','0');
+        continue;
+      }
+      const s=wrap((i+.1+.8*grain.seed)/count+phase*.94);
+      const shimmer=.55+.28*packet(s-phase,.21)+.21*packet(s-phase-m.separation,.18);
+      const brightness=(shimmer + m.strength*.17) * (inactive?.68:1);
+      paintGrain(ribbon,grain,s,Math.min(.98,brightness),1.10+.18*m.strength);
+    }
+  }
+}
+function lightPigments(links) {
+  const chosen=new Set(links.map(l=>l.id));
+  for(const [id,{motion}] of RIBBONS) motion.pulseAt=chosen.has(id)?phaseClock:null;
+  drawPigments();
+}
+function animate(now) {
+  timer=0;
+  if(!motionAllowed())return;
+  const time=last===null?0:now-last;
+  if(last===null||time>=29){
+    phaseClock+=Math.min(70,time);
+    last=now;
+    drawPigments();
+  }
+  timer=requestAnimationFrame(animate);
+}
+function motionAllowed(){return !paused&&!reducedMotion.matches&&visible&&!document.hidden}
+function syncMotion(){
+  const system=reducedMotion.matches;
+  motionButton.hidden=system;
+  motionButton.textContent=paused?'恢复流动':'暂停流动';
+  motionButton.setAttribute('aria-pressed',String(paused));
+  net.classList.toggle('has-pigment',!paused&&!system);
+  if(!motionAllowed()){
+    cancelAnimationFrame(timer);timer=0;last=null;
+    if(paused||system){for(const {motion} of RIBBONS.values())motion.pulseAt=null;}
+    return;
+  }
+  if(!timer)timer=requestAnimationFrame(animate);
+}
+
+
+const INTERVIEWS = {
+  guanzhi:{
+    methods:['商场引流','分区收费','研学合作','矿物标本销售'],
+    paragraphs:[
+      '博物馆设在商场里，希望吸引逛商场的顾客进馆。一楼科普厅常年免费开放。据馆方介绍，受访时二楼极品厅门票为[25元/人]，门票收入仅占全馆总收入的[20%—30%]，其余主要来自研学活动和矿物标本销售。',
+      '一些喜欢矿石的孩子成了常客，还会购买虎眼石、粉水晶等小型矿物标本。',
+      '馆方认为，与学校和机构合作开展研学相对可行。文创开发投入较大。因场馆体量较小，馆方曾洽谈的 IP 授权合作[未能落地]。'
+    ]
+  },
+  nongken:{
+    methods:['团体讲解','学生研学','跨景区合作（筹划中）'],
+    paragraphs:[
+      '受访时博物馆免费开放，团队预约讲解[200元/场]。学生团体多由学校或旅行社组织。',
+      '馆方希望把农垦历史融入旅游体验，计划与其他景区合作，将工业和农垦主题研学串联起来。',
+      '跨景区研学线路[仍在筹划中]，尚未落地。'
+    ]
+  },
+  bainuo:{
+    methods:['付费体验','文创开发','品牌联名','第三方合作'],
+    paragraphs:[
+      '游客可以免费了解巧克力的历史和制作过程。据馆方介绍，受访时巧克力 DIY 体验收费[98元/人]，游客可以亲手制作巧克力。',
+      '博物馆还开发了巧克力主题文创产品，与第三方开展[品牌联名]和产品合作，通过授权费、分成等方式获得收入。',
+      '这些合作在一定程度上分担了博物馆的运营压力，但合作方能否维持收支平衡，仍是一个问题。'
+    ]
+  },
+  dianlan:{
+    methods:['企业资源支持','文创开发','社区科普与研学'],
+    paragraphs:[
+      '博物馆依托企业集团的企划部门，陆续开发了帆布袋、纪念徽章、掼蛋牌等文创产品。馆方也接待周边学校和社区组织的研学团体。',
+      '据馆方介绍，这些文创产品大多[作为纪念品赠送]给参观者，[尚未大规模生产销售]。这些文创产品主要用于文化传播和公益服务。'
+    ]
+  },
+  dalai:{
+    methods:['文创与研学尝试','控制运营成本','探索社会捐赠'],
+    paragraphs:[
+      '博物馆曾尝试通过文创开发和研学活动增加收入。据馆方介绍，文创产品前期开发成本较高，客流和品牌影响力有限，销售收入难以覆盖投入。',
+      '场地由政府免费提供，馆方通过精简人员配置[控制运营成本]。',
+      '馆方也在[探索社会捐赠]，企业及个人捐赠尚未形成稳定的收入渠道。'
+    ]
+  }
+};
+
+function renderExhibit(state) {
+  if (state?.type !== 'museum') {
+    exhibit.hidden = true;
+    exhibit.replaceChildren();
+    $('announcement').textContent = state ? '已突出相关经营关系' : '';
+    return;
+  }
+  const museum = OBJECTS.get(state.id);
+  const {methods,paragraphs} = INTERVIEWS[state.id];
+  exhibit.classList.remove('enter');
+  exhibit.replaceChildren();
+  const sheet = element(exhibit,'div','sheet');
+  sheet.tabIndex=0;
+  sheet.setAttribute('role','region');
+  sheet.setAttribute('aria-labelledby','exhibit-title');
+  element(sheet,'h2','',museum.name).id='exhibit-title';
+  const keywords = element(sheet,'div','methods');
+  for (const term of methods) element(keywords,'span','',term);
+  for (const paragraph of paragraphs) {
+    const p = element(sheet,'p');
+    paragraph.split(/\[([^\]]+)\]/).forEach((part,i)=>{
+      if (!(i%2)) {p.append(part);return}
+      const [value,unit] = part.split(/(?=元)/);
+      const emphasis = element(p,'strong',/^\d/.test(part)?'figure':'',value);
+      if (unit) element(emphasis,'small','',unit);
+    });
+  }
+  const close = element(sheet,'button','close');
+  close.type='button';
+  close.setAttribute('aria-label','收起展签');
+  close.onclick=()=>{
+    reset();
+    NODES.get(museum.id).focus({preventScroll:true});
+  };
+  exhibit.hidden=false;
+  $('announcement').textContent=museum.name+'。'+methods.join('、')+'。'+paragraphs.join('').replace(/[\[\]]/g,'');
+  placeExhibit();
+  exhibit.classList.add('enter');
+}
+
+// All coordinates are CSS pixels in the layout viewport, including pinch zoom.
+function placeExhibit() {
+  if (exhibit.hidden || selection?.type !== 'museum') return;
+  const node=NODES.get(selection.id);
+  const box=node.getBoundingClientRect();
+  const frame=viewport.getBoundingClientRect();
+  const vv=window.visualViewport;
+  const x0=vv?.offsetLeft||0, y0=vv?.offsetTop||0;
+  const x1=x0+(vv?.width||document.documentElement.clientWidth);
+  const y1=y0+(vv?.height||innerHeight);
+  if (box.right<=Math.max(frame.left,x0) || box.left>=Math.min(frame.right,x1) ||
+      box.bottom<=y0 || box.top>=y1) {
+    exhibit.style.visibility='hidden';
+    return;
+  }
+  const gap=16, pad=12;
+  const left=x0+pad, right=x1-pad, bottom=y1-pad;
+  const top=Math.max(y0+pad,Math.min(frame.top+5,bottom-220));
+  const rightRoom=right-box.right-gap, leftRoom=box.left-gap-left;
+  const side=rightRoom>=328?'right':leftRoom>=328?'left':'';
+  const group=GROUPS.get(selection.id).getBoundingClientRect();
+  const desired=Math.max(328,group.right-box.right-gap);
+  const room=side==='right'?Math.min(rightRoom,desired):side==='left'?leftRoom:right-left;
+  exhibit.style.width=Math.max(1,Math.min(496,Math.floor(room)))+'px';
+  const sheet=exhibit.firstElementChild;
+  const w=exhibit.offsetWidth;
+  const h=sheet.scrollHeight+2;
+  const midY=(box.top+box.bottom)/2, midX=(box.left+box.right)/2;
+  let x,y,limit,dir=side;
+  if (side) {
+    x=side==='right'?box.right+gap:box.left-gap-w;
+    limit=bottom-top;
+    y=clamp(midY-h/2,top,bottom-Math.min(limit,h));
+    // Reserve the approaches to the plaque. For the four-row group, use
+    // the lower edge if the upper edge would detach us from the specimen.
+    const plaque=node.querySelector('.plaque').getBoundingClientRect();
+    const end=side==='right'?group.top-(jump.hidden?10:28):plaque.top-14;
+    const start=box.bottom+8;
+    if (end>=box.top) {
+      const above=end-top, below=bottom-start;
+      const clearTop=Math.max(top,columns[side==='right'?2:0].getBoundingClientRect().bottom+10);
+      if (end-h>=clearTop || (below<h && above>=Math.min(h,225) && above>below)) {
+        limit=above;
+        y=end-Math.min(h,limit);
+      } else if (below>=Math.min(235,h)) {
+        limit=below;
+        y=start;
+      }
+    } else if (bottom-start>=Math.min(215,h)) {
+      limit=bottom-start;
+      y=start;
+    }
+  } else {
+    x=clamp(midX-w/2,left,right-w);
+    const below=bottom-box.bottom-gap, above=box.top-top-gap;
+    dir=below>=h||below>=above?'below':'above';
+    limit=dir==='below'?below:above;
+    y=dir==='below'?box.bottom+gap:box.top-gap-Math.min(h,limit);
+  }
+  exhibit.dataset.side=dir;
+  exhibit.style.setProperty('--read-height',Math.max(40,Math.floor(limit)-2)+'px');
+  position(exhibit,x,y);
+  exhibit.style.visibility='visible';
+}
+
+function select(type, id) {
+  if (selection?.type === type && selection.id === id) {
+    reset();
+    return;
+  }
+  selection = {type,id};
+  const links = paint(selection);
+  lightPigments(links);
+  renderExhibit(selection);
+}
+
+function reset() {
+  if (!selection) return;
+  selection = null;
+  for (const {motion} of RIBBONS.values()) motion.pulseAt = null;
+  paint(null);
+  renderExhibit(null);
+}
+
+function distanceToSegment(point, a, b) {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const extent = dx * dx + dy * dy;
+  const fraction = extent ? Math.min(1,Math.max(0,((point.x-a.x)*dx + (point.y-a.y)*dy) / extent)) : 0;
+  return (a.x + fraction * dx - point.x) ** 2 + (a.y + fraction * dy - point.y) ** 2;
+}
+
+function closestLink(event, fallback) {
+  // Hit areas are wider than the visible tape. Pick the nearest centerline at crossings.
+  const bounds = net.getBoundingClientRect();
+  const point = {x:event.clientX - bounds.left, y:event.clientY - bounds.top};
+  let closest = fallback;
+  let best = Infinity;
+  for (const [id, {samples}] of RIBBONS) {
+    for (let i = 1; i < samples.length; i++) {
+      const distance = distanceToSegment(point,samples[i-1],samples[i]);
+      if (distance + .08 < best || id === fallback && distance < best + .08) {
+        best = distance;
+        closest = id;
+      }
+    }
+  }
+  return closest;
+}
+
+document.addEventListener('pointerdown', event => {
+  lastPointerType = event.pointerType || 'mouse';
+}, true);
+viewport.addEventListener('click', event => {
+  const node = event.target.closest('.node');
+  const hit = event.target.closest('.hit');
+  // 鼠标的点击会让悬停状态立刻收起，博物馆改由悬停驱动；触摸与键盘仍用点击展开。
+  if (node && node.dataset.type === 'museum' && event.detail > 0 && lastPointerType === 'mouse') return;
+  if (node) select(node.dataset.type, node.dataset.id);
+  else if (hit) select('link', event.detail ? closestLink(event, hit.dataset.id) : hit.dataset.id);
+  else reset();
+});
+targets.addEventListener('keydown', event => {
+  if (event.key !== 'Enter' && event.key !== ' ') return;
+  const hit = event.target.closest('.hit');
+  if (!hit) return;
+  event.preventDefault();
+  select('link', hit.dataset.id);
+});
+targets.addEventListener('pointerover', event => {
+  if (event.pointerType !== 'mouse') return;
+  preview = event.target.closest('.hit')?.dataset.id || null;
+  reflectPreview();
+});
+targets.addEventListener('pointerout', event => {
+  if (event.pointerType === 'mouse' && !event.relatedTarget?.closest?.('.hit')) {
+    preview = null;
+    reflectPreview();
+  }
+});
+targets.addEventListener('focusin', event => {
+  keyboard = event.target.matches(':focus-visible') ? event.target.dataset.id : null;
+  reflectPreview();
+});
+targets.addEventListener('focusout', () => {
+  keyboard = null;
+  reflectPreview();
+});
+// 鼠标移到博物馆图片或名称上，等同于原来的点击：其它线路变暗、展签出现。
+nodesWrap.addEventListener('pointerover', event => {
+  if (event.pointerType !== 'mouse') return;
+  const node = event.target.closest('.museum');
+  if (!node) return;
+  if (selection?.type === 'museum' && selection.id === node.dataset.id) return;
+  select('museum', node.dataset.id);
+});
+nodesWrap.addEventListener('pointerout', event => {
+  if (event.pointerType !== 'mouse') return;
+  const node = event.target.closest('.museum');
+  if (!node || node.contains(event.relatedTarget)) return;
+  // 指针移到资料卡上时先保留，方便阅读卡内文字。
+  if (event.relatedTarget?.closest?.('.exhibit')) return;
+  if (selection?.type === 'museum' && selection.id === node.dataset.id) reset();
+});
+exhibit.addEventListener('pointerleave', event => {
+  if (event.pointerType !== 'mouse') return;
+  if (selection?.type === 'museum') reset();
+});
+jump.addEventListener('click', event => {
+  const button = event.target.closest('[data-column]');
+  if (button) moveToColumn(+button.dataset.column, true);
+});
+viewport.addEventListener('scroll', syncJump, {passive:true});
+resetButton.addEventListener('click', reset);
+window.addEventListener('scroll',placeExhibit,{passive:true});
+viewport.addEventListener('scroll',placeExhibit,{passive:true});
+window.addEventListener('resize',placeExhibit);
+window.visualViewport?.addEventListener('resize',placeExhibit);
+window.visualViewport?.addEventListener('scroll',placeExhibit,{passive:true});
+if ('ResizeObserver' in window) new ResizeObserver(placeExhibit).observe(exhibit);
+document.fonts?.ready.then(placeExhibit);
+document.addEventListener('click',event=>{
+  if (selection && !event.target.closest('.stage,.bar,.jump,.exhibit')) reset();
+});
+document.addEventListener('keydown', event => { if (event.key === 'Escape') reset(); });
+reducedMotion.addEventListener?.('change', syncMotion);
+motionButton.addEventListener('click', () => {
+  paused = !paused;
+  syncMotion();
+});
+document.addEventListener('visibilitychange', syncMotion);
+if ('IntersectionObserver' in window) {
+  const visibility = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    syncMotion();
+  });
+  visibility.observe(stage);
+}
+
+renderNodes();
+renderRibbons();
+renderExhibit(null);
+layout();
+syncMotion();
+if (!jump.hidden) moveToColumn(1);
+let lastWidth = viewport.clientWidth;
+const relayout = () => {
+  if (lastWidth === viewport.clientWidth) return;
+  const current=jump.querySelector('[aria-current=true]');
+  const targetColumn=jump.hidden || selection?.type==='museum' ? 1 : Number(current?.dataset.column ?? 1);
+  lastWidth = viewport.clientWidth;
+  layout();
+  if (!jump.hidden) moveToColumn(targetColumn);
+  placeExhibit();
+};
+if ('ResizeObserver' in window) new ResizeObserver(relayout).observe(viewport);
+else window.addEventListener('resize', relayout);
+
+})();
+</script>
+<style id="story-embed-adapter">
+html,body{height:auto!important;min-height:0!important;margin:0!important;overflow-x:hidden}
+</style><script>
+(()=>{
+ let queued=false,last=0;
+ const report=()=>{queued=false;const body=document.body;if(!body)return;
+  const height=Math.ceil(Math.max(body.getBoundingClientRect().height,body.offsetHeight))+2;
+  if(height>0&&height!==last){last=height;parent.postMessage({type:'museum-chart-height',height},'*')}
+ };
+ const schedule=()=>{if(!queued){queued=true;requestAnimationFrame(report)}};
+ if('ResizeObserver' in window)new ResizeObserver(schedule).observe(document.body);
+ new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});
+ addEventListener('load',schedule);addEventListener('resize',schedule);
+ document.fonts?.ready.then(schedule);schedule();
+})();
+</script></body>
+<link rel="stylesheet" href="chart-page.css"><style>body::before{display:none!important}</style></html>
